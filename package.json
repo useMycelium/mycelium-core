@@ -1,0 +1,15 @@
+{
+  "name": "mycelium-core",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "bun src/cli.ts emit examples/before.rs examples/regression.rs",
+    "test": "bun test",
+    "test:lean": "MYCELIUM_REQUIRE_LEAN=1 bun test",
+    "compare": "bun src/cli.ts compare",
+    "check": "bun src/cli.ts check",
+    "receipt": "bun src/cli.ts receipt"
+  }
+}

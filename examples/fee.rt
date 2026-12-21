@@ -1,0 +1,18 @@
+#![dialect(Rust)]
+// No accounts. Pass one little-endian u64 as instruction data.
+// Log the amount and its 30 basis point fee, rounded down.
+use sol::*;
+
+fn fee(amount: u64) -> u64 {
+    let wide = amount as u128;
+    (wide * 30 / 10000) as u64
+}
+
+#[entrypoint]
+fn entrypoint(input: u64) -> u64 {
+    if load_u64(input) != 0 { return 1; }
+    if load_u64(input + 8) != 8 { return 2; }
+    let x = load_u64(input + 16);
+    log_u64(x, fee(x), 0, 0, 0);
+    0
+}

@@ -1,0 +1,15 @@
+node_modules/
+.DS_Store
+.env*
+.dev.vars*
+.wrangler/
+*.pem
+*.key
+*.so
+*.elf
+*.myc
+*-keypair.json
+mycelium-devnet.json
+*.olean
+dist/
+coverage/

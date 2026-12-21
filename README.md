@@ -1,0 +1,115 @@
+# Mycelium Core
+
+Check whether a Rust rewrite changes a result. Compare a Rattle Solana build with a saved receipt.
+
+A 30-basis-point fee on 334 cents rounds down to 1 cent. Moving division ahead of multiplication drops that fee to 0. Both versions return 3 cents on 1,000 cents, so a test with that round number misses the regression.
+
+| Amount in cents | Original · (amount × 3) ÷ 1000 | Changed · (amount ÷ 1000) × 3 |
+| ---: | ---: | ---: |
+| 333 | 0 | 0 |
+| 334 | 1 | 0 |
+| 1000 | 3 | 3 |
+
+## Start with Bun
+
+Tested with Bun 1.3.5. The TypeScript CLI has no package dependencies. Run these commands at the repository root.
+
+```sh
+bun test
+bun run demo
+```
+
+The first command runs local unit tests and skips five Lean integration tests. The second prints the Lean theorem generated for the fee comparison. Printing the theorem makes no claim about whether it holds.
+
+## Compare two Rust functions
+
+Install [Elan](https://github.com/leanprover/elan) and run `elan toolchain install leanprover/lean4:v4.14.0`, or point `MYCELIUM_LEAN` at an existing Lean 4.14.0 binary. The included `lean-toolchain` file selects the pinned release when using Elan.
+
+```sh
+bun run test:lean
+bun src/cli.ts compare examples/before.rs examples/refactor.rs
+bun src/cli.ts check examples/identity.rs
+```
+
+The next command intentionally returns exit code 1.
+
+```sh
+bun src/cli.ts compare examples/before.rs examples/regression.rs
+```
+
+```json
+{"status":"counterexample","detail":"COUNTEREXAMPLE amount=334 -> result=before=1, after=0"}
+```
+
+Use `emit` with the same one or two files to inspect a theorem before running Lean. The tool parses a small Rust subset directly. It does not run rustc. Each file contains one function of at most 80 lines and 4,000 characters. Use unsigned integers of 8, 16, 32 or 64 bits, 64-bit `usize`, or `bool`. The model uses wrapping arithmetic. `usize` and `u64` remain distinct Rust types.
+
+For a comparison, match parameter names, order, types, return type, preconditions and secret declarations. For one function, declare at least one `/// @ensures` clause. Both modes accept `/// @requires` and `/// @secret`.
+
+| Outcome | What it means | Exit |
+| --- | --- | ---: |
+| `proved-model` | Lean checked the translated theorem. The result includes its axiom dependencies. | 0 |
+| `counterexample` | A sampled input violates the translated claim. | 1 |
+| `empty-domain` | Lean showed that the preconditions cannot hold together. | 2 |
+| `unknown` | The checks lacked enough evidence to accept the claim. | 2 |
+| `error` | Parsing, policy, toolchain or artifact checks failed. | 2 |
+
+The proof concerns the generated model. The translation itself is a trust assumption. The checker allows standard Lean foundations and the Lean 4.14 compiler bridge used by `bv_decide`. A source-level secret-flow check cannot establish machine-level timing, cache or speculative-execution properties.
+
+## Reproduce a Rattle fee build
+
+The optional runner uses [RattleSolana/rattlec](https://github.com/RattleSolana/rattlec/tree/109dccc01e11351735b1d96b33fba8f4c6960118). The build fetches the pinned upstream commit and checks its compiler source manifest. This repository contains the adapter and manifest. It does not redistribute the compiler.
+
+With Docker running, build the runner once, then run the fee example without network access.
+
+```sh
+docker build -t mycelium-core-rattle ./rattle
+docker run --rm -i --network none --read-only --memory 512m --cpus 1 --pids-limit 64 mycelium-core-rattle floor < examples/fee.rt > fee.myc
+bun src/cli.ts receipt examples/fee.expected.json examples/fee.rt fee.myc
+```
+
+The expected result is `hash-match` for 2,408 bytes with SHA-256 `cc48259911fc9da0678670efc506ca5bbb9327a6fcd89310dc64c669eecee4f5`. The runner checks nine inputs using the compiler's interpreter. The example includes 333, 334 and the largest unsigned 64-bit integer. Try `ceil` instead of `floor` as a negative control. The sample should fail on input 1. The `build` mode skips sample checks.
+
+If you already have the exact source, a downloaded binary and a Mycelium deployment receipt, use them directly.
+
+```sh
+bun src/cli.ts receipt mycelium-devnet.json source.rt program.so
+```
+
+The receipt command checks the source and artifact hashes against the supplied record, the expected compiler ID and the basic sBPF header. For a runner record it also compares the compiler ID and mode encoded by the runner. A raw binary alone cannot establish the compiler or mode. Supply an independently trusted record. Matching hashes cannot authenticate a receipt, prove program correctness or establish what is currently deployed on-chain.
+
+## Scope
+
+This is a local research preview. Use trusted inputs in an isolated environment. Running Lean locally does not create a sandbox. The CLI needs no wallet, hosted account or API key. It does not deploy programs or submit transactions.
+
+[Mycelium](https://usemycelium.tech) · [Organization](https://github.com/useMycelium)
+
+## Check a pull request
+
+Save this workflow in `.github/workflows/mycelium.yml` in your project. Replace `src/fee.rs` with the path to one supported scalar function in both commits. This example uses the pull request's base and head revisions and reads them from Git. It assumes the watched file has no `@ensures` clauses.
+
+```yaml
+name: Check fee behavior
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: useMycelium/mycelium-core@v0.1.0
+        with:
+          path: src/fee.rs
+```
+
+The Action sets up Bun and Lean 4.14.0 on x64 Linux. It succeeds only for `proved-model`. A difference fails the check and reports an input and both results in the job summary. Missing inputs, mismatched contracts, unsupported syntax, empty domains and inconclusive checks also fail. Require the check in your repository's branch rules if you want it to block merging.
+
+Use one step per watched file. The Action also accepts full commit SHAs as `base` and `head`. The `result` output contains the outcome. For a fixed dependency, replace the release tag with its full commit SHA. Keep this job on an ephemeral GitHub-hosted runner without secrets.
+
+## License
+
+[Apache-2.0](LICENSE). The optional Rattle runner fetches a third-party compiler under its own license.

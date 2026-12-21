@@ -1,0 +1,75 @@
+name: Core
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Core and Lean 4.14.0
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: 1.3.5
+      - name: Install pinned Lean toolchain
+        run: bash .github/scripts/lean.sh
+      - name: Run the full test suite
+        run: bun run test:lean
+      - name: Verify the example refactor and detect the known regression
+        run: |
+          set -eu
+          bun src/cli.ts compare examples/before.rs examples/refactor.rs
+          rc=0
+          verdict=$(bun src/cli.ts compare examples/before.rs examples/regression.rs) || rc=$?
+          test "$rc" -eq 1
+          echo "$verdict" | jq -e '.status == "counterexample" and (.detail | contains("amount=334 -> result=before=1, after=0"))'
+
+  behavior:
+    name: Fee behavior
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./
+        with:
+          path: examples/before.rs
+
+  release:
+    name: Publish v0.1.0
+    needs: test
+    if: >-
+      github.repository == 'useMycelium/mycelium-core' &&
+      github.ref == 'refs/heads/main' &&
+      github.event_name == 'push' &&
+      github.event.head_commit.message == 'release: Mycelium Core v0.1.0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Create the release for the tested commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          if gh release view v0.1.0 >/dev/null 2>&1; then
+            echo "The release already exists. Leaving it unchanged."
+            exit 0
+          fi
+          gh api "repos/$GH_REPO/contents/RELEASES.md?ref=$GITHUB_SHA" --jq .content | base64 --decode > release.md
+          test -s release.md
+          gh release create v0.1.0 --target "$GITHUB_SHA" --title "Mycelium Core v0.1.0" --notes-file release.md
