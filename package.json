@@ -1,6 +1,6 @@
 {
   "name": "mycelium-core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "Apache-2.0",
   "private": true,
   "type": "module",
@@ -10,6 +10,10 @@
     "test:lean": "MYCELIUM_REQUIRE_LEAN=1 bun test",
     "compare": "bun src/cli.ts compare",
     "check": "bun src/cli.ts check",
-    "receipt": "bun src/cli.ts receipt"
+    "receipt": "bun src/cli.ts receipt",
+    "compare:solana": "bun src/cli.ts compare-so",
+    "demo:solana": "node solana/demo.mjs",
+    "demo:10k": "node solana/demo.mjs --10k",
+    "test:solana": "node --test solana/checks.mjs"
   }
 }

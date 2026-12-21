@@ -1,6 +1,19 @@
 # Mycelium Core
 
-Check whether a Rust rewrite changes a result. Compare a Rattle Solana build with a saved receipt.
+Compare two Solana binaries on the same inputs, check a scalar Rust rewrite with Lean, or match a Rattle Solana build against a saved receipt.
+
+## Compare Solana binaries
+
+With Node 24, npm and Bun installed, run the fee demo from the repository root.
+
+```sh
+npm ci --prefix solana --ignore-scripts --no-fund --no-audit
+bun run demo:solana
+```
+
+Open the printed HTML report to see a rounding change from 1 cent to 2. The [Solana guide](solana/README.md) covers custom fixtures, compute budgets and replay. Use trusted programs only. LiteSVM checks sampled inputs with signature verification disabled.
+
+## Rust fee example
 
 A 30-basis-point fee on 334 cents rounds down to 1 cent. Moving division ahead of multiplication drops that fee to 0. Both versions return 3 cents on 1,000 cents, so a test with that round number misses the regression.
 
@@ -12,7 +25,7 @@ A 30-basis-point fee on 334 cents rounds down to 1 cent. Moving division ahead o
 
 ## Start with Bun
 
-Tested with Bun 1.3.5. The TypeScript CLI has no package dependencies. Run these commands at the repository root.
+Tested with Bun 1.3.5. The Rust commands have no package dependencies. Run these commands at the repository root.
 
 ```sh
 bun test

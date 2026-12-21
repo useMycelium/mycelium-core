@@ -13,3 +13,4 @@ mycelium-devnet.json
 *.olean
 dist/
 coverage/
+/reports/

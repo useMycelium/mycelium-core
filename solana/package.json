@@ -1,0 +1,8 @@
+{
+  "name": "mycelium-solana-compare",
+  "private": true,
+  "dependencies": {
+    "litesvm": "1.6.4",
+    "@solana/kit": "8.7.0"
+  }
+}

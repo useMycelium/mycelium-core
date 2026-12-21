@@ -1,28 +1,21 @@
-## Mycelium Core v0.1.0
+## Mycelium Core v0.2.0
 
-Mycelium compares two small Rust functions on the same inputs. In the fee example, a rewrite changes the fee on 334 cents from 1 cent to 0. The CLI reports that exact input and both results.
+Compare two compiled Solana programs locally with `compare-so`. A change from rounding down to rounding up takes a 30-basis-point fee on 334 cents from 1 cent to 2. The CLI saves the input that reveals it.
 
-### Included
-
-- Compare two scalar functions or check one function against an annotated contract with Lean 4.14.0.
-- Report a counterexample, a checked model, an empty domain, an inconclusive result or an error.
-- Run the comparison in a pull request using the [GitHub Action](https://github.com/useMycelium/mycelium-core/blob/v0.1.0/README.md#check-a-pull-request).
-- Check the source and sBPF artifact hashes for a Rattle Solana build against a trusted record.
+- Inspect state changes, return data, custom errors, and compute units in offline HTML and JSON.
+- Replay one failing input or set a per-case compute budget for CI.
+- Run the included fee examples against three pinned SolanaBench binaries.
 
 ### Try it
 
-With Bun and Lean 4.14.0 installed, run the following from the source archive.
+Use Node 24, npm and Bun from the repository root.
 
 ```sh
-bun run test:lean
-bun src/cli.ts compare examples/before.rs examples/refactor.rs
-bun src/cli.ts compare examples/before.rs examples/regression.rs
+npm ci --prefix solana --ignore-scripts --no-fund --no-audit
+bun run test:solana
+bun run demo:10k
 ```
 
-The last command intentionally returns exit code 1 when it finds the fee regression.
+See the [Solana comparison guide](https://github.com/useMycelium/mycelium-core/blob/v0.2.0/solana/README.md) for fixture and replay commands. Use trusted binaries only. The simulation checks selected cases with signature verification disabled. Lean proofs remain scoped to the separate scalar Rust models.
 
-### Scope
-
-Proofs cover translated scalar models. Secret-flow checks are source-level checks. Rattle samples and hash comparisons are separate from Lean proofs. This release has no wallet or deployment service.
-
-Licensed under Apache-2.0.
+Previous release · [v0.1.0](https://github.com/useMycelium/mycelium-core/releases/tag/v0.1.0)
