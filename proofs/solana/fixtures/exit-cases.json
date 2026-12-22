@@ -1,0 +1,90 @@
+{
+  "programId": "7DYCAhqwQSKqqL1h8V1XmY1BTcMWxrASQYKNMy87jeg3",
+  "accounts": [
+    {
+      "address": "3qbR1eZRqXUWroWKKYhbDmR3FfqTHfqSU8zZSxtANzYh",
+      "owner": "program",
+      "signer": true,
+      "writable": true,
+      "lamports": "2000000",
+      "dataHex": "ffffffffffffffff"
+    }
+  ],
+  "cases": [
+    {
+      "name": "partial-exit",
+      "u64le": [
+        "1000",
+        "800",
+        "1000",
+        "0"
+      ]
+    },
+    {
+      "name": "exact",
+      "u64le": [
+        "1000",
+        "1000",
+        "1000",
+        "0"
+      ]
+    },
+    {
+      "name": "ample",
+      "u64le": [
+        "1000",
+        "1200",
+        "1000",
+        "0"
+      ]
+    },
+    {
+      "name": "none",
+      "u64le": [
+        "1000",
+        "0",
+        "1000",
+        "0"
+      ]
+    },
+    {
+      "name": "one-short",
+      "u64le": [
+        "1000",
+        "999",
+        "1000",
+        "0"
+      ]
+    },
+    {
+      "name": "paused",
+      "u64le": [
+        "1000",
+        "1000",
+        "1000",
+        "1"
+      ],
+      "expect": 200
+    },
+    {
+      "name": "over-balance",
+      "u64le": [
+        "1001",
+        "2000",
+        "1000",
+        "0"
+      ],
+      "expect": 200
+    },
+    {
+      "name": "zero",
+      "u64le": [
+        "0",
+        "1000",
+        "1000",
+        "0"
+      ],
+      "expect": 200
+    }
+  ]
+}

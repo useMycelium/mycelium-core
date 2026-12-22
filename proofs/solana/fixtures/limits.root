@@ -1,0 +1,10 @@
+program limits
+error OutsideIntent = 200
+input cap:u64 debit:u64 floor:u64 credit:u64
+account state signer mut owned result:u64
+require debit > 0 else OutsideIntent
+require floor > 0 else OutsideIntent
+require debit <= cap else OutsideIntent
+require credit >= floor else OutsideIntent
+state.result = credit
+accept
