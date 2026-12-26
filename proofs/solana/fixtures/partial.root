@@ -1,0 +1,13 @@
+program exit
+error InvalidExit = 200
+input requested:u64 available:u64 balance:u64 paused:u64
+account state signer mut owned immediate:u64
+require requested > 0 else InvalidExit
+require requested <= balance else InvalidExit
+require paused == 0 else InvalidExit
+if available >= requested
+state.immediate = requested
+else
+state.immediate = available
+end
+accept
