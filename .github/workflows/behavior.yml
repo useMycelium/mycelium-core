@@ -1,0 +1,61 @@
+name: Solana behavior
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  counter:
+    name: Counter v2 · sampled compatibility
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      BASE: ${{ github.event.pull_request.base.sha || github.sha }}
+      HEAD_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: policy
+        name: Select the base revision as policy
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! git cat-file -e "$BASE:solana/behavior.mjs"; then
+            echo "::warning::Initial installation. Review policy manually. No baseline comparison."
+            echo "Policy installation only. No comparison performed." >> "$GITHUB_STEP_SUMMARY"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git checkout --detach "$BASE"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        if: steps.policy.outputs.ready == 'true'
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Compare binary blobs using base fixtures
+        if: steps.policy.outputs.ready == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci --prefix solana --ignore-scripts --no-fund --no-audit
+          target=examples/behavior/counter.so
+          size=$(git cat-file -s "$HEAD_COMMIT:$target")
+          test "$size" -le 524288
+          git cat-file blob "$HEAD_COMMIT:$target" > "$RUNNER_TEMP/after.so"
+          if ! git diff --quiet "$BASE" "$HEAD_COMMIT" -- examples/behavior/counter.root && git diff --quiet "$BASE" "$HEAD_COMMIT" -- "$target"; then
+            echo "::error::Source changed without a rebuilt counter.so. Review binary provenance."
+            exit 1
+          fi
+          status=0
+          node solana/behavior.mjs --before "$target" --after "$RUNNER_TEMP/after.so" --budget 5 --out "$RUNNER_TEMP/result" || status=$?
+          {
+            echo "### Counter v2 · sampled replay"
+            echo "$BASE → $HEAD_COMMIT"
+            echo '~~~json'
+            jq '{status,counts,before,after,matchedCU,first,replay}' "$RUNNER_TEMP/result/report.json"
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
