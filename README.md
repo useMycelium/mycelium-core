@@ -2,6 +2,13 @@
 
 Compare two Solana binaries on the same inputs, check a scalar Rust rewrite with Lean, or match a Rattle Solana build against a saved receipt.
 
+## Try a one-input regression
+
+[See the failing input, both programs and the replay steps](examples/behavior/README.md).
+Two 664-byte Solana programs disagree on one of 10,003 tested cases. The candidate rejects an increment of 1 in the counter example.
+
+[Review the Solana comparison policy](solana/POLICY.md) · [View Actions runs](https://github.com/useMycelium/mycelium-core/actions/workflows/behavior.yml)
+
 ## Compare Solana binaries
 
 With Node 24, npm and Bun installed, run the fee demo from the repository root.

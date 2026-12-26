@@ -21,6 +21,7 @@ test("report uses the supplied results and rejects missing rows or inconsistent 
     const data = readFileSync(file);
     assert.equal(readFileSync(join(dir, "report.html"), "utf8"), render(data));
     assert.match(render(data), /1,199 paired cases/);
+    assert.match(render(data), /Fee calculation cost/);
     const x = JSON.parse(data);
     x.results[0].report.counts.cases++;
     assert.throws(() => render(Buffer.from(JSON.stringify(x))));
@@ -84,6 +85,12 @@ test("base policy protects the four compiled targets even when head edits policy
       return x;
     }
     assert.equal(run(base, true).results.length, 5);
+    const unsafe = structuredClone(policy);
+    unsafe.programs[0].budget = 100;
+    put("solana/behavior-policy.json", JSON.stringify(unsafe));
+    const weakened = run(commit(), false);
+    assert.ok(weakened.results.every((x) => x.status === "sampled-match"));
+    assert.match(weakened.audit.blocked[0], /raised CU cap/);
     copyFileSync("examples/behavior/threshold.so", join(dir, "counter.so"));
     copyFileSync("examples/behavior/floor-rt.so", join(dir, "rust.so"));
     put("solana/behavior-policy.json", "{}");
@@ -92,6 +99,7 @@ test("base policy protects the four compiled targets even when head edits policy
     assert.deepEqual(fail.results[0].inputs, ["1"]);
     assert.equal(fail.results[3].status, "over-budget");
     assert.equal(fail.results[4].status, "sampled-match");
+    assert.ok(fail.audit.blocked.length);
     copyFileSync("examples/behavior/counter.so", join(dir, "counter.so"));
     put("counter.root", "edited");
     put("outside.so", "test");
@@ -103,4 +111,55 @@ test("base policy protects the four compiled targets even when head edits policy
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+import { reviewPolicy, validatePolicy } from "./behavior-policy.mjs";
+test("policy blocks a weaker cap, less coverage, retargeting and source removal", () => {
+  const base = validatePolicy(
+    JSON.parse(readFileSync("solana/behavior-policy.json")),
+  );
+  const changed = structuredClone(base);
+  changed.samples = 10;
+  changed.programs[0].budget = 50;
+  changed.programs[0].sources = [];
+  changed.programs[1].binary = "other.so";
+  changed.programs.pop();
+  const a = reviewPolicy(base, () => changed);
+  assert.equal(a.blocked.length, 5);
+  const strict = structuredClone(base);
+  strict.programs[0].budget = 1;
+  assert.deepEqual(
+    reviewPolicy(base, () => strict),
+    { blocked: [], changes: ["counter tightened CU cap to 1%"] },
+  );
+  assert.throws(() =>
+    validatePolicy({ ...base, programs: [base.programs[0], base.programs[0]] }),
+  );
+  assert.ok(reviewPolicy(base, () => ({})).blocked.length);
+});
+test("custom policy accepts additions but preserves the previous expectations", () => {
+  const base = validatePolicy({
+    samples: 128,
+    programs: [
+      {
+        id: "payments",
+        budget: 5,
+        binary: "payments.so",
+        fixture: "cases.json",
+        profile: "custom",
+      },
+    ],
+  });
+  const a = JSON.parse(readFileSync("examples/solana/fees.json"));
+  const b = structuredClone(a);
+  const check = () =>
+    reviewPolicy(
+      base,
+      () => base,
+      (v) => JSON.stringify(v === "base" ? a : b),
+    );
+  b.cases.push({ ...a.cases[0], name: "another" });
+  assert.equal(check().blocked.length, 0);
+  b.cases[0].expect = 13;
+  assert.equal(check().blocked.length, 1);
 });

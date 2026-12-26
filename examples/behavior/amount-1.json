@@ -1,0 +1,27 @@
+{
+  "programId": "7DYCAhqwQSKqqL1h8V1XmY1BTcMWxrASQYKNMy87jeg3",
+  "accounts": [
+    {
+      "address": "3qbR1eZRqXUWroWKKYhbDmR3FfqTHfqSU8zZSxtANzYh",
+      "owner": "program",
+      "signer": true,
+      "writable": true,
+      "lamports": "2000000",
+      "dataHex": "0000000000000000"
+    },
+    {
+      "address": "11111111111111111111111111111112",
+      "owner": "program",
+      "signer": true,
+      "writable": false,
+      "lamports": "2000000",
+      "dataHex": ""
+    }
+  ],
+  "cases": [
+    {
+      "name": "amount-1",
+      "dataHex": "010000000000000002"
+    }
+  ]
+}
