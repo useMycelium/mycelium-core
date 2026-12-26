@@ -1,0 +1,33 @@
+{
+  "samples": 10000,
+  "programs": [
+    {
+      "id": "counter",
+      "binary": "examples/behavior/counter.so",
+      "sources": ["examples/behavior/counter.root"],
+      "profile": "counter-v2",
+      "budget": 5
+    },
+    {
+      "id": "rootbit",
+      "binary": "examples/behavior/floor-root.so",
+      "profile": "calc",
+      "code": 13,
+      "budget": 5
+    },
+    {
+      "id": "rattlec",
+      "binary": "examples/behavior/floor-rt.so",
+      "profile": "calc",
+      "code": 2,
+      "budget": 5
+    },
+    {
+      "id": "rust",
+      "binary": "examples/behavior/floor-rs.so",
+      "profile": "calc",
+      "code": 2,
+      "budget": 5
+    }
+  ]
+}

@@ -5,8 +5,8 @@ on:
 permissions:
   contents: read
 jobs:
-  counter:
-    name: Counter v2 · sampled compatibility
+  replay:
+    name: Solana builds · sampled compatibility
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     env:
@@ -22,7 +22,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if ! git cat-file -e "$BASE:solana/behavior.mjs"; then
+          git cat-file -e "$BASE^{commit}"
+          git cat-file -e "$HEAD_COMMIT^{commit}"
+          if ! git cat-file -e "$BASE:solana/behavior-policy.json"; then
             echo "::warning::Initial installation. Review policy manually. No baseline comparison."
             echo "Policy installation only. No comparison performed." >> "$GITHUB_STEP_SUMMARY"
             echo "ready=false" >> "$GITHUB_OUTPUT"
@@ -41,21 +43,12 @@ jobs:
         run: |
           set -euo pipefail
           npm ci --prefix solana --ignore-scripts --no-fund --no-audit
-          target=examples/behavior/counter.so
-          size=$(git cat-file -s "$HEAD_COMMIT:$target")
-          test "$size" -le 524288
-          git cat-file blob "$HEAD_COMMIT:$target" > "$RUNNER_TEMP/after.so"
-          if ! git diff --quiet "$BASE" "$HEAD_COMMIT" -- examples/behavior/counter.root && git diff --quiet "$BASE" "$HEAD_COMMIT" -- "$target"; then
-            echo "::error::Source changed without a rebuilt counter.so. Review binary provenance."
-            exit 1
-          fi
-          status=0
-          node solana/behavior.mjs --before "$target" --after "$RUNNER_TEMP/after.so" --budget 5 --out "$RUNNER_TEMP/result" || status=$?
-          {
-            echo "### Counter v2 · sampled replay"
-            echo "$BASE → $HEAD_COMMIT"
-            echo '~~~json'
-            jq '{status,counts,before,after,matchedCU,first,replay}' "$RUNNER_TEMP/result/report.json"
-            echo '~~~'
-          } >> "$GITHUB_STEP_SUMMARY"
-          exit "$status"
+          node solana/behavior-ci.mjs "$BASE" "$HEAD_COMMIT" "$RUNNER_TEMP/behavior"
+      - name: Save reports and failing cases
+        if: always() && steps.policy.outputs.ready == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: solana-behavior
+          path: ${{ runner.temp }}/behavior
+          if-no-files-found: error
+          retention-days: 14

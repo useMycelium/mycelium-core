@@ -23,11 +23,12 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 24
+          package-manager-cache: false
       - name: Test the Solana comparator and replay the known fee change
         run: |
           npm ci --prefix solana --ignore-scripts --no-fund --no-audit
           bun run test:solana
-          node solana/behavior-bench.mjs 128
+          node --test solana/behavior-checks.mjs
           bun run demo:solana
       - name: Install pinned Lean toolchain
         run: bash .github/scripts/lean.sh

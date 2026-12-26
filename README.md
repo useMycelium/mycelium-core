@@ -129,4 +129,4 @@ Use one step per watched file. The Action also accepts full commit SHAs as `base
 
 ### Solana behavior
 
-[Compare compiled programs, replay the 48-workload corpus and inspect the PR gate](solana/BEHAVIOR.md).
+[Compare compiled programs, replay the 48-workload corpus and export an offline dashboard and check four compiled programs on PRs](solana/BEHAVIOR.md).

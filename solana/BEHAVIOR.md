@@ -52,7 +52,50 @@ The four fee binaries are byte copies from the LLVM release above, under fee_flo
 The suffixes root, rt and rs refer to Rootbit 8092811, Rattlec 109dccc and experimental LLVM Rust.
 The tests compare the supplied binaries. Source-to-binary provenance requires separate review.
 
-On installation the new CI gate warns that no base policy exists. After merge it reads the PR's
-examples/behavior/counter.so as a Git blob and applies the base checkout's simulator and policy.
-The summary lists hashes and the first witness. This gate covers this single tracked sample only.
-Changing the source alone fails. Run the workflow manually to compare a revision to itself.
+## Offline dashboards
+
+Providing a JSON output path to behavior-bench.mjs also writes a sibling HTML file.
+To open a previous run without replaying it, use Node 24 from the Core directory.
+
+```bash
+node solana/behavior-report.mjs bench-results.json results.html
+open results.html
+```
+
+Choose an unused HTML filename. The dashboard reads only the supplied report and needs no
+network access. Save PNG exports a 1600 × 900 summary. Expand a row for the detail report and,
+where available, a one-case fixture. A dash in the cap column means no cap was configured.
+Structural checks and the input digest help identify a report. They do not authenticate its origin.
+
+## Pull request policy
+
+The first PR installs the policy. Its comparison step shows a warning and skips the comparison
+because main has no policy yet. The Core tests still exercise the gate with synthetic Git commits.
+After merge, run Solana behavior manually on main for a self-comparison. Subsequent pull requests
+compare base and head Git blobs for every program listed in the **base** revision of
+behavior-policy.json. Each comparison has its own cap on CU increases for matched calls.
+The included checks cover the counter and three floor-fee binaries. All four run on each PR.
+A changed .so or .elf path outside this policy requires review and fails the job.
+For example, to see a failure after installation, replace counter.so with threshold.so in an
+isolated test branch. The counter should fail at amount 1. Leave main unchanged.
+
+To use another program, add a unique id, binary path, budget percentage, and profile to the policy.
+Use counter-v2 or calc with the matching input layout above. For other layouts, set profile to
+custom and point fixture at a committed compare-so JSON fixture. Paths are repository relative.
+For example, an entry for an existing tracked binary could look like this.
+
+```json
+{"id":"payments","binary":"build/payments.so","profile":"custom","fixture":"cases/payments.json","sources":["src/payments.rs"],"budget":5}
+```
+
+Register paths against an existing baseline before changing the binary. If a listed source changes
+without a changed binary, the check reports source-only. A trusted build process must produce
+and track the binary. This policy does not compile PR code or prove source provenance.
+Policy changes apply after merge. Review workflow changes separately and protect the workflow and
+policy paths in repository settings. GitHub uploads summaries, reports and failing fixtures for 14 days.
+For a local run, check out the trusted base in a clean checkout, fetch both commits, install the
+pinned simulator dependencies and run the following with full commit IDs and a new output directory.
+
+```bash
+node solana/behavior-ci.mjs "$BASE" "$HEAD_COMMIT" reports-new
+```

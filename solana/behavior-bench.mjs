@@ -2,7 +2,8 @@ import { diff, fixtures, html } from "./behavior.mjs";
 import { readProgram } from "./fixtures.mjs";
 import { compare } from "./compare.mjs";
 import { fileURLToPath } from "node:url";
-import { writeFileSync } from "node:fs";
+import { render } from "./behavior-report.mjs";
+import { existsSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
 const load = (name) =>
   readProgram(
@@ -62,9 +63,18 @@ for (const [name, left, right, want, field] of runs) {
 assert.throws(() => fixtures("counter-v2", 0));
 assert.throws(() => fixtures("other", 100));
 assert.ok(!html({ x: "</pre><script>" }).includes("<script>"));
-if (process.argv[3])
-  writeFileSync(
-    process.argv[3],
-    JSON.stringify({ samples, results }, null, 2) + "\n",
-    { flag: "wx" },
+if (process.argv[3]) {
+  const file = process.argv[3],
+    page = file.replace(/\.json$/i, "") + ".html";
+  assert.ok(
+    !existsSync(page),
+    "Dashboard already exists. Choose a new output path.",
   );
+  const bytes = Buffer.from(
+    JSON.stringify({ samples, results }, null, 2) + "\n",
+  );
+  const markup = render(bytes);
+  writeFileSync(file, bytes, { flag: "wx" });
+  writeFileSync(page, markup, { flag: "wx" });
+  console.log("Dashboard saved to", page);
+}
