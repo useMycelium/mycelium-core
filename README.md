@@ -126,3 +126,7 @@ Use one step per watched file. The Action also accepts full commit SHAs as `base
 ## License
 
 [Apache-2.0](LICENSE). The optional Rattle runner fetches a third-party compiler under its own license.
+
+### Solana behavior
+
+[Compare compiled programs, replay the 48-workload corpus and export an offline dashboard and check four compiled programs on PRs](solana/BEHAVIOR.md).
