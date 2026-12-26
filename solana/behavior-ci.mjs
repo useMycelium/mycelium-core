@@ -7,10 +7,12 @@ import assert from "node:assert/strict";
 import { diff } from "./behavior.mjs";
 import { compare } from "./compare.mjs";
 const git = (...args) => execFileSync("git", args, { maxBuffer: 4194304 });
-const valid = (p) =>
-  typeof p === "string" &&
-  /^[\w.-]+(?:\/[\w.-]+)*$/.test(p) &&
-  !p.split("/").some((part) => part === "." || part === "..");
+import {
+  policyPath,
+  reviewPolicy,
+  validatePolicy,
+  validPath as valid,
+} from "./behavior-policy.mjs";
 function blob(rev, path, limit) {
   assert.ok(valid(path), "Invalid policy path");
   const info = git("ls-tree", rev, "--", path)
@@ -39,35 +41,22 @@ function compiled(rev, path) {
 }
 export function checkRevisions(base, head, out) {
   for (const sha of [base, head]) assert.match(sha, /^[0-9a-f]{40}$/);
-  const policy = JSON.parse(blob(base, "solana/behavior-policy.json", 65536));
-  assert.ok(
-    Number.isInteger(policy.samples) &&
-      policy.samples >= 10 &&
-      policy.samples <= 10000,
-  );
-  assert.ok(
-    Array.isArray(policy.programs) &&
-      policy.programs.length > 0 &&
-      policy.programs.length <= 20,
+  const readPolicy = (sha) => JSON.parse(blob(sha, policyPath, 65536));
+  const policy = validatePolicy(readPolicy(base));
+  const audit = reviewPolicy(
+    policy,
+    () => readPolicy(head),
+    (version, path) => blob(version === "base" ? base : head, path, 1048576),
   );
   mkdirSync(out);
   const save = (name, data) =>
     writeFileSync(join(out, name), JSON.stringify(data, null, 2) + "\n", {
       flag: "wx",
     });
-  const ids = new Set(),
-    managed = new Set(),
+  const managed = new Set(policy.programs.map((p) => p.binary)),
     results = [];
+  save("policy-review.json", audit);
   for (const p of policy.programs) {
-    assert.ok(
-      /^[a-z][a-z0-9_-]{0,40}$/.test(p.id) &&
-        !ids.has(p.id) &&
-        valid(p.binary) &&
-        !managed.has(p.binary),
-    );
-    ids.add(p.id);
-    managed.add(p.binary);
-    assert.ok(Number.isFinite(p.budget) && p.budget >= 0 && p.budget <= 1000);
     try {
       const left = compiled(base, p.binary),
         right = compiled(head, p.binary);
@@ -98,6 +87,16 @@ export function checkRevisions(base, head, out) {
         report.reduced?.detail ?? report.first ?? report.firstFailure;
       const row = {
         id: p.id,
+        budget: p.budget,
+        outcome: first
+          ? [first.before, first.after]
+              .map((x) =>
+                x.outcome === "rejected" ? "reject " + x.code : x.outcome,
+              )
+              .join(" → ")
+          : null,
+        fields: first?.changes?.map((x) => x.field),
+
         status: stale ? "source-only" : report.status,
         changed: !left.equals(right),
         ...report.counts,
@@ -127,14 +126,25 @@ export function checkRevisions(base, head, out) {
     .split("\0")
     .filter((path) => /\.(so|elf)$/i.test(path) && !managed.has(path));
   const ok =
-    results.every((r) => r.status === "sampled-match") && !untracked.length;
+    !audit.blocked.length &&
+    results.every((r) => r.status === "sampled-match") &&
+    !untracked.length;
   const summary =
     [
       "### Solana behavior · " + (ok ? "sampled matches" : "review required"),
       base + " → " + head,
       "",
-      "Program | Bytes | Status | Cases | Differences | Over cap | Matched mean CU | Witness",
-      "---|---|---|---:|---:|---:|---:|---",
+      "Base policy · " +
+        policy.samples.toLocaleString("en-US") +
+        " inputs per generated profile plus guards. Custom profiles use their committed cases.",
+      "",
+      ...audit.blocked.map((x) => "- **Blocked** — " + x),
+      ...audit.changes.map((x) => "- " + x),
+      ...(audit.blocked.length || audit.changes.length
+        ? [""]
+        : ["No policy changes detected.", ""]),
+      "Program | Bytes | Status | Cases | Differences | Over cap | Matched mean CU | Witness | Outcome",
+      "---|---|---|---:|---:|---:|---:|---|---",
       ...results.map((r) =>
         [
           r.id,
@@ -142,11 +152,12 @@ export function checkRevisions(base, head, out) {
           r.status,
           r.cases ?? "—",
           r.differences ?? "—",
-          r.overBudget ?? "—",
+          r.overBudget == null ? "—" : r.overBudget + " (+" + r.budget + "%)",
           r.meanBefore == null
             ? "—"
             : r.meanBefore.toFixed(2) + " → " + r.meanAfter.toFixed(2),
           r.inputs?.join(", ") ?? r.witness ?? "—",
+          r.outcome ? r.outcome + " " + (r.fields ?? []).join(", ") : "—",
         ].join(" | "),
       ),
       "",
@@ -156,12 +167,12 @@ export function checkRevisions(base, head, out) {
         : "",
       "Independent LiteSVM simulations. Signature checks disabled. Matches only cover sampled inputs.",
     ].join("\n") + "\n";
-  save("summary.json", { base, head, ok, results, untracked });
+  save("summary.json", { base, head, ok, results, untracked, audit });
   writeFileSync(join(out, "summary.md"), summary);
   console.log(summary);
   if (process.env.GITHUB_STEP_SUMMARY)
     appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
-  return { ok, results, untracked };
+  return { ok, results, untracked, audit };
 }
 if (
   process.argv[1] &&
