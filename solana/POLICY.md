@@ -20,3 +20,7 @@ Review the run summary and the solana-behavior artifact. The artifact includes p
 ## Repository settings
 
 After this workflow lands, run Solana behavior on main. To have GitHub block merges, require the **Solana builds · sampled compatibility** check in the main branch ruleset. Review changes to the workflow, policy and comparison code. Code in a repository cannot enforce GitHub settings by itself.
+
+## Reference data
+
+The live gate reads the policy from the base commit and both sets of program bytes from Git. Unit tests, BehaviorBench and the public tutorial use independent [v1 fixtures](testdata/v1) checked by [reference.mjs](reference.mjs). These fixtures capture the example programs and data from Core commit 114410813123c78c6831b9e11885178ec2b86179. The encoded test data never enters the list of deployable ELF paths. Changing the monitored counter must leave the tutorial reproducible and still fail the live gate when its outcome changes. For new expected behavior, review and add a separate fixture version instead of regenerating v1 from the current checkout.

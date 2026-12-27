@@ -1,0 +1,8 @@
+program counter
+input amount:u64 version:u8
+account state signer mut owned value:u64
+account reviewer signer
+require version == 2
+require amount > 0
+state.value = state.value + amount
+accept

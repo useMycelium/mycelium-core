@@ -1,21 +1,18 @@
 import assert from "node:assert/strict";
 import {
-  readFileSync,
   writeFileSync,
   appendFileSync,
   mkdirSync,
 } from "node:fs";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { reference, referenceProgram as load } from "./reference.mjs";
 import { diff } from "./behavior.mjs";
 import { compare } from "./compare.mjs";
-import { digest, readProgram } from "./fixtures.mjs";
+import { digest } from "./fixtures.mjs";
 
-const folder = fileURLToPath(new URL("../examples/behavior/", import.meta.url));
-const load = (name) => readProgram(join(folder, name + ".so"));
 const before = load("counter"),
   after = load("threshold");
-const source = (name) => readFileSync(join(folder, name + ".root"), "utf8");
+const source = (name) => reference(name + ".root").toString("utf8");
 assert.equal(
   source("counter").replace("amount > 0", "amount > 1"),
   source("threshold"),
@@ -28,7 +25,7 @@ assert.equal(
   digest(after),
   "440995aa6503b1bbdb8245f2ceb252c094858c719b38ede842cb1acc1d1e3066",
 );
-const fixture = readFileSync(join(folder, "amount-1.json"));
+const fixture = reference("amount-1.json");
 const { report: single } = compare(before, after, fixture, 5);
 const w = single.firstFailure;
 assert.equal(single.status, "different");

@@ -7,11 +7,13 @@ Two 664-byte Rootbit programs take the same instruction and account layout. A on
 + require amount > 1
 ```
 
-| Input | [Original](counter.root) | [Candidate](threshold.root) |
+| Input | [Original](../../solana/testdata/v1/counter.root) | [Candidate](../../solana/testdata/v1/threshold.root) |
 | --- | --- | --- |
 | Amount 1, version 2 | Accepted · 50 CU | Rejected · code 13 · 45 CU |
 
 The candidate stops early. Both versions average **50 CU** across the 9,999 matched successes.
+
+The example and benchmark read [pinned v1 inputs](../../solana/testdata/v1). The replay decodes each base64 binary after checking the file hash. The PR gate reads the actual monitored binaries from the base and candidate commits.
 
 ## Replay it locally
 
@@ -23,9 +25,9 @@ node solana/public-example.mjs
 node solana/public-example.mjs --full
 ```
 
-The first replay uses the [single input](amount-1.json). The full run tests 10,000 positive amounts and three rejection guards. It checks that exactly one case differs, three guards reject as expected, and the failing case matches the saved input. The example succeeds when it reproduces the expected difference. A real comparison of this change would fail the [PR check](../../solana/POLICY.md).
+The first replay uses the [single input](../../solana/testdata/v1/amount-1.json). The full run tests 10,000 positive amounts and three rejection guards. It checks that exactly one case differs, three guards reject as expected, and the failing case matches the saved input. The example succeeds when it reproduces the expected difference. A real comparison of this change would fail the [PR check](../../solana/POLICY.md).
 
-[Original binary](counter.so) · [Candidate binary](threshold.so) · [Replay code and expected hashes](../../solana/public-example.mjs) · [GitHub Actions runs](https://github.com/useMycelium/mycelium-core/actions/workflows/behavior.yml)
+[Original binary](../../solana/testdata/v1/counter.so.b64) · [Candidate binary](../../solana/testdata/v1/threshold.so.b64) · [Replay code and expected hashes](../../solana/public-example.mjs) · [GitHub Actions runs](https://github.com/useMycelium/mycelium-core/actions/workflows/behavior.yml)
 
 ## How it fits into BehaviorBench
 

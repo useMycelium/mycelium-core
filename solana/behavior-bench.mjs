@@ -1,16 +1,9 @@
 import { diff, fixtures, html } from "./behavior.mjs";
-import { readProgram } from "./fixtures.mjs";
+import { referenceProgram as load } from "./reference.mjs";
 import { compare } from "./compare.mjs";
-import { fileURLToPath } from "node:url";
 import { render } from "./behavior-report.mjs";
 import { existsSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
-const load = (name) =>
-  readProgram(
-    fileURLToPath(
-      new URL("../examples/behavior/" + name + ".so", import.meta.url),
-    ),
-  );
 const runs = [
   ["identical", "counter", "counter", "sampled-match"],
   ["rewrite", "counter", "equivalent", "sampled-match"],
