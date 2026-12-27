@@ -20,6 +20,12 @@ bun run demo:solana
 
 Open the printed HTML report to see a rounding change from 1 cent to 2. The [Solana guide](solana/README.md) covers custom fixtures, compute budgets and replay. Use trusted programs only. LiteSVM checks sampled inputs with signature verification disabled.
 
+## Crust, Rootbit, Rattlec and Rust
+
+Run `node solana/crust.mjs 10000` after installing the Solana dependencies.
+[Compare four fee programs](examples/crust/README.md) and reproduce a Crust
+rounding regression. The standalone Crust profile checks each rejection code.
+
 ## Rust fee example
 
 A 30-basis-point fee on 334 cents rounds down to 1 cent. Moving division ahead of multiplication drops that fee to 0. Both versions return 3 cents on 1,000 cents, so a test with that round number misses the regression.

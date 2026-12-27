@@ -12,6 +12,7 @@
     "check": "bun src/cli.ts check",
     "receipt": "bun src/cli.ts receipt",
     "compare:solana": "bun src/cli.ts compare-so",
+    "demo:crust": "node solana/crust.mjs",
     "demo:behavior": "node solana/public-example.mjs",
     "demo:solana": "node solana/demo.mjs",
     "demo:10k": "node solana/demo.mjs --10k",

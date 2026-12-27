@@ -26,6 +26,9 @@ A sampled match establishes neither general equivalence nor on-chain safety. Bot
   Eight domain checks expect the baseline error code. Use --code 13 for the included Rootbit fee build
   and --code 2 for Rattlec and Rust. The two languages can agree on payouts and differ on rejections.
   Only use these presets for programs matching their account and instruction formats.
+* crust-calc covers the [standalone Crust fixture](../examples/crust/README.md)
+  with its own per-guard custom errors. Omit --code. Use matching Crust builds on both sides.
+  The profile can also be selected in the comparison policy for eligible binaries already in the base tree.
 * To test arbitrary layouts, use Core's compare-so command with explicit JSON fixtures.
   The reducer tries smaller domain values for up to 80 extra comparisons and retains the same outcome,
   error codes and changed fields. It leaves rejection guards intact. No global minimum is claimed.

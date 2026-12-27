@@ -42,7 +42,9 @@ export function validatePolicy(policy) {
     );
     assert.ok(validPath(p.binary) && !files.has(p.binary));
     assert.ok(Number.isFinite(p.budget) && p.budget >= 0 && p.budget <= 1000);
-    assert.ok(["counter-v2", "calc", "custom"].includes(p.profile));
+    assert.ok(
+      ["counter-v2", "calc", "crust-calc", "custom"].includes(p.profile),
+    );
     if (p.sources !== undefined)
       assert.ok(
         Array.isArray(p.sources) &&
