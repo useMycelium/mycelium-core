@@ -1,7 +1,7 @@
+import { reference, referenceProgram } from "./reference.mjs";
 import { test } from "node:test";
 import {
   mkdtempSync,
-  copyFileSync,
   writeFileSync,
   readFileSync,
   rmSync,
@@ -42,10 +42,10 @@ test("base policy protects the four compiled targets even when head edits policy
     git("config", "commit.gpgsign", "false");
     git("config", "core.hooksPath", "/dev/null");
     git("config", "user.email", "test@example.org");
-    const policy = JSON.parse(readFileSync("solana/behavior-policy.json"));
+    const policy = JSON.parse(reference("behavior-policy.json"));
     policy.samples = 128;
     for (const p of policy.programs) {
-      copyFileSync(p.binary, join(dir, p.id + ".so"));
+      put(p.id + ".so", referenceProgram(p.binary.split("/").at(-1).slice(0, -3)));
       p.binary = p.id + ".so";
       delete p.sources;
     }
@@ -59,8 +59,8 @@ test("base policy protects the four compiled targets even when head edits policy
       fixture: "solana/fees.json",
       budget: 5,
     });
-    copyFileSync("examples/behavior/floor-rs.so", join(dir, "payments.so"));
-    copyFileSync("examples/solana/fees.json", join(dir, "solana/fees.json"));
+    put("payments.so", referenceProgram("floor-rs"));
+    put("solana/fees.json", reference("fees.json"));
     put("solana/behavior-policy.json", JSON.stringify(policy));
     function commit() {
       git("add", "-f", "solana", "counter.root", "*.so");
@@ -91,8 +91,8 @@ test("base policy protects the four compiled targets even when head edits policy
     const weakened = run(commit(), false);
     assert.ok(weakened.results.every((x) => x.status === "sampled-match"));
     assert.match(weakened.audit.blocked[0], /raised CU cap/);
-    copyFileSync("examples/behavior/threshold.so", join(dir, "counter.so"));
-    copyFileSync("examples/behavior/floor-rt.so", join(dir, "rust.so"));
+    put("counter.so", referenceProgram("threshold"));
+    put("rust.so", referenceProgram("floor-rt"));
     put("solana/behavior-policy.json", "{}");
     put("solana/fees.json", "invalid head fixture");
     const fail = run(commit(), false);
@@ -100,7 +100,7 @@ test("base policy protects the four compiled targets even when head edits policy
     assert.equal(fail.results[3].status, "over-budget");
     assert.equal(fail.results[4].status, "sampled-match");
     assert.ok(fail.audit.blocked.length);
-    copyFileSync("examples/behavior/counter.so", join(dir, "counter.so"));
+    put("counter.so", referenceProgram("counter"));
     put("counter.root", "edited");
     put("outside.so", "test");
     unlinkSync(join(dir, "rattlec.so"));
@@ -116,7 +116,7 @@ test("base policy protects the four compiled targets even when head edits policy
 import { reviewPolicy, validatePolicy } from "./behavior-policy.mjs";
 test("policy blocks a weaker cap, less coverage, retargeting and source removal", () => {
   const base = validatePolicy(
-    JSON.parse(readFileSync("solana/behavior-policy.json")),
+    JSON.parse(reference("behavior-policy.json")),
   );
   const changed = structuredClone(base);
   changed.samples = 10;
@@ -150,7 +150,7 @@ test("custom policy accepts additions but preserves the previous expectations", 
       },
     ],
   });
-  const a = JSON.parse(readFileSync("examples/solana/fees.json"));
+  const a = JSON.parse(reference("fees.json"));
   const b = structuredClone(a);
   const check = () =>
     reviewPolicy(
@@ -162,4 +162,21 @@ test("custom policy accepts additions but preserves the previous expectations", 
   assert.equal(check().blocked.length, 0);
   b.cases[0].expect = 13;
   assert.equal(check().blocked.length, 1);
+});
+
+test("controlled replays are independent of monitored artifacts", () => {
+  const policy = JSON.parse(reference("behavior-policy.json"));
+  const original = referenceProgram("counter");
+  const changed = referenceProgram("threshold");
+  assert.notDeepEqual(original, changed);
+  original.fill(0);
+  assert.equal(referenceProgram("counter").readUInt32BE(), 0x7f454c46);
+  assert.throws(() => referenceProgram("../../examples/behavior/counter"));
+  for (const rule of policy.programs)
+    assert.ok(rule.binary.startsWith("examples/behavior/"));
+  // An accidental switch back to live files must fail, even when main matches v1.
+  for (const file of ["behavior-bench.mjs", "public-example.mjs"]) {
+    const code = readFileSync(new URL(file, import.meta.url), "utf8");
+    assert.doesNotMatch(code, /readProgram|readFileSync|examples\/behavior\//);
+  }
 });
