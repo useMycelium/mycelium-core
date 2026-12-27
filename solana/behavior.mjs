@@ -25,13 +25,21 @@ const amount = (n, v = 2) => ({
   dataHex: word(n) + v.toString(16).padStart(2, "0"),
   ...(n === 0n || v !== 2 ? { expect: 13 } : {}),
 });
-export function fixtures(profile, n, code = 2) {
+// The standalone Crust fixture assigns errors in require-declaration order.
+// Guards below test the lower bounds first, then the upper bounds and u64::MAX.
+const crustCodes = [6000, 6002, 6004, 6001, 6003, 6005, 6006, 6001];
+export function fixtures(profile, n, code) {
   check(
-    ["counter-v2", "calc"].includes(profile) &&
+    profile !== "crust-calc" || code === undefined,
+    "crust-calc uses a fixed code per guard, omit --code",
+  );
+  if (code === undefined) code = 2;
+  check(
+    ["counter-v2", "calc", "crust-calc"].includes(profile) &&
       Number.isInteger(n) &&
       n >= 1 &&
       n <= 10000,
-    "Choose counter-v2 or calc and 1..10000 samples",
+    "Choose counter-v2, calc or crust-calc and 1..10000 samples",
   );
   check(
     Number.isInteger(code) && code >= 0 && code <= 4294967295,
@@ -112,7 +120,7 @@ export function fixtures(profile, n, code = 2) {
       guards.push({
         name: "guard-" + guards.length,
         u64le: v.map(String),
-        expect: code,
+        expect: profile === "crust-calc" ? crustCodes[guards.length] : code,
       });
   }
   return [
@@ -170,7 +178,7 @@ function shrink(before, after, replay, first) {
 export function diff(
   before,
   after,
-  { profile = "counter-v2", samples = 10000, budget = null, code = 2 } = {},
+  { profile = "counter-v2", samples = 10000, budget = null, code } = {},
 ) {
   check(
     budget === null ||
@@ -222,7 +230,8 @@ export function diff(
     profile,
     samples,
     budget,
-    code: profile === "calc" ? code : null,
+    code: profile === "calc" ? (code ?? 2) : null,
+    ...(profile === "crust-calc" ? { guardCodes: [...crustCodes] } : {}),
     scope,
     runtime,
     before: left,
@@ -271,7 +280,7 @@ if (
     profile: v.profile,
     samples: Number(v.samples ?? 10000),
     budget: v.budget === undefined ? null : Number(v.budget),
-    code: Number(v.code ?? 2),
+    code: v.code === undefined ? undefined : Number(v.code),
   });
   mkdirSync(v.out);
   const save = (name, data) =>

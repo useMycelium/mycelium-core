@@ -75,7 +75,7 @@ export function checkRevisions(base, head, out) {
         );
         report = { ...result.report, replay: result.replay };
       } else {
-        assert.ok(p.profile === "counter-v2" || p.profile === "calc");
+        assert.ok(["counter-v2", "calc", "crust-calc"].includes(p.profile));
         report = diff(left, right, {
           profile: p.profile,
           budget: p.budget,

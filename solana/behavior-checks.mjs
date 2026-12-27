@@ -45,7 +45,10 @@ test("base policy protects the four compiled targets even when head edits policy
     const policy = JSON.parse(reference("behavior-policy.json"));
     policy.samples = 128;
     for (const p of policy.programs) {
-      put(p.id + ".so", referenceProgram(p.binary.split("/").at(-1).slice(0, -3)));
+      put(
+        p.id + ".so",
+        referenceProgram(p.binary.split("/").at(-1).slice(0, -3)),
+      );
       p.binary = p.id + ".so";
       delete p.sources;
     }
@@ -115,9 +118,7 @@ test("base policy protects the four compiled targets even when head edits policy
 
 import { reviewPolicy, validatePolicy } from "./behavior-policy.mjs";
 test("policy blocks a weaker cap, less coverage, retargeting and source removal", () => {
-  const base = validatePolicy(
-    JSON.parse(reference("behavior-policy.json")),
-  );
+  const base = validatePolicy(JSON.parse(reference("behavior-policy.json")));
   const changed = structuredClone(base);
   changed.samples = 10;
   changed.programs[0].budget = 50;
@@ -178,5 +179,115 @@ test("controlled replays are independent of monitored artifacts", () => {
   for (const file of ["behavior-bench.mjs", "public-example.mjs"]) {
     const code = readFileSync(new URL(file, import.meta.url), "utf8");
     assert.doesNotMatch(code, /readProgram|readFileSync|examples\/behavior\//);
+  }
+});
+
+import { crustProgram, demo as crustDemo } from "./crust.mjs";
+import { diff as crustDiff, fixtures as crustFixtures } from "./behavior.mjs";
+
+test("Crust fee port, rounding regression and per-require errors", () => {
+  const r = crustDemo(64);
+  assert.equal(r.guardChecks, 32);
+  assert.deepEqual(r.meanSuccessfulCU, {
+    rootbit: 38,
+    rattlec: 62,
+    rust: 46,
+    crust: 35,
+  });
+  const floor = crustProgram("fee_floor");
+  const result = crustDiff(floor, floor, {
+    profile: "crust-calc",
+    samples: 64,
+  });
+  assert.equal(result.status, "sampled-match");
+  assert.equal(result.counts.expectedRejections, 8);
+  assert.deepEqual(
+    result.guardCodes,
+    [6000, 6002, 6004, 6001, 6003, 6005, 6006, 6001],
+  );
+  assert.throws(() => crustFixtures("crust-calc", 10, 2));
+  assert.equal(
+    crustDiff(floor, floor, { profile: "calc", samples: 10 }).status,
+    "inconclusive",
+  );
+  assert.equal(
+    crustDiff(floor, referenceProgram("floor-rs"), {
+      profile: "crust-calc",
+      samples: 10,
+    }).counts.differences,
+    8,
+  );
+  const target = {
+    id: "crust",
+    binary: "fee.so",
+    profile: "crust-calc",
+    budget: 5,
+  };
+  validatePolicy({ samples: 10, programs: [target] });
+  assert.throws(() =>
+    validatePolicy({ samples: 10, programs: [{ ...target, code: 2 }] }),
+  );
+});
+
+test("a Crust policy in a temporary base tree accepts unchanged bytes and flags a rounding change", () => {
+  const dir = mkdtempSync(join(tmpdir(), "myc-crust-"));
+  const git = (...args) =>
+    execFileSync("git", args, { cwd: dir }).toString().trim();
+  try {
+    git("init", "-q");
+    mkdirSync(join(dir, "solana"));
+    const policy = {
+      samples: 64,
+      programs: [
+        { id: "crust", binary: "fee.so", profile: "crust-calc", budget: 5 },
+      ],
+    };
+    writeFileSync(
+      join(dir, "solana/behavior-policy.json"),
+      JSON.stringify(policy),
+    );
+    function commit(id) {
+      writeFileSync(join(dir, "fee.so"), crustProgram(id));
+      git("add", "-f", "solana", "fee.so");
+      git(
+        "-c",
+        "user.name=test",
+        "-c",
+        "user.email=test@example.org",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "commit.gpgsign=false",
+        "commit",
+        "-qm",
+        id,
+      );
+      return git("rev-parse", "HEAD");
+    }
+    const base = commit("fee_floor");
+    const cli = join(process.cwd(), "solana/behavior-ci.mjs");
+    function run(head, folder) {
+      const out = join(dir, folder);
+      const env = { ...process.env };
+      delete env.GITHUB_STEP_SUMMARY;
+      const launch = () =>
+        execFileSync(process.execPath, [cli, base, head, out], {
+          cwd: dir,
+          env,
+          stdio: "pipe",
+        });
+      if (head === base) launch();
+      else assert.throws(launch, (e) => e.status === 1);
+      return JSON.parse(readFileSync(join(out, "summary.json")));
+    }
+    const good = run(base, "good");
+    assert.equal(good.ok, true);
+    assert.equal(good.results[0].expectedRejections, 8);
+    const bad = run(commit("fee_ceil"), "bad");
+    assert.equal(bad.ok, false);
+    assert.equal(bad.results[0].status, "different");
+    assert.ok(bad.results[0].differences > 0);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
   }
 });
