@@ -1,0 +1,20 @@
+{
+  "programId": "7DYCAhqwQSKqqL1h8V1XmY1BTcMWxrASQYKNMy87jeg3",
+  "accounts": [
+    {
+      "address": "3qbR1eZRqXUWroWKKYhbDmR3FfqTHfqSU8zZSxtANzYh",
+      "owner": "program",
+      "signer": true,
+      "writable": true,
+      "lamports": "2000000",
+      "dataHex": "ffffffffffffffff"
+    }
+  ],
+  "cases": [
+    { "name": "exact-1000", "u64le": ["1000", "30", "1", "0"] },
+    { "name": "rounding-334", "u64le": ["334", "30", "1", "0"] },
+    { "name": "rounding-333", "u64le": ["333", "30", "1", "0"] },
+    { "name": "exact-10000", "u64le": ["10000", "30", "1", "0"] },
+    { "name": "zero-amount", "u64le": ["0", "30", "1", "0"], "expect": 2 }
+  ]
+}
