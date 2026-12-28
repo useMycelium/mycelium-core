@@ -1,0 +1,10 @@
+name = "mycelium-svm"
+version = "0.18.0"
+defaultTargets = ["Mycelium.Effects"]
+
+[[require]]
+name = "lean-svm"
+path = ".deps/lean-svm"
+
+[[lean_lib]]
+name = "Mycelium"
