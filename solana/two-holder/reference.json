@@ -1,0 +1,117 @@
+{
+  "rootbit": "bb2e5df926331fbe92cfceb0b6a5cce1630a37fd",
+  "binaries": {
+    "ceil": {
+      "bytes": 2096,
+      "sha256": "d19b374dcdcc32698b1b27a20f701b0e355025832c5b782071d31a1ed7bccd3d"
+    },
+    "floor": {
+      "bytes": 2048,
+      "sha256": "c3fa7f1cab6ff310223a73ee81b87fc5e1eac5d86b2b7a8ff52046eba9a17cbc"
+    }
+  },
+  "proofs": [
+    "'Mycelium.Vault.ceil_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mycelium.Vault.ceil_covers' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mycelium.Vault.rounding_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mycelium.Vault.floor_shortfall' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mycelium.Vault.intermediate_fits' does not depend on any axioms",
+    "'Mycelium.Vault.accepted' does not depend on any axioms",
+    "'Mycelium.Vault.no_authority' depends on axioms: [propext]",
+    "'Mycelium.Vault.rejected_unchanged' depends on axioms: [propext]",
+    "'Mycelium.Vault.conservation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mycelium.Vault.no_orphaned_assets' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mycelium.Vault.backing_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mycelium.Vault.witness' does not depend on any axioms",
+    "'Mycelium.Vault.different_burn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mycelium.Vault.redeem_maximal' depends on axioms: [propext]",
+    "'Mycelium.Vault.later_payout' does not depend on any axioms",
+    "'Mycelium.Vault.insufficient_shares' does not depend on any axioms",
+    "'Mycelium.Vault.TwoHolder.last_holder' depends on axioms: [propext, Quot.sound]",
+    "'Mycelium.Vault.TwoHolder.settlement_total' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mycelium.Vault.TwoHolder.full_exit_total' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mycelium.Vault.TwoHolder.credit_shift' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mycelium.Vault.TwoHolder.example_exit' does not depend on any axioms",
+    "'Mycelium.Vault.Pair.denied' depends on axioms: [propext]",
+    "'Mycelium.Vault.Pair.accounting' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mycelium.Vault.Pair.both_orders' does not depend on any axioms",
+    "'Mycelium.Vault.Pair.last_minus_first' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "summary": {
+    "withdrawerFirst": {
+      "pairs": 3240,
+      "sameFinal": 700,
+      "redistributed": 452,
+      "ceilOnlyClosed": 436,
+      "floorOnlyClosed": 506,
+      "neitherClosed": 1146
+    },
+    "otherFirst": {
+      "pairs": 3240,
+      "sameFinal": 656,
+      "redistributed": 536,
+      "ceilOnlyClosed": 396,
+      "floorOnlyClosed": 466,
+      "neitherClosed": 1186
+    },
+    "matchedModelPairs": 6480,
+    "traceSha256": "a6d0c5637a0809de835e8aa3010f0b8c196ad69c3ce147cd21291bc82c2cf118",
+    "gridCalls": 24120,
+    "firstHolderDelta": {
+      "higher": 988,
+      "lower": 0
+    },
+    "stats": {
+      "calls": 24204,
+      "accepted": 17670,
+      "rejected": 6534
+    },
+    "accessRejections": 48
+  },
+  "reportSha256": "5ff40489d4e2157848aeef403e111bfe037c30aabbaa84d4277e8688f63afe44",
+  "sources": {
+    "ceil.root": "e000548f0a9b3690b2be7be0b46961c4e6210c12fff96f9174892cc3d3800ba8",
+    "replay.mjs": "b325ceb8a23e8e4aad3e356bfb1a8e78c49d5d0f905ba4b32641b5a8308c73d1",
+    "TwoHolder.lean": "85aa3f0dabaca72d6c49c22b2de101d90748a5b0582967a9aee948cce8190da2",
+    "Sequence.lean": "84d5e76f1e43fa102089225ff64e0d35882177a57db3958fd4fcb1411748609e",
+    "floor.root": "fe6e8c3d574d75f4fa57d494d31be085b7ca33024fd9b0edafd8821f78def1e2",
+    "Order.lean": "6aa62259261a031149fd17504fafccdb673c3a39b4f4a2dd2829adfadd69a7f5",
+    "order.py": "08c9d3d94e525487e53ca60d3d9bdd83b6d890650d94bc777f4a37c3a7887782"
+  },
+  "inputPins": {
+    "lean-toolchain": "6faf6530819a0bc6d6092a2d9b974ea8e8adfec955d0e51e02e1f82734264d14",
+    "solana/package-lock.json": "4b946bfbe477d3006d4cb170c326db81530fdbe734a771b81a85d7ee710695a7",
+    "solana/package.json": "8fb8a48378d308633e759121311f70a9a72f30b2a322d6f8afe71c266d6b6169",
+    "solana/vault/Vault.lean": "b24a327ced17f4702a6211057172248f1344eaa23815061d843d2ae7853e49ca",
+    "solana/vault/fixtures/ceil.root": "2e9a5b7c75a1c00a63bb8e846db1977faf5ce473001241aff3a45582cf1746ea",
+    "solana/vault/fixtures/ceil.so.b64": "ef664f78814311fa2f36097dc28e859ab8c606cf136b3de8e2deaef42b459dfd",
+    "solana/vault/fixtures/floor.root": "dadb47e256b31e0130342ef953923c80743929798c4fe182356d7b6b63c2ee3c",
+    "solana/vault/fixtures/floor.so.b64": "cca9e85599be70486590a0c0b30a5c5fa3e1a3faa25f8a180e9d8563248b3c0d",
+    "solana/vault/replay.mjs": "344d6dfc8442c7d5c9b4e337a4b4dd14267b1152e78b3d2ba114a2b5ce211bbd",
+    "solana/vault/verify.py": "973b65f693e2bf5906baf0b10c9f61e229dda8c07070cae0c9d6a4b0089fba1c"
+  },
+  "orders": {
+    "ceil": {
+      "both": 1522,
+      "same": 1026,
+      "changed": 496,
+      "higherLast": 496,
+      "higherFirst": 0,
+      "maxGap": 1,
+      "onlyFirst": 66,
+      "onlyLast": 66,
+      "neither": 1586
+    },
+    "floor": {
+      "both": 1536,
+      "same": 1100,
+      "changed": 436,
+      "higherLast": 436,
+      "higherFirst": 0,
+      "maxGap": 1,
+      "onlyFirst": 122,
+      "onlyLast": 122,
+      "neither": 1460
+    }
+  }
+}

@@ -1,0 +1,48 @@
+program twovault
+input holder:u8 mode:u8 amount:u64
+account state mut owned keya:pubkey keyb:pubkey assets:u64 supply:u64 sharesa:u64 sharesb:u64 paida:u64 paidb:u64
+account user signer
+require holder <= 1
+require mode <= 1
+require amount > 0
+require state.keya != state.keyb
+require state.assets > 0
+require state.supply > 0
+require state.assets <= 4294967295
+require state.supply <= 4294967295
+require state.paida <= 4294967295-state.assets
+require state.paidb <= 4294967295-state.assets-state.paida
+require state.sharesa <= state.supply
+require state.sharesb == state.supply-state.sharesa
+var balance = state.sharesa
+if holder == 0
+require user.key == state.keya
+else
+require user.key == state.keyb
+balance = state.sharesb
+end
+var burn = amount
+var payout = amount
+if mode == 0
+require amount <= state.assets
+burn = (amount*state.supply)/state.assets
+else
+require amount <= balance
+payout = amount*state.assets/state.supply
+end
+require payout > 0
+require burn > 0
+require burn <= balance
+if burn == state.supply
+require payout == state.assets
+end
+state.assets = state.assets-payout
+state.supply = state.supply-burn
+if holder == 0
+state.sharesa = state.sharesa-burn
+state.paida = state.paida+payout
+else
+state.sharesb = state.sharesb-burn
+state.paidb = state.paidb+payout
+end
+accept
