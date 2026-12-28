@@ -1,0 +1,59 @@
+name: Lean-SVM counter
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'lean-svm/**'
+      - 'lean-toolchain'
+      - 'solana/testdata/v1/**'
+      - '.github/workflows/lean-svm.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'lean-svm/**'
+      - 'lean-toolchain'
+      - 'solana/testdata/v1/**'
+      - '.github/workflows/lean-svm.yml'
+
+permissions:
+  contents: read
+concurrency:
+  group: lean-svm-counter-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  handler:
+    name: Counter model and Handler
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install Lean 4.36.0 for this job
+        shell: bash
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          file=lean-4.36.0-linux.tar.zst
+          curl_flags=(--proto '=https' --proto-redir '=https' -fsSL --retry 3 --max-time 600)
+          curl "${curl_flags[@]}" https://api.github.com/repos/leanprover/lean4/releases/tags/v4.36.0 -o release.json
+          digest=$(jq -er --arg name "$file" '.assets[] | select(.name==$name) | .digest' release.json)
+          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+          curl "${curl_flags[@]}" "https://github.com/leanprover/lean4/releases/download/v4.36.0/$file" -o "$file"
+          printf '%s  %s\n' "${digest#sha256:}" "$file" | sha256sum --check
+          tar --zstd -xf "$file"
+          rm "$file"
+          "$PWD/lean-4.36.0-linux/bin/lean" --version | grep -F 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+          echo "$PWD/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Check the 18 counter theorems
+        run: python3 -I lean-svm/handler-ci.py
+      - name: Save proof evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: counter-handler-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mycelium-handler
+          if-no-files-found: error
+          retention-days: 14
