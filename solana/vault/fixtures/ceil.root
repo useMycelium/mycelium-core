@@ -1,0 +1,33 @@
+program vault
+input mode:u8 amount:u64
+account state mut owned authority:pubkey assets:u64 supply:u64 balance:u64 paid:u64
+account user signer
+require user.key == state.authority
+require mode <= 1
+require amount > 0
+require state.assets > 0
+require state.supply > 0
+require state.assets <= 4294967295
+require state.supply <= 4294967295
+require state.paid <= 4294967295-state.assets
+require state.balance <= state.supply
+var burn = amount
+var payout = amount
+if mode == 0
+require amount <= state.assets
+burn = (amount*state.supply+state.assets-1)/state.assets
+else
+require amount <= state.balance
+payout = amount*state.assets/state.supply
+end
+require payout > 0
+require burn > 0
+require burn <= state.balance
+if burn == state.supply
+require payout == state.assets
+end
+state.assets = state.assets-payout
+state.supply = state.supply-burn
+state.balance = state.balance-burn
+state.paid = state.paid+payout
+accept
