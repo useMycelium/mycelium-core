@@ -1,0 +1,20 @@
+{
+  "schema": "mycelium.authority-policy/1",
+  "roles": {
+    "vote": {
+      "members": [
+        "A",
+        "B",
+        "C"
+      ],
+      "threshold": 2
+    },
+    "spend": {
+      "members": [
+        "A",
+        "C"
+      ],
+      "threshold": 1
+    }
+  }
+}

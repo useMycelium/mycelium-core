@@ -1,0 +1,43 @@
+name: Authority Diff
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['solana/authority_diff/**', 'lean-toolchain', '.github/scripts/lean.sh', '.github/workflows/authority-diff.yml']
+  push:
+    branches: [main]
+    paths: ['solana/authority_diff/**', 'lean-toolchain', '.github/scripts/lean.sh', '.github/workflows/authority-diff.yml']
+permissions:
+  contents: read
+jobs:
+  authority-diff:
+    name: Policy comparison and minimum witnesses
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: bash .github/scripts/lean.sh
+      - run: python3 -I solana/authority_diff/test_diff.py
+      - name: Check witness arithmetic
+        run: |
+          set -euo pipefail
+          lean solana/authority_diff/Witness.lean | tee "$RUNNER_TEMP/witness.log"
+          test "$(grep -c "^'Mycelium.AuthorityDiff\." "$RUNNER_TEMP/witness.log")" -eq 4
+          if grep -q sorry "$RUNNER_TEMP/witness.log"; then exit 1; fi
+      - name: Exercise both CLI outcomes
+        working-directory: solana/authority_diff
+        run: |
+          set -euo pipefail
+          python3 -I authority_diff.py examples/before.json examples/rotated.json --replace A D
+          rc=0
+          python3 -I authority_diff.py examples/before.json examples/stale.json --replace A D --signers A --out "$RUNNER_TEMP/review" || rc=$?
+          test "$rc" -eq 1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: policy-example-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/review
+            ${{ runner.temp }}/witness.log
+          if-no-files-found: error
+          retention-days: 14
