@@ -13,7 +13,7 @@ import {
   validatePolicy,
   validPath as valid,
 } from "./behavior-policy.mjs";
-function blob(rev, path, limit) {
+export function blob(rev, path, limit) {
   assert.ok(valid(path), "Invalid policy path");
   const info = git("ls-tree", rev, "--", path)
     .toString()
@@ -29,7 +29,7 @@ function blob(rev, path, limit) {
   assert.ok(size > 0 && size <= limit, "File outside size limit: " + path);
   return git("cat-file", "blob", info[2]);
 }
-function compiled(rev, path) {
+export function compiled(rev, path) {
   const b = blob(rev, path, 524288);
   assert.ok(
     b.length >= 64 &&

@@ -1,0 +1,39 @@
+program authority
+input operation:u8 nonce:u64
+account policy mut owned a:pubkey b:pubkey c:pubkey d:pubkey rotated:u8 replaced:u8 threshold:u8 approvals:u64 claims:u64 audit:u64
+account alice
+account bob
+account carol
+account dana
+require policy.a == alice.key else 40
+require policy.b == bob.key else 41
+require policy.c == carol.key else 42
+require policy.d == dana.key else 43
+require operation <= 2 else 44
+require policy.rotated <= 1 else 45
+require policy.replaced <= 1 else 46
+require policy.threshold >= 1 else 47
+require policy.threshold <= 2 else 48
+if operation == 2
+  if policy.replaced == 0
+    require alice.is_signer + carol.is_signer > 0 else 53
+  else
+    require dana.is_signer + carol.is_signer > 0 else 53
+  end
+  policy.claims = policy.claims + 1
+else
+  if policy.rotated == 0
+    require alice.is_signer + bob.is_signer + carol.is_signer >= policy.threshold else 51
+  else
+    require dana.is_signer + bob.is_signer + carol.is_signer >= policy.threshold else 51
+  end
+  if operation == 0
+    require policy.rotated == 0 else 52
+    policy.rotated = 1
+    policy.replaced = 1
+    policy.threshold = 2
+  else
+    policy.approvals = policy.approvals + 1
+  end
+end
+accept
