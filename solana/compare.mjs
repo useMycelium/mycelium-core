@@ -172,7 +172,7 @@ const matches = (v, expected) =>
   expected === "success"
     ? v.outcome === "success"
     : v.outcome === "rejected" && v.code === expected;
-export function compare(before, after, raw, maxIncrease = null) {
+export function compare(before, after, raw, maxIncrease = null, observe = null) {
   check(
     litesvm === "1.6.4" && kit === "8.7.0",
     "Install the pinned simulator dependencies",
@@ -233,6 +233,7 @@ export function compare(before, after, raw, maxIncrease = null) {
       after: outcome(b),
       overBudget,
     };
+    if (observe) observe(i, c, a, b, row);
     rows.push(row);
     if (result === "different" || result === "inconclusive" || overBudget) {
       if (examples.length < 20)

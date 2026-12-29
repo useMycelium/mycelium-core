@@ -26,6 +26,8 @@ Run `node solana/crust.mjs 10000` after installing the Solana dependencies.
 [Compare four fee programs](examples/crust/README.md) and reproduce a Crust
 rounding regression. The standalone Crust profile checks each rejection code.
 
+[Run Rust shadow replay](solana/SHADOW.md) to check JavaScript and native Rust agreement across all four languages and reproduce two intentional regressions.
+
 ## Rust fee example
 
 A 30-basis-point fee on 334 cents rounds down to 1 cent. Moving division ahead of multiplication drops that fee to 0. Both versions return 3 cents on 1,000 cents, so a test with that round number misses the regression.
