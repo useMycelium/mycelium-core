@@ -87,9 +87,11 @@ test("the independent fee oracle rejects a wrong Rust implementation", () => {
   );
   assert(!existsSync(dir("oracle")));
 });
-test(
+// Bun 1.3.5 runs node:test callbacks even with { skip: true }.
+// Select the registration function explicitly for the general Core suite.
+const testWithCompiler = process.env.MYCELIUM_PLATFORM_TOOLS ? test : test.skip;
+testWithCompiler(
   "real Rust build profiles preserve custom errors and reject costlier errors",
-  { skip: !process.env.MYCELIUM_PLATFORM_TOOLS },
   () => {
     const result = demo(dir("real"), 40);
     assert.equal(result.selected.label, "level1.so");
