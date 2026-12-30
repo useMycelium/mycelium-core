@@ -1,0 +1,2217 @@
+{
+  "schema": "mycelium.batch/1",
+  "signatureChecks": true,
+  "seed": 20261221,
+  "valid": 1000,
+  "rejected": 14,
+  "results": [
+    {
+      "name": "sum",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 568,
+          "sha256": "0116672644937319a6935a8b2dd750a8aca9d78f1f4c086af370fa0e25355b69",
+          "total": 41000,
+          "peak": 41,
+          "rejectTotal": 321,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 584,
+          "sha256": "0c291215c76617536d8577241b00ae9559360cbf93fe3e74d184dd11d159ec23",
+          "total": 39000,
+          "peak": 39,
+          "rejectTotal": 313,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 568,
+          "sha256": "fdec6c16c4af7106752b1e2c46f0ec4ea290a4f6b322bf4e632e16ad205ec048",
+          "total": 37000,
+          "peak": 37,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 4000
+    },
+    {
+      "name": "multiply",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 568,
+          "sha256": "60893a6f15d017dce0aa5ee58c2cc692eda0be23fa02d44faf2ddc8eb62e39bb",
+          "total": 41000,
+          "peak": 41,
+          "rejectTotal": 321,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 584,
+          "sha256": "9475e59dfe11080449813833fa2d7f22963e24c0995b16b88e2513b4c272f7cf",
+          "total": 39000,
+          "peak": 39,
+          "rejectTotal": 313,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 568,
+          "sha256": "a6fecbf9763e5948716c6eb16c84da63ef6898b86aa23a42ff561467fa85d99b",
+          "total": 37000,
+          "peak": 37,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 4000
+    },
+    {
+      "name": "divide",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 584,
+          "sha256": "d6fee7e3cf8b42bd7d4a51e836ea96d888417697e5d8f44a0ea48b02dcf3fd40",
+          "total": 43000,
+          "peak": 43,
+          "rejectTotal": 321,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 600,
+          "sha256": "3c1da9cbdbf4c21c99ae8e284ab70a90f4a6f754bf31ae620cfb5c9420a76e9e",
+          "total": 41000,
+          "peak": 41,
+          "rejectTotal": 313,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 568,
+          "sha256": "3713278c220de6406a9b2bd4c274198bf245a37a1efcb2947a432e6dd44a4ef4",
+          "total": 37000,
+          "peak": 37,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 6000
+    },
+    {
+      "name": "remainder",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 584,
+          "sha256": "948653505b8bb93922780dfd4eb3d41f1207dfd1225656c26777a97020d89938",
+          "total": 43000,
+          "peak": 43,
+          "rejectTotal": 321,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 600,
+          "sha256": "3183bbe04cff0d5f06beb5d4df639b474199c03f88a4339db40b55cb518b13a1",
+          "total": 41000,
+          "peak": 41,
+          "rejectTotal": 313,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 568,
+          "sha256": "7a31193bb6303a8c2dfca368578574f3d43455ba0984631d69015f998d277859",
+          "total": 37000,
+          "peak": 37,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 6000
+    },
+    {
+      "name": "distance",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 600,
+          "sha256": "d8569c8d42a5e93bc20cf186525635fda6d17d4fdb031c70b69ad9e6b19faa5f",
+          "total": 43008,
+          "peak": 44,
+          "rejectTotal": 321,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 616,
+          "sha256": "1e83c36cfc4562940f98f1c330fc7d9b44b301b9a52ec951d54d1e30461bef50",
+          "total": 41008,
+          "peak": 42,
+          "rejectTotal": 313,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 600,
+          "sha256": "3c7ad792692292b41785265dc89896370af69ae14d2509fecdda9c4d4538cf4f",
+          "total": 39008,
+          "peak": 40,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 4000
+    },
+    {
+      "name": "ceil_div",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 600,
+          "sha256": "d12a80dae857fbc9d1cf7b2575fba982fd1ce9ed473b0ee9cef9df769b2df5ac",
+          "total": 45000,
+          "peak": 45,
+          "rejectTotal": 321,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 616,
+          "sha256": "eeed167f45711d0833edf6764b4c686bb359342166d01320c82a25312cc3c032",
+          "total": 43000,
+          "peak": 43,
+          "rejectTotal": 313,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 584,
+          "sha256": "48c1bb8fdf615385e344e90067edc49a56e27fdbe95c036f9c7cebaaeeda15af",
+          "total": 39000,
+          "peak": 39,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 6000
+    },
+    {
+      "name": "and_mask",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 568,
+          "sha256": "46a97b4430b3b7964f619ddbc1f71def092e9b1a1c1de3648a31d28345db32e2",
+          "total": 41000,
+          "peak": 41,
+          "rejectTotal": 321,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 584,
+          "sha256": "7b42b2883105079973b0f85ac6c1a7ec32ee902973e151b8c9a5605829784630",
+          "total": 39000,
+          "peak": 39,
+          "rejectTotal": 313,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 568,
+          "sha256": "4ebc0d51de5e82b9a993bf463a5db13f404742f48edebdca751afd20ab4cdd28",
+          "total": 37000,
+          "peak": 37,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 4000
+    },
+    {
+      "name": "or_mask",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 568,
+          "sha256": "f1c1b10112ef5094db5f692bfcb09b50c3ae3e6bf6491e54a92dac91ba3bca20",
+          "total": 41000,
+          "peak": 41,
+          "rejectTotal": 321,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 584,
+          "sha256": "2cb9a4a8aac014b95d7ffeb2347d1a17399dc17acc5efcb29f013c4c9475716e",
+          "total": 39000,
+          "peak": 39,
+          "rejectTotal": 313,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 568,
+          "sha256": "a92ec9ad412ea2b71156a32e1879256b16d4f6ac6621ffb168c8bde44ed8f8ab",
+          "total": 37000,
+          "peak": 37,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 4000
+    },
+    {
+      "name": "toggle",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 568,
+          "sha256": "f165b164b2fdc1f3d36a9827519595b6e7bdfe3d6df6aeb463d2e1894a40ac61",
+          "total": 41000,
+          "peak": 41,
+          "rejectTotal": 321,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 584,
+          "sha256": "993d66dbb2fbab2b69ec12ca6ffd286d4691e1e2d7226bed041fe72adf20186e",
+          "total": 39000,
+          "peak": 39,
+          "rejectTotal": 313,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 568,
+          "sha256": "6d2e3fb2aed6d44653b81c05f763ed28602890bec4797f9374d3a4e2f2f316d8",
+          "total": 37000,
+          "peak": 37,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 4000
+    },
+    {
+      "name": "select_bits",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 592,
+          "sha256": "7f3cefc301750ebfaa857074c11c45b9a923d8484740c9b77b8d48cf856e8e41",
+          "total": 44000,
+          "peak": 44,
+          "rejectTotal": 323,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 608,
+          "sha256": "2c9a8d8324f5fbde6e902f2045418f32cc4a517918af392e96097b490dc9ed56",
+          "total": 42000,
+          "peak": 42,
+          "rejectTotal": 315,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 584,
+          "sha256": "2c94a48f6f63b97a6a15044d630a41dec1459fe6b69b7ac8055e078903545ff8",
+          "total": 39000,
+          "peak": 39,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 5000
+    },
+    {
+      "name": "update_mask",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 592,
+          "sha256": "65e742757680b7553da2c0164816e53eaa0b5df6634f5bca16a9267ce0063df6",
+          "total": 44000,
+          "peak": 44,
+          "rejectTotal": 321,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 608,
+          "sha256": "626dcf275fe0fd563f433f573df9aa08d3e6f1479aeacc93005742824a4bc179",
+          "total": 42000,
+          "peak": 42,
+          "rejectTotal": 313,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 592,
+          "sha256": "8e0ee7ea6b934d247b732e6aa301a61b32acfae92e5cf5f060eaf7d0182cc1ad",
+          "total": 40000,
+          "peak": 40,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 4000
+    },
+    {
+      "name": "low12",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 560,
+          "sha256": "ba260dec85273a4c88280c72d8e950e4ccb7d2327abe92c50b1fd4b2b9c4df5a",
+          "total": 40000,
+          "peak": 40,
+          "rejectTotal": 317,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 576,
+          "sha256": "27cf7934e4f1c2f5f4311aa583ce99582345deac9c7f0b15f6596fdf3cd17925",
+          "total": 38000,
+          "peak": 38,
+          "rejectTotal": 309,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 568,
+          "sha256": "f4f5eb4f1f73e1c491695be4abbd2546291b231d9f9066a2ebeed73cebcb006a",
+          "total": 37000,
+          "peak": 37,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 3000
+    },
+    {
+      "name": "minimum",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 576,
+          "sha256": "a8725c89f3d561355801c0e6d632a9eb4de63b57693eaeddae883d32d4540ae5",
+          "total": 41499,
+          "peak": 42,
+          "rejectTotal": 321,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 592,
+          "sha256": "4be06977a4f0d42b9ff4f062021f7dc5ae86b3be0e416e71a15d7415d07eacea",
+          "total": 39499,
+          "peak": 40,
+          "rejectTotal": 313,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 576,
+          "sha256": "05a15bf548405086dbd27cbdaa240c59e8a9392338712e72030e20d6f772c615",
+          "total": 37499,
+          "peak": 38,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 4000
+    },
+    {
+      "name": "maximum",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 576,
+          "sha256": "e02023905a94db9ba8cbcf789b79c0271190643391b07aafac9cf5df19ba3d65",
+          "total": 41504,
+          "peak": 42,
+          "rejectTotal": 321,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 592,
+          "sha256": "3e14bceab60f3648d233448f753dc42c9173bb9013e1df7aa574b1733eea048c",
+          "total": 39504,
+          "peak": 40,
+          "rejectTotal": 313,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 576,
+          "sha256": "285609af0b1b991b80e667dc8e21ce93babed6b83d9f8db68b0a83f2c7cf4181",
+          "total": 37504,
+          "peak": 38,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 4000
+    },
+    {
+      "name": "cap_sum",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 592,
+          "sha256": "4f4037d7d32cfbf122c762a8c1ea7defd6107397329540dbf8440f7b54405f09",
+          "total": 43819,
+          "peak": 44,
+          "rejectTotal": 323,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 608,
+          "sha256": "76d24f1e2db737d620252d4aafa5677e19573456632a2a6529256d9fd47b8dcb",
+          "total": 41819,
+          "peak": 42,
+          "rejectTotal": 315,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 584,
+          "sha256": "f75f20ceefb45bf0e9b14e346506267b9c02bea28d5a232476a435e783f84bf0",
+          "total": 38819,
+          "peak": 39,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 5000
+    },
+    {
+      "name": "floor_sub",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 616,
+          "sha256": "29b387f7f86ebdcd708129ccc88bd84c32d600e07bfb892cc001d4311066def0",
+          "total": 45986,
+          "peak": 47,
+          "rejectTotal": 317,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 632,
+          "sha256": "8dfc1fe97228d74b5517f233a6967a79d4cd2955fcd4310595113b7dcba8971f",
+          "total": 43986,
+          "peak": 45,
+          "rejectTotal": 309,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 624,
+          "sha256": "8762f7516cc631e50c3e033aa80764ac4bb09bd6669b4c42dd60380ac9198d02",
+          "total": 42986,
+          "peak": 44,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 3000
+    },
+    {
+      "name": "above_limit",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 600,
+          "sha256": "950ecc2a3ea788abdaab1e40119295e1d27647042b7b2115c0fbeeb4b1af2ae4",
+          "total": 44182,
+          "peak": 45,
+          "rejectTotal": 323,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 616,
+          "sha256": "10495f4941d939eb68e95bb8cd9207c11cff3840cde6ccfd93f1da8c2aed1afe",
+          "total": 42182,
+          "peak": 43,
+          "rejectTotal": 315,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 592,
+          "sha256": "2eb36f65374c1b5fecbc79b0885cb124848414f570734d5f01b3e5363d5dc4e0",
+          "total": 39182,
+          "peak": 40,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 5000
+    },
+    {
+      "name": "equal",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 584,
+          "sha256": "027fc652474addb4397a7d9b9ecbc42e3603e89ec13f2d198980389c05115284",
+          "total": 42997,
+          "peak": 43,
+          "rejectTotal": 321,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 600,
+          "sha256": "940adf47333e9767f6307602f712eda65d20aed17c61beb9ab5a6463b4aed2e2",
+          "total": 40997,
+          "peak": 41,
+          "rejectTotal": 313,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 584,
+          "sha256": "6444376ef18350351ef587ce0a67b89b7bed87e1d1a4dff7f3e5398d82c0c0f2",
+          "total": 38997,
+          "peak": 39,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 4000
+    },
+    {
+      "name": "amm_out",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 624,
+          "sha256": "1117ce82b077e1a41b985fc98587c15b363246aec83de015691c576185244f6a",
+          "total": 48000,
+          "peak": 48,
+          "rejectTotal": 323,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 640,
+          "sha256": "074fbbea58f420ecae18208a63dd78e24d603cb8d2c0ce4ef20be5b04a9b97c8",
+          "total": 46000,
+          "peak": 46,
+          "rejectTotal": 315,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 584,
+          "sha256": "40847e834233ff3ec798a571d3bb26f6d213ef7ae3fd4ab22d42576e3beb59ea",
+          "total": 39000,
+          "peak": 39,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 9000
+    },
+    {
+      "name": "fee_floor",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 592,
+          "sha256": "d3a1e40dbb1e2dab39e26a16b4d4b9411741f5aac180199ef4e3201171b640b3",
+          "total": 44000,
+          "peak": 44,
+          "rejectTotal": 321,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 608,
+          "sha256": "64c523c3a42bafb6987e4fd3eab6a834fc2daa12da5808b2c4a2082c0455b7c3",
+          "total": 42000,
+          "peak": 42,
+          "rejectTotal": 313,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 576,
+          "sha256": "a7c4c8588f693511009d6d566d9687f2a0e7654991481098b438a866c56ddb3d",
+          "total": 38000,
+          "peak": 38,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 6000
+    },
+    {
+      "name": "fee_ceil",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 600,
+          "sha256": "f1625ebd2d76b6110a98c7e02ece496e20a547d1fa805a0c965a7bbc41f47bbf",
+          "total": 45000,
+          "peak": 45,
+          "rejectTotal": 321,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 616,
+          "sha256": "7bed52ec67e16f80c158cd5d9475b1769f652670864ecff245e6ec0edadbdc56",
+          "total": 43000,
+          "peak": 43,
+          "rejectTotal": 313,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 584,
+          "sha256": "86c15fb682b052b379e5ae59c9d26de825f89973dccced9c02d31849bbff5cd2",
+          "total": 39000,
+          "peak": 39,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 6000
+    },
+    {
+      "name": "after_fee",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 600,
+          "sha256": "8e54143777bf117e050a444b958a4c3b17f0ce6f6138d4cdb311625bc3a132ef",
+          "total": 45000,
+          "peak": 45,
+          "rejectTotal": 321,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 616,
+          "sha256": "b6b5803c805a1c220551a091914b30b3cd1139747c749599f0249ba2b9699005",
+          "total": 43000,
+          "peak": 43,
+          "rejectTotal": 313,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 584,
+          "sha256": "2bb1b4b1d9e3420f2f7f13e63b25b2e4525ea4571ee1d1d0de954152100adbda",
+          "total": 39000,
+          "peak": 39,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 6000
+    },
+    {
+      "name": "impact_bps",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 616,
+          "sha256": "19f30020b3db81c468ce14cbee177008d429c2437de893fc52b9646d240aea81",
+          "total": 47000,
+          "peak": 47,
+          "rejectTotal": 321,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 632,
+          "sha256": "43f3b473e854164ca5bcede38fcca38f0c5688afa711aac017556ad1a558db92",
+          "total": 45000,
+          "peak": 45,
+          "rejectTotal": 313,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 584,
+          "sha256": "b78788e5efb2105645dbba71bd2292b0724acb41a8f8af8b0641fc21e5a70ad0",
+          "total": 39000,
+          "peak": 39,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 8000
+    },
+    {
+      "name": "gross_up",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 632,
+          "sha256": "64abdeaa592aa96e7c595ecb2a0261e8ed60fffeede8e187f4d398f6a2c1c58f",
+          "total": 49000,
+          "peak": 49,
+          "rejectTotal": 321,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 648,
+          "sha256": "44a924a73ebba4ea43bf69f7bc90fdd7de21fc6d9e62d7ea7769922f3a624c7f",
+          "total": 47000,
+          "peak": 47,
+          "rejectTotal": 313,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 600,
+          "sha256": "934bbb0f623817538beaf5ce2e29144cd1dd719b96da5f5cc58eb88dd693f4af",
+          "total": 41000,
+          "peak": 41,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 8000
+    },
+    {
+      "name": "share_floor",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 616,
+          "sha256": "f29ff6b21a8e463bb7ccdb857d6286cecbf793c92e69b9af158005ce2529f790",
+          "total": 47000,
+          "peak": 47,
+          "rejectTotal": 323,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 632,
+          "sha256": "144a4f6067b44150c96b255bf95d4d7f6374139ef1a72b73c885eb0451220756",
+          "total": 45000,
+          "peak": 45,
+          "rejectTotal": 315,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 576,
+          "sha256": "bd9164da530d0310f5cf58d3454001ecf38a6df6a9d4d4d980db5918db551b1e",
+          "total": 38000,
+          "peak": 38,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 9000
+    },
+    {
+      "name": "share_ceil",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 640,
+          "sha256": "acd7a5c098356ab3bf226ed40f92e045f735048360cad1feef670173ccd8db67",
+          "total": 50000,
+          "peak": 50,
+          "rejectTotal": 323,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 656,
+          "sha256": "80cf587aa5c6037b64b1f20bab09bc71866007f01f50096c4d4aa6eb4a6842ef",
+          "total": 48000,
+          "peak": 48,
+          "rejectTotal": 315,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 600,
+          "sha256": "2cf323d42a3f2179d26dceec0be9063da1b73b3afcfc145bbb09800cd6729c17",
+          "total": 41000,
+          "peak": 41,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 9000
+    },
+    {
+      "name": "vesting",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 640,
+          "sha256": "1712d22cb88145bb4f1494a143932ddafceb963e4c4b2ef29a9b426cdd73e5b6",
+          "total": 45493,
+          "peak": 49,
+          "rejectTotal": 323,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 656,
+          "sha256": "cc76f0473306f2eaa043267ccd5e50b296e1c91704e59df344e7b06409b566f9",
+          "total": 43493,
+          "peak": 47,
+          "rejectTotal": 315,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 632,
+          "sha256": "62081c8b77f70b3f3ace6cccfed0c2aeea05bbc971de62bdeb8b453088f1f295",
+          "total": 40493,
+          "peak": 44,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 5000
+    },
+    {
+      "name": "residual",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 584,
+          "sha256": "948653505b8bb93922780dfd4eb3d41f1207dfd1225656c26777a97020d89938",
+          "total": 43000,
+          "peak": 43,
+          "rejectTotal": 321,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 600,
+          "sha256": "3183bbe04cff0d5f06beb5d4df639b474199c03f88a4339db40b55cb518b13a1",
+          "total": 41000,
+          "peak": 41,
+          "rejectTotal": 313,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 568,
+          "sha256": "7a31193bb6303a8c2dfca368578574f3d43455ba0984631d69015f998d277859",
+          "total": 37000,
+          "peak": 37,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 6000
+    },
+    {
+      "name": "credit",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 560,
+          "sha256": "2173f9ab963e79a4e50728bba6434e4d26f4ca53b303697e8448ea1ca7734b31",
+          "total": 40000,
+          "peak": 40,
+          "rejectTotal": 317,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 576,
+          "sha256": "5ff10ca468560dbe26aab6e3f56699037342b2b975e4ea317396286921bff850",
+          "total": 38000,
+          "peak": 38,
+          "rejectTotal": 309,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 568,
+          "sha256": "de112b6295dcc56905f33d492d01a2546e47a53e13ed4df8d6f7ee08ed847116",
+          "total": 37000,
+          "peak": 37,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 3000
+    },
+    {
+      "name": "interest",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 600,
+          "sha256": "174c8b8dad6aa198c776037e509a04701c2c37f80e1c8d3481574e66237054ef",
+          "total": 45000,
+          "peak": 45,
+          "rejectTotal": 314,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 616,
+          "sha256": "b22bc51c51d37949393b9fdf8749b72f7232c93013fe8b9b6bbf90498d1dd7d5",
+          "total": 43000,
+          "peak": 43,
+          "rejectTotal": 306,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 592,
+          "sha256": "dfdd792fabdb4ac174254856733be362d307c7848e13b88a5d725ef060ebef96",
+          "total": 40000,
+          "peak": 40,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 5000
+    },
+    {
+      "name": "mean3",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 600,
+          "sha256": "f3c57ff46caaabf87aa80f7915cfc681da7d198d051f12e94a756591c7e634fc",
+          "total": 45000,
+          "peak": 45,
+          "rejectTotal": 323,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 616,
+          "sha256": "7c8274a6d8fdeab9960255d856de9633843bc26d2cc82212b3c90c31e5008394",
+          "total": 43000,
+          "peak": 43,
+          "rejectTotal": 315,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 584,
+          "sha256": "3076088b1039c708a9715310761a9b9e6073f99f4685ed057de0ae8c937861db",
+          "total": 39000,
+          "peak": 39,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 6000
+    },
+    {
+      "name": "weighted_mean",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 648,
+          "sha256": "2e0fbac92bc7ba073cb7f7d0d9f582237220ee4734b296cd693c6b6d99c5a995",
+          "total": 51000,
+          "peak": 51,
+          "rejectTotal": 323,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 664,
+          "sha256": "145c22634f47d0a1c9bbc510eea799146b1f81815b3e4c3b93f0b15cddfbab59",
+          "total": 49000,
+          "peak": 49,
+          "rejectTotal": 315,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 608,
+          "sha256": "182361e35944af5c2273445890a02111196a7910fed21a654c32243d826857b1",
+          "total": 42000,
+          "peak": 42,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 9000
+    },
+    {
+      "name": "norm2",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 608,
+          "sha256": "e318da56aa73f07ef3dd9e18ad755f22cdb8643d5e7f001a0c0f5e7adac83d97",
+          "total": 46000,
+          "peak": 46,
+          "rejectTotal": 323,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 624,
+          "sha256": "c5b825660e793e7338d0f7525cfb1b53d937c46f4ecf1f478702d7b193108446",
+          "total": 44000,
+          "peak": 44,
+          "rejectTotal": 315,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 600,
+          "sha256": "a3c25217623f0c1aea57e5ac0153b72c8bf96b4bbb8d6aa4e911fcea1db6f5e8",
+          "total": 41000,
+          "peak": 41,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 5000
+    },
+    {
+      "name": "moving_average",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 576,
+          "sha256": "7ec0f3a070cbff2d9a642ac395f87856da00e7038807fdc92f3c593410d8b407",
+          "total": 42000,
+          "peak": 42,
+          "rejectTotal": 317,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 592,
+          "sha256": "251f5e82a28a4f9d1bacbba344e5f1cc3d166bd478d4f7ea8997f26229b59117",
+          "total": 40000,
+          "peak": 40,
+          "rejectTotal": 309,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 584,
+          "sha256": "d51b4e8d9d14134bd84c0d1517e38bcf95b0eb173a09199706a7f0aa3a7a390b",
+          "total": 39000,
+          "peak": 39,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 3000
+    },
+    {
+      "name": "midpoint",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 576,
+          "sha256": "1a3b67806784095f28ce19a188a7ee82db2275e551335a2dbfe57fb534f08e37",
+          "total": 42000,
+          "peak": 42,
+          "rejectTotal": 321,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 592,
+          "sha256": "a76b2fd0e137f15bc2738437378ac0727c4ef808f0ff755638cee375c74de68b",
+          "total": 40000,
+          "peak": 40,
+          "rejectTotal": 313,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 576,
+          "sha256": "227d839013b3f44eeaafc307cdda289271cb52409cb30fe9bb4409c419aa4cbc",
+          "total": 38000,
+          "peak": 38,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 4000
+    },
+    {
+      "name": "squared_difference",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 616,
+          "sha256": "666438f765e3d38260a3d47a75a34028e025252fabae76d2a398e978663ed7df",
+          "total": 47000,
+          "peak": 47,
+          "rejectTotal": 321,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 632,
+          "sha256": "7d244aa0e3b89f4249218bdcf3ca12fb8b824d19cc5059d7d91cde579b65b89d",
+          "total": 45000,
+          "peak": 45,
+          "rejectTotal": 313,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 616,
+          "sha256": "f2e5178c91c3a79809a27edf0302c97e0900a70a739515b0419e52138ba63ca6",
+          "total": 43000,
+          "peak": 43,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 4000
+    },
+    {
+      "name": "utilization",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 624,
+          "sha256": "6ddfc42a8502933007b1219c2d7fadab36813de59e95e89b366392481d00f7f5",
+          "total": 48000,
+          "peak": 48,
+          "rejectTotal": 323,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 640,
+          "sha256": "da53b149c5d33e1666db9464da1bdda81ec3567b5ce42402f31fb2cd10a30a77",
+          "total": 46000,
+          "peak": 46,
+          "rejectTotal": 315,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 584,
+          "sha256": "6712e7066b57621281cef1473bfa32f597382990719dc99199e461bb20e43a25",
+          "total": 39000,
+          "peak": 39,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 9000
+    },
+    {
+      "name": "healthy",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 608,
+          "sha256": "f6c1112f9aa3313481b96ede19f41a1eb796a577e7edf8150394493c11cf1b65",
+          "total": 45750,
+          "peak": 46,
+          "rejectTotal": 323,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 624,
+          "sha256": "cb492b0e06b08b917af98ca4d294d93b0e58234d1f615fe81da293becf9bbafa",
+          "total": 43750,
+          "peak": 44,
+          "rejectTotal": 315,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 600,
+          "sha256": "6fe0ac16488d4c9888c3f2ca21b616712e1ddeaf0fa5281602a0c13fbee73402",
+          "total": 40750,
+          "peak": 41,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 5000
+    },
+    {
+      "name": "shortfall",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 632,
+          "sha256": "0148aaf1c552e82a4d9cef32bc2447d23561499cd520d066e91921ce09a0089a",
+          "total": 48650,
+          "peak": 49,
+          "rejectTotal": 321,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 648,
+          "sha256": "b66cef31a7fa7e7b2b5bb2be66e6bd5c3ed8ddb276b33395744e591b3f630f70",
+          "total": 46650,
+          "peak": 47,
+          "rejectTotal": 313,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 632,
+          "sha256": "dde7966e2f0a9f756ebc7f639a65d168de1290c0521e79779903d731e634b03d",
+          "total": 44650,
+          "peak": 45,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 4000
+    },
+    {
+      "name": "haircut",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 608,
+          "sha256": "a5c040f3828a263ed92dcd1d18f4213f32fcc7a0c4b5a1f17156310a7f4c8da1",
+          "total": 46000,
+          "peak": 46,
+          "rejectTotal": 321,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 624,
+          "sha256": "0624af68b49675160ca624345fe5ed3419aabcce836472f8e8f8846479c50a2d",
+          "total": 44000,
+          "peak": 44,
+          "rejectTotal": 313,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 592,
+          "sha256": "11dbc901933f744d0edfa4501058600fc8f407c171c9bce3741c38e7c35fd8d6",
+          "total": 40000,
+          "peak": 40,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 6000
+    },
+    {
+      "name": "coverage_bps",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 600,
+          "sha256": "c5d4d1001c25acc9dcba7070185047c297a507cfdfe72c3140b5068742b03e33",
+          "total": 45000,
+          "peak": 45,
+          "rejectTotal": 317,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 616,
+          "sha256": "924782aa3fe956a46770d34f322005f82556030b1318ff3d98e90282ace718af",
+          "total": 43000,
+          "peak": 43,
+          "rejectTotal": 309,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 576,
+          "sha256": "34b2b5e3f931d6f2ff2f044abf3f470fd3ff8b5239b75cb3d8ee41927adbba65",
+          "total": 38000,
+          "peak": 38,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 7000
+    },
+    {
+      "name": "escrow",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 576,
+          "sha256": "8fe0f4dab10bdc5eb10c4ffe7c08245ef661affdb2fe86853cc04c866352b9f2",
+          "total": 41493,
+          "peak": 42,
+          "rejectTotal": 317,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 592,
+          "sha256": "a7141590b7e5faf52b1db6f26615f0e748bbd9870b900eab8a1293bd69d424fc",
+          "total": 39493,
+          "peak": 40,
+          "rejectTotal": 309,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 584,
+          "sha256": "25fd60963d413fed3da78c786fa1f534dc970532f202654c83b937f90791644b",
+          "total": 38493,
+          "peak": 39,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 3000
+    },
+    {
+      "name": "priority_fee",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 600,
+          "sha256": "ea960867be3a048b89cec31bb8d91f8429562629db5d5ac3e810c6b6c7bec336",
+          "total": 45000,
+          "peak": 45,
+          "rejectTotal": 321,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 616,
+          "sha256": "a37c458f52bec7e017c7d7342df22ae3b2d0fcbbc2dded63f1392e85da7ce521",
+          "total": 43000,
+          "peak": 43,
+          "rejectTotal": 313,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 584,
+          "sha256": "da87d97435347088c796cc35647b2e3dfe0c213ace6b26a374f7d4a27efcef41",
+          "total": 39000,
+          "peak": 39,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 6000
+    },
+    {
+      "name": "cu_headroom",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 624,
+          "sha256": "dd80df6a3b0a6091b8f943e5b3d93e4b5adeee9a1eb88c784017126be72af019",
+          "total": 47008,
+          "peak": 48,
+          "rejectTotal": 321,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 640,
+          "sha256": "513f764807baf8ecbb7f34df5be8ea860c4a83b273d0981fd95ca63d4b13489d",
+          "total": 45008,
+          "peak": 46,
+          "rejectTotal": 313,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 624,
+          "sha256": "efc261b4ce8985421fd689ca6011a96df6f5291f56e1abd9f283d9c34fe70c36",
+          "total": 43008,
+          "peak": 44,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 4000
+    },
+    {
+      "name": "fits_budget",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 600,
+          "sha256": "5a6e7a9c9a83214f7bf640df522a3cd7d3626337f1bc5a3d48cc3b16c323203a",
+          "total": 44818,
+          "peak": 45,
+          "rejectTotal": 323,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 616,
+          "sha256": "036c2772aa457acb1ecc42987a67b4d9268f34dc8b6fda0560a367b4598f74a8",
+          "total": 42818,
+          "peak": 43,
+          "rejectTotal": 315,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 592,
+          "sha256": "cd64697c4adc245cdf9de4771b1e085287f0916d7467b5de2c260fc01934be4a",
+          "total": 39818,
+          "peak": 40,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 5000
+    },
+    {
+      "name": "epoch_index",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 576,
+          "sha256": "534b2651f3554ff371c5ae3e91c7dbb6eee5bf80deee0510421cefe9f43074b0",
+          "total": 42000,
+          "peak": 42,
+          "rejectTotal": 314,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 592,
+          "sha256": "944c30039d9608e2091acbf7a67843e72f3195f076fdcf965abb96454cdd219a",
+          "total": 40000,
+          "peak": 40,
+          "rejectTotal": 306,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 568,
+          "sha256": "ff2ebd0903b93100d213887d8ebbc45a9d3a988da5a8b004b9a412116e4c6b22",
+          "total": 37000,
+          "peak": 37,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 5000
+    },
+    {
+      "name": "slot_in_epoch",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 576,
+          "sha256": "4f6e7a308246d90d33335526292591a29733e864f06f8df96b3cd89f4f3586e0",
+          "total": 42000,
+          "peak": 42,
+          "rejectTotal": 314,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 592,
+          "sha256": "498e044d2d48dc93d55124de827680753e1193130b49c22e06d751f3581ca05a",
+          "total": 40000,
+          "peak": 40,
+          "rejectTotal": 306,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 568,
+          "sha256": "b0f644937a29ed4027a4a7eb1fefcf9e829969228af12f8c1afc27d8be901169",
+          "total": 37000,
+          "peak": 37,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 5000
+    },
+    {
+      "name": "padded_bytes",
+      "rows": [
+        {
+          "pass": "rust",
+          "bytes": 568,
+          "sha256": "70f3e3e3a4c17038c6b9856ca92be48e3f1afa622951a4704a0521c81b7d85c9",
+          "total": 41000,
+          "peak": 41,
+          "rejectTotal": 317,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "cold",
+          "bytes": 584,
+          "sha256": "d8cf5c41dbe9f81bb34a411b77ef36942ccec9f34dec179962f10651a73f51b3",
+          "total": 39000,
+          "peak": 39,
+          "rejectTotal": 309,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        },
+        {
+          "pass": "bounded",
+          "bytes": 576,
+          "sha256": "cfef323f915021ccc885df5b308343a7e3e42dd9b5d6ed197db3e85ef2183419",
+          "total": 38000,
+          "peak": 38,
+          "rejectTotal": 299,
+          "valid": 1000,
+          "rejected": 14,
+          "differences": 0,
+          "moreExpensive": 0,
+          "first": null
+        }
+      ],
+      "selected": "bounded",
+      "saved": 3000
+    }
+  ]
+}
