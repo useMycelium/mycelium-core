@@ -9,7 +9,7 @@ From the Core repository root, use Node 24 and run
     node solana/optimize/local/demo.mjs ./amm-demo
     node solana/optimize/local/select.mjs ./review ./amm-demo/rust.so ./amm-demo/cases.json ./amm-demo/cold.so ./amm-demo/wrong-formula.so ./amm-demo/bounded.so
 
-Replace the example paths with your own. Supply a fresh output directory. If you omit all candidates, automatic rewrites are supported only for an exact match to one of the 48 v0.40 Rust binaries. Unknown builds require precompiled candidates.
+Replace the example paths with your own. Supply a fresh output directory. By default, omitting the candidates requires an exact match to one of the 48 v0.40 Rust binaries. See the optional --generate mode below for other supported builds.
 
 ## Fixtures
 
@@ -22,3 +22,20 @@ Every simulation starts from the fixture state. The selected build must match th
 Open index.html locally. results.json records hashes, decisions and counts. comparison-N.json contains every pair. case-N.json isolates the first mismatch or cost regression for diagnostic replay with the underlying comparison engine. A single-case witness cannot qualify a build. selected.so appears only on a strict improvement and is a byte-for-byte copy of the selected candidate. Exit 0 means a completed assessment, including a decision to keep the baseline. Check selected.improved in results.json before consuming a build.
 
 LiteSVM signature checks are disabled in this local comparison. Logs, signature validity, CPI traces, sequential state changes and untested inputs are outside the comparison. A matched sample does not establish full program equivalence. No files are uploaded by the runner. Keep local reports private because they can contain fixture inputs and account details.
+
+## Generate candidates for a compiled program
+
+To try the two Rust examples from outside the 48-build benchmark manifest, run from the repository root
+
+    node solana/optimize/local/generate-demo.mjs ./fee-demo
+    node solana/optimize/local/select.mjs --generate ./review ./examples/behavior/floor-rs.so ./fee-demo/cases.json
+
+For your own build, substitute your own trusted program and matching fixture file. The example inputs apply to the example ABI only. This command reads the existing .so and creates a new directory. No source compiler, network service or signing key is involved.
+
+    node solana/optimize/local/select.mjs --generate ./my-report ./my-rust.so ./my-cases.json
+
+For exact benchmark binaries this keeps the specialized passes described above. Otherwise the opt-in generator accepts two compact sBPF v3 ELF layouts with executable code at file offset 120 or 240, up to 16,384 instructions, and a restricted set of single-slot instructions. Programs with calls, relocations or other layouts are unsupported. For those, use the ordinary comparison command with your own candidates. Unsupported generation stops without creating a report. The generator does not infer the source language.
+
+The direct-exit pass replaces unconditional jumps to an exit with an exit at the jump site. The deferred-error pass moves an immediate assignment to the return register onto failure paths when the success path overwrites it before use. The tool also tries the combination when both apply. Read the original instruction indices in the report and check the size tradeoff. A cheaper build can be larger. The simulator measures the supplied cases with signature verification disabled. Keep all generated builds local for review.
+
+Open index.html or choose My builds in Studio Optimize and select results.json with all comparison-N.json files from a single report directory. The Studio importer checks up to 64 MiB of combined JSON. When selected.so exists you can compare its hash in Studio. Clear the report after review.
