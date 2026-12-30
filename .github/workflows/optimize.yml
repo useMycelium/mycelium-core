@@ -30,3 +30,24 @@ jobs:
       - run: node --test solana/optimize/local/local.test.mjs
       - run: node --test solana/optimize/local/generate.test.mjs
       - run: node solana/optimize/batch/check.mjs
+  source:
+    name: Rust source profile replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --prefix solana --ignore-scripts --no-audit --no-fund
+      - name: Build and replay the trusted Rust example
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I solana/optimize/source/tools.py "$RUNNER_TEMP/mycelium-tools"
+          export MYCELIUM_PLATFORM_TOOLS="$RUNNER_TEMP/mycelium-tools/v1.57-linux-x86_64"
+          node --test solana/optimize/source/source.test.mjs
+          node solana/optimize/source/demo.mjs "$RUNNER_TEMP/tiered-demo"
