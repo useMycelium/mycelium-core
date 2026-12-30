@@ -5,6 +5,8 @@ on:
     paths:
       - solana/optimize/**
       - solana/fixtures.mjs
+      - solana/compare.mjs
+      - solana/behavior.mjs
       - solana/package*.json
       - .github/workflows/optimize.yml
   workflow_dispatch:
@@ -25,4 +27,5 @@ jobs:
           package-manager-cache: false
       - run: npm ci --prefix solana --ignore-scripts --no-audit --no-fund
       - run: node --test solana/optimize/batch/batch.test.mjs
+      - run: node --test solana/optimize/local/local.test.mjs
       - run: node solana/optimize/batch/check.mjs
