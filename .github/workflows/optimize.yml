@@ -1,0 +1,28 @@
+name: Rust optimization
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - solana/optimize/**
+      - solana/fixtures.mjs
+      - solana/package*.json
+      - .github/workflows/optimize.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  batch:
+    name: Signed replay of 48 workloads
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --prefix solana --ignore-scripts --no-audit --no-fund
+      - run: node --test solana/optimize/batch/batch.test.mjs
+      - run: node solana/optimize/batch/check.mjs
