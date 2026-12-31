@@ -19,6 +19,16 @@ function correct(a,expected) {
   return Number.isSafeInteger(a.cu) && a.cu>0 && (expected==="success"
     ? a.outcome==="success" : a.outcome==="rejected" && a.code===expected);
 }
+function reasonFor(b) {
+  if (b.decision==="behavior mismatch") return b.issue
+    ? "Outcome or custom-code mismatch at "+b.issue.name+"."
+    : b.changed+" case(s) changed outcome or custom code.";
+  if (b.decision==="cost increase") return b.issue
+    ? "Cost increase on "+b.increases+" case(s); first at "+b.issue.name+": "+b.issue.before.cu+" → "+b.issue.after.cu+" CU."
+    : "Cost increase on "+b.increases+" case(s).";
+  if (b.decision==="no saving") return "No strict reduction in total success CU.";
+  return "Eligible: matches every outcome and custom code with no per-case increase and lower total success CU.";
+}
 
 export function assess(rows,cases) {
   check(cases.length>0 && rows.length===cases.length,"Missing cases");
@@ -107,6 +117,7 @@ export function run(dir,baseFile,fixtureFile,files=[],auto=false) {
       entry.issue=details;
       entry.witnessFile="case-"+entry.id+".json";
     }
+    entry.reason=reasonFor(entry);
     builds.push(entry);
     pairReports.push({report,witness});
   }

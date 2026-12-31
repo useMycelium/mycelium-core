@@ -23,7 +23,7 @@ LiteSVM simulates these inputs with signature checks disabled. This result appli
 
 - [Replay the token payout and Pinocchio timelock studies](solana/studies/README.md) to inspect rollback, custom errors and compiler costs.
 - [Compare or rewrite a compiled program](solana/optimize/local/README.md) with Node 24. Automatic generation supports selected compact sBPF v3 layouts. You can also supply compiled candidates.
-- [Compare Rust build profiles](solana/optimize/source/README.md) with Anza platform-tools v1.57 on trusted source.
+- [Compare Rust build profiles](solana/optimize/source/README.md) with Anza platform-tools v1.57 on trusted source. The runner writes one `studio.json` for Studio with provenance and a rejection reason per candidate.
 - [Review the Solana policy](solana/POLICY.md) to understand which builds a pull request checks.
 
 Bun and Lean are needed for the scalar proof workflow below. The public verifier uses fixed tactics. Model-guided proof search is private research. The scalar checker accepts one supported function per file, up to 80 lines and 4,000 characters. The optional lean-svm and Rattle workflows have their own toolchains.

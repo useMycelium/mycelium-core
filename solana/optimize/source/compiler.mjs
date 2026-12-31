@@ -23,6 +23,16 @@ function exec(command, args, cwd, env) {
     maxBuffer: 32 * 1024 * 1024,
   }).trim();
 }
+// Run a command and turn a failure into a short, actionable message. Cargo
+// prints its own diagnostics to stderr, which stays visible above this line.
+function run(command, args, cwd, env, hint) {
+  try {
+    return exec(command, args, cwd, env);
+  } catch (e) {
+    const status = e.status ?? e.code ?? "error";
+    throw new Error(hint + " (exit " + status + ").");
+  }
+}
 function inside(dir, path) {
   const rel = relative(dir, path);
   return rel !== "" && rel !== ".." && !rel.startsWith(".." + sep) && !rel.startsWith(sep);
@@ -56,9 +66,13 @@ function snapshot(metadata) {
 
 export function compiler(input, temp, platform, remapCargoHome = false) {
   check(platform, "Set MYCELIUM_PLATFORM_TOOLS to the Anza platform-tools v1.57 directory.");
+  check(existsSync(platform), "MYCELIUM_PLATFORM_TOOLS does not exist: " + platform);
   const root = realpathSync(platform),
     rust = join(root, "rust", "bin"),
     llvm = join(root, "llvm", "bin");
+  for (const tool of ["rust/bin/cargo", "rust/bin/rustc", "llvm/bin/llvm-objcopy"])
+    check(existsSync(join(root, tool)), "Incomplete platform-tools: missing " + tool);
+  check(existsSync(input), "Cargo.toml not found: " + input);
   const manifest = realpathSync(input),
     cwd = dirname(manifest);
   check(basename(manifest) === "Cargo.toml", "Choose the program crate's Cargo.toml.");
@@ -89,22 +103,25 @@ export function compiler(input, temp, platform, remapCargoHome = false) {
     delete env.CARGO_TARGET_SBPFV3_SOLANA_SOLANA_RUSTFLAGS;
   }
   const cargo = join(rust, "cargo");
-  const rustc = exec(env.RUSTC, ["-Vv"], cwd, env);
+  const rustc = run(env.RUSTC, ["-Vv"], cwd, env, "Could not run the pinned rustc");
   check(
     rustc.includes("ae660768afd467d131776918a1627e18920b230c"),
     "Expected Anza platform-tools v1.57 rustc",
   );
-  const cargoVersion = exec(cargo, ["-V"], cwd, env);
+  const cargoVersion = run(cargo, ["-V"], cwd, env, "Could not run the pinned cargo");
   check(
-    exec(env.RUSTC, ["--print", "target-list"], cwd, env).split(/\r?\n/).includes(target),
+    run(env.RUSTC, ["--print", "target-list"], cwd, env, "Could not list rustc targets")
+      .split(/\r?\n/)
+      .includes(target),
     "Missing sBPF v3 target",
   );
   const info = JSON.parse(
-    exec(
+    run(
       cargo,
       ["metadata", "--format-version", "1", "--frozen", "--no-deps", "--manifest-path", manifest],
       cwd,
       env,
+      "Cargo metadata failed. Check the manifest and that dependencies are cached",
     ),
   );
   const pkg = info.packages.find((p) => realpathSync(p.manifest_path) === manifest);
@@ -148,7 +165,13 @@ export function compiler(input, temp, platform, remapCargoHome = false) {
       dir,
       "--message-format=json-render-diagnostics",
     ];
-    const events = exec(cargo, args, cwd, settings)
+    const events = run(
+      cargo,
+      args,
+      cwd,
+      settings,
+      "Cargo build failed for profile " + label + ". Check the crate and cached dependencies",
+    )
       .split(/\r?\n/)
       .map((s) => JSON.parse(s));
     const files = events

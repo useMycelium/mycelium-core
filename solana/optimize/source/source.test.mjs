@@ -87,6 +87,41 @@ test("the independent fee oracle rejects a wrong Rust implementation", () => {
   );
   assert(!existsSync(dir("oracle")));
 });
+test("a single-file Studio export records provenance and rejection reasons", () => {
+  const folder = dir("studio");
+  const r = evaluate(
+    folder,
+    input,
+    mock((n) => baseline(n === "rust" ? "amm_out" : "sum")),
+  );
+  const doc = JSON.parse(readFileSync(join(folder, "studio.json"), "utf8"));
+  assert.equal(doc.schema, "mycelium.studio/47");
+  assert.equal(doc.summary.schema, "mycelium.local-selection/1");
+  assert.equal(doc.pairs.length, r.selection.builds.length);
+  assert.equal(doc.binary, null);
+  assert.equal(doc.provenance.compiler.package, "<test>");
+  assert.equal(doc.provenance.fixtures.sha256, r.fixturesSha256);
+  assert.equal(doc.provenance.profiles.length, 6);
+  const rejected = doc.summary.builds[0];
+  assert.equal(rejected.decision, "behavior mismatch");
+  assert.match(rejected.reason, /mismatch/);
+});
+test("identical builds export a baseline-only Studio document", () => {
+  const folder = dir("identical");
+  const r = evaluate(
+    folder,
+    input,
+    mock(() => baseline("sum")),
+  );
+  const doc = JSON.parse(readFileSync(join(folder, "studio.json"), "utf8"));
+  assert.equal(doc.schema, "mycelium.studio/47");
+  assert.equal(doc.summary.builds.length, 0);
+  assert.equal(doc.summary.selected.improved, false);
+  assert.equal(doc.summary.base.sha256, r.selected.sha256);
+  assert.equal(doc.pairs.length, 0);
+  assert.equal(doc.binary, null);
+  assert.equal(doc.baseline.status, "sampled-match");
+});
 // Bun 1.3.5 runs node:test callbacks even with { skip: true }.
 // Select the registration function explicitly for the general Core suite.
 const testWithCompiler = process.env.MYCELIUM_PLATFORM_TOOLS ? test : test.skip;
