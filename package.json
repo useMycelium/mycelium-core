@@ -1,10 +1,11 @@
 {
   "name": "mycelium-core",
-  "version": "0.2.0",
+  "version": "0.45.0",
   "license": "Apache-2.0",
   "private": true,
   "type": "module",
   "scripts": {
+    "quickstart": "node solana/quickstart.mjs",
     "demo": "bun src/cli.ts emit examples/before.rs examples/regression.rs",
     "test": "bun test",
     "test:lean": "MYCELIUM_REQUIRE_LEAN=1 bun test",

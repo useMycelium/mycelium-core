@@ -57,14 +57,29 @@ jobs:
         with:
           path: examples/before.rs
 
+  quickstart:
+    name: Node 24 quickstart
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --prefix solana --ignore-scripts --no-audit --no-fund
+      - run: npm run quickstart
+
   release:
-    name: Publish v0.2.0
-    needs: test
+    name: Publish v0.45.0
+    needs: [test, quickstart]
     if: >-
       github.repository == 'useMycelium/mycelium-core' &&
       github.ref == 'refs/heads/main' &&
       github.event_name == 'push' &&
-      github.event.head_commit.message == 'release: Mycelium Core v0.2.0'
+      github.event.head_commit.message == 'release: Mycelium Core v0.45.0'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -76,10 +91,10 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -eu
-          if gh release view v0.2.0 >/dev/null 2>&1; then
+          if gh release view v0.45.0 >/dev/null 2>&1; then
             echo "The release already exists. Leaving it unchanged."
             exit 0
           fi
           gh api "repos/$GH_REPO/contents/RELEASES.md?ref=$GITHUB_SHA" --jq .content | base64 --decode > release.md
           test -s release.md
-          gh release create v0.2.0 --target "$GITHUB_SHA" --title "Mycelium Core v0.2.0" --notes-file release.md
+          gh release create v0.45.0 --target "$GITHUB_SHA" --title "Mycelium Core v0.45.0" --notes-file release.md
