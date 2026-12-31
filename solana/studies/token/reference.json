@@ -1,0 +1,116 @@
+{
+  "hashes": {
+    "classic": "7b44674b9704fa7640fbebfac68389f338b500b8c2bc29175c27ed66838b5a3c",
+    "pinocchio": "53e587eee80c786bcfba1450397d92179a0f01def776d19fb4ddf690d64431cc"
+  },
+  "control": [
+    {
+      "name": "Transfer",
+      "error": null,
+      "classic": 4644,
+      "pinocchio": 76
+    },
+    {
+      "name": "TransferChecked",
+      "error": null,
+      "classic": 6172,
+      "pinocchio": 105
+    },
+    {
+      "name": "Approve",
+      "error": null,
+      "classic": 2902,
+      "pinocchio": 126
+    },
+    {
+      "name": "Delegate transfer",
+      "error": null,
+      "classic": 4752,
+      "pinocchio": 83
+    },
+    {
+      "name": "Above allowance",
+      "error": 1,
+      "classic": 4582,
+      "pinocchio": 214
+    },
+    {
+      "name": "Revoke",
+      "error": null,
+      "classic": 2676,
+      "pinocchio": 108
+    },
+    {
+      "name": "Revoked delegate",
+      "error": 4,
+      "classic": 4471,
+      "pinocchio": 199
+    },
+    {
+      "name": "Wrong decimals",
+      "error": 18,
+      "classic": 5877,
+      "pinocchio": 223
+    },
+    {
+      "name": "Over balance",
+      "error": 1,
+      "classic": 4299,
+      "pinocchio": 181
+    },
+    {
+      "name": "Atomic rollback",
+      "error": 1,
+      "classic": 8943,
+      "pinocchio": 257
+    },
+    {
+      "name": "Two payouts",
+      "error": null,
+      "classic": 9288,
+      "pinocchio": 152
+    },
+    {
+      "name": "BurnChecked",
+      "error": null,
+      "classic": 4707,
+      "pinocchio": 126
+    },
+    {
+      "name": "MintToChecked",
+      "error": null,
+      "classic": 4498,
+      "pinocchio": 161
+    },
+    {
+      "name": "Self transfer",
+      "error": null,
+      "classic": 4374,
+      "pinocchio": 124
+    },
+    {
+      "name": "Zero transfer",
+      "error": null,
+      "classic": 6267,
+      "pinocchio": 122
+    }
+  ],
+  "costs": [
+    {
+      "name": "Two payouts",
+      "n": 100,
+      "plain": 152,
+      "batch": 359
+    },
+    {
+      "name": "Atomic rollback",
+      "n": 100,
+      "plain": 257,
+      "batch": 453
+    }
+  ],
+  "higher": 200,
+  "moved": 100,
+  "decision": "Keep separate instructions",
+  "rowsSHA256": "fc3eafc1da9b7d46c1108e892692d5432afb14bb1fb729b03bb00541075b2400"
+}

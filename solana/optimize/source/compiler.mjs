@@ -54,7 +54,7 @@ function snapshot(metadata) {
   return hash.digest("hex");
 }
 
-export function compiler(input, temp, platform) {
+export function compiler(input, temp, platform, remapCargoHome = false) {
   check(platform, "Set MYCELIUM_PLATFORM_TOOLS to the Anza platform-tools v1.57 directory.");
   const root = realpathSync(platform),
     rust = join(root, "rust", "bin"),
@@ -82,6 +82,12 @@ export function compiler(input, temp, platform) {
     CARGO_NET_OFFLINE: "true",
     CARGO_INCREMENTAL: "0",
   });
+  // The optional mapping makes dependency panic locations independent of the build host.
+  if (remapCargoHome) {
+    const home = realpathSync(env.CARGO_HOME);
+    env.CARGO_ENCODED_RUSTFLAGS = ["-C", "link-arg=-z", "-C", "link-arg=defs", "--remap-path-prefix=" + home + "=/mycelium/cargo"].join("\x1f");
+    delete env.CARGO_TARGET_SBPFV3_SOLANA_SOLANA_RUSTFLAGS;
+  }
   const cargo = join(rust, "cargo");
   const rustc = exec(env.RUSTC, ["-Vv"], cwd, env);
   check(

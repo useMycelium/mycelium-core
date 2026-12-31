@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mycelium · Solana replay studies</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #f6f4f1;
+        --muted: #b0b0b5;
+        --a: #ff8240;
+        --line: #323236;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #0a0b0c;
+        color: var(--ink);
+        margin: 0;
+        font:
+          16px/1.52 system-ui,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        max-width: 1060px;
+        margin: auto;
+        padding: 26px 5% 64px;
+      }
+      header,
+      .row,
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 18px;
+        font-weight: 700;
+        font-size: 23px;
+        letter-spacing: -1px;
+      }
+      em,
+      .on,
+      summary {
+        color: var(--a);
+        font-style: normal;
+      }
+      small {
+        font: 12px monospace;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(35px, 5vw, 55px);
+        line-height: 1.08;
+        letter-spacing: -0.05em;
+        margin: 12px 0;
+      }
+      h2 {
+        font-size: 23px;
+        letter-spacing: -0.03em;
+      }
+      p {
+        max-width: 78ch;
+        color: var(--muted);
+        margin: 10px 0 18px;
+      }
+      b,
+      strong {
+        color: var(--ink);
+      }
+      nav {
+        justify-content: flex-start;
+        margin: 20px 0 32px;
+      }
+      select,
+      button {
+        font: inherit;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #131416;
+        color: #ddd;
+        padding: 8px 14px;
+        cursor: pointer;
+      }
+      button.on {
+        border-color: var(--a);
+        background: #24150d;
+      }
+      article {
+        background: #151618;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 20px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin: 22px 0;
+      }
+      .track {
+        background: #2d2d33;
+        height: 11px;
+        margin: 6px 0 14px;
+        border-radius: 2px;
+      }
+      .track i {
+        display: block;
+        height: 100%;
+        border-radius: 2px;
+      }
+      .cap {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .num {
+        font-size: clamp(32px, 4vw, 43px);
+        letter-spacing: -1.5px;
+        line-height: 1.5;
+      }
+      .scroll {
+        overflow: auto;
+        margin: 14px 0;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+      }
+      th,
+      td {
+        text-align: right;
+        padding: 10px 8px;
+        border-bottom: 1px solid var(--line);
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      th {
+        color: var(--muted);
+        font-weight: 500;
+      }
+      tr.win {
+        background: #261911;
+        color: var(--a);
+      }
+      details {
+        border-top: 1px solid var(--line);
+        margin-top: 20px;
+        padding: 15px 0;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      code {
+        overflow-wrap: anywhere;
+        color: #ddd;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 20px;
+        padding: 18px 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      @media (max-width: 680px) {
+        body {
+          font-size: 15px;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        article {
+          padding: 15px;
+        }
+        th,
+        td {
+          font-size: 13px;
+          padding: 8px 6px;
+        }
+        button {
+          padding: 8px 11px;
+        }
+        nav {
+          margin-bottom: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <span>Mycelium<em>.</em></span
+        ><small>Solana studies / 046</small>
+      </header>
+      <nav>
+        <button id="one">Token payouts</button
+        ><button id="two">Timelock</button>
+      </nav>
+      <section id="token" hidden>
+        <small><em>p-token · Direct instructions</em></small>
+        <h1>Should you batch two payouts?</h1>
+        <p>
+          <strong>Keep two transfers in one transaction.</strong> Batching cost
+          more in all 200 comparisons. Both options used the same initial
+          balances, two destination accounts and one signed transaction per run.
+        </p>
+        <div class="grid" id="bars"></div>
+        <p class="cap">
+          Mean compute units per transaction. Calls from another program (CPI)
+          have different overhead and need their own benchmark.
+        </p>
+        <div class="row">
+          <h2>When payment two fails</h2>
+          <label>Sequence &nbsp;<select id="seq"></select></label>
+        </div>
+        <p id="example"></p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Token units</th>
+                <th>Before</th>
+                <th>After rollback</th>
+                <th>After success</th>
+              </tr>
+            </thead>
+            <tbody id="balances"></tbody>
+          </table>
+        </div>
+        <p>
+          Both forms return custom error 1 and roll back both transfers. The
+          failing instruction moves from index <b>1</b> to <b>0</b>. A client
+          using that index to identify which payment failed would lose that
+          distinction.
+        </p>
+        <details>
+          <summary>Historical control · Classic SPL Token and p-token</summary>
+          <p>
+            Each implementation processed 100 sequences of 15 signed
+            transactions. The same signed bytes ran in both VMs. The model
+            checked six accounts after each step, including payer fees, plus
+            empty return data and any custom error and failure index. These
+            historical CU differences reflect upstream work.
+          </p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Step</th>
+                  <th>Expected</th>
+                  <th>Classic CU</th>
+                  <th>p-token CU</th>
+                </tr>
+              </thead>
+              <tbody id="legacy"></tbody>
+            </table>
+          </div>
+          <p>
+            The two bundled binaries ran under matching loader and runtime
+            settings. The current comparison replays each of the two payout
+            cases from its own fresh state. Logs, Token-2022 and mainnet fees
+            are outside scope.
+          </p>
+        </details>
+      </section>
+      <section id="lock" hidden>
+        <small><em>Pinocchio · propose_withdraw</em></small>
+        <h1>One proposal, ten Rust builds.</h1>
+        <p>
+          We compiled the Solana Foundation timelock example for sBPF v3. A
+          candidate had to match all 1,000 successful proposals and three
+          expected rejections, with no individual compute increase.
+        </p>
+        <div class="grid">
+          <article>
+            <small>Mean CU per success</small>
+            <div class="num" id="mean"></div>
+            <em id="saving"></em>
+          </article>
+          <article>
+            <small>Selected compiler profile</small>
+            <div class="num">fat2</div>
+            <span class="cap">opt-level 2 · fat LTO · 1 codegen unit</span>
+          </article>
+        </div>
+        <p>
+          Three profiles tied for the lowest mean. We chose the smallest binary
+          of those three. The outright smallest build, <b>fatZ</b>, increased
+          compute on all 1,003 cases.
+        </p>
+        <div class="row">
+          <h2>Compute by profile</h2>
+          <label
+            >Sort by &nbsp;<select id="sort">
+              <option value="success">Success CU</option>
+              <option value="bytes">Bytes</option>
+              <option value="zero">Zero amount</option>
+              <option value="vault">Vault alias</option>
+              <option value="proposal">Proposal alias</option>
+            </select></label
+          >
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Build</th>
+                <th>Success</th>
+                <th>Zero</th>
+                <th>Vault</th>
+                <th>Proposal</th>
+                <th>Bytes</th>
+                <th>Higher CU cases</th>
+              </tr>
+            </thead>
+            <tbody id="builds"></tbody>
+          </table>
+        </div>
+        <p class="cap">
+          Success shows the mean CU. Zero amount returned code 4. Using either
+          the vault or the proposal as the destination returned code 5. All
+          three rejection columns show CU.
+        </p>
+        <details open>
+          <summary>What did the replay check?</summary>
+          <p>
+            For every successful proposal, Core checked the 50-byte vault,
+            counter increment, 83-byte proposal, authority funding, owner, ETA,
+            amount and destination. Each simulation starts from the same
+            prefunded proposal PDA. The protocol creates a proposal here.
+            Execution of the later withdrawal is outside this test.
+          </p>
+          <p>
+            The main fixture uses Core simulations with signature checks off.
+            Two separate signed transactions per build test the duplicate
+            account addresses and verify rollback. The malformed instruction
+            probe was kept out of scoring.
+          </p>
+          <p>
+            Upstream revision
+            <code>dbda10716155e8a00ca2023d8660c32035bf17c4</code>. The study
+            uses Core’s Anza tools v1.57 in a reduced workspace with pinned
+            dependencies. The original workspace specifies v1.58.
+          </p>
+        </details>
+      </section>
+      <footer>
+        Local LiteSVM 1.6.4 · Synthetic accounts · Sampled results only. These
+        runs do not prove equivalence or attest to live program bytes.
+      </footer>
+    </main>
+    <script id="payload" type="application/json">
+      __PAYLOAD__
+    </script>
+    <script>
+      const el = (id) => document.getElementById(id),
+        { token, lock } = JSON.parse(el("payload").textContent);
+      const fmt = (n) => BigInt(n).toLocaleString("en-US");
+      function show(first) {
+        el("token").hidden = !first;
+        el("lock").hidden = first;
+        for (const [id, active] of [
+          ["one", first],
+          ["two", !first],
+        ]) {
+          el(id).classList.toggle("on", active);
+          el(id).setAttribute("aria-pressed", String(active));
+        }
+      }
+      el("one").hidden = !token;
+      el("two").hidden = !lock;
+      el("one").onclick = () => show(true);
+      el("two").onclick = () => show(false);
+      show(!!token);
+      const row = (xs, c = "") =>
+        '<tr class="' +
+        c +
+        '">' +
+        xs.map((x) => "<td>" + x + "</td>").join("") +
+        "</tr>";
+      if (token) {
+        const { costs, control } = token.summary;
+        const bar = (name, value, color) =>
+          '<div class="row cap">' +
+          name +
+          "<b>" +
+          value +
+          ' CU</b></div><div class="track"><i style="background:' +
+          color +
+          ";width:" +
+          value / 5 +
+          '%"></i></div>';
+        el("bars").innerHTML = costs
+          .map(
+            (c) =>
+              '<article><div class="row"><b>' +
+              c.name +
+              "</b><small>" +
+              c.n +
+              " cases</small></div><br>" +
+              bar("Separate", c.plain, "#ff8240") +
+              bar("Batch", c.batch, "#d2d0ce") +
+              "<em>Batch adds " +
+              (c.batch - c.plain) +
+              " CU</em></article>",
+          )
+          .join("");
+        el("legacy").innerHTML = control
+          .map((c) =>
+            row([
+              c.name,
+              c.error === null ? "Success" : "Error " + c.error,
+              c.classic,
+              c.pinocchio,
+            ]),
+          )
+          .join("");
+        for (const r of token.rows)
+          el("seq").add(new Option(r.sequence, r.sequence));
+        function pick() {
+          const h = token.rows[Number(el("seq").value) - 1].history,
+            f = h[9],
+            ok = h[10];
+          el("example").textContent =
+            "The first transfer sends " +
+            fmt(f.amounts[0]) +
+            " units. The second requests " +
+            fmt(f.amounts[1]) +
+            ", one more than remains. The next transaction succeeds with " +
+            ok.amounts.map(fmt).join(" and ") +
+            " units.";
+          el("balances").innerHTML = ["a", "b", "c"]
+            .map((k, i) =>
+              row([
+                ["Source", "Destination 1", "Destination 2"][i],
+                fmt(f.before[k]),
+                fmt(f.after[k]),
+                fmt(ok.after[k]),
+              ]),
+            )
+            .join("");
+        }
+        el("seq").onchange = pick;
+        pick();
+      }
+      if (lock) {
+        const base = lock.builds[0],
+          best = lock.builds.find((x) => x.label === lock.selected);
+        el("mean").textContent = fmt(base.success) + " → " + fmt(best.success);
+        el("saving").textContent =
+          lock.delta +
+          " CU lower · " +
+          ((lock.delta / base.success) * 100).toFixed(2) +
+          "%";
+        function table() {
+          const k = el("sort").value;
+          el("builds").innerHTML = [...lock.builds]
+            .sort((a, b) => a[k] - b[k] || a.bytes - b.bytes)
+            .map((b) =>
+              row(
+                [
+                  b.label,
+                  fmt(b.success),
+                  b.zero,
+                  b.vault,
+                  b.proposal,
+                  fmt(b.bytes),
+                  fmt(b.higher),
+                ],
+                b === best ? "win" : "",
+              ),
+            )
+            .join("");
+        }
+        el("sort").onchange = table;
+        table();
+      }
+    </script>
+  </body>
+</html>
