@@ -1,6 +1,31 @@
 # Mycelium Core
 
-Compare two Solana binaries on the same inputs, check a scalar Rust rewrite with Lean, or match a Rattle Solana build against a saved receipt.
+Compare Solana builds, find inputs that change behavior and measure compute units before shipping a rewrite.
+
+[Studio](https://usemycelium.tech/studio?tool=optimize) · [Benchmarks](https://usemycelium.tech/benchmarks) · [Release notes](RELEASES.md)
+
+## Quickstart
+
+Use Node 24 and npm. Run these commands in a fresh checkout.
+
+```sh
+git clone https://github.com/useMycelium/mycelium-core.git
+cd mycelium-core
+npm ci --prefix solana --ignore-scripts --no-audit --no-fund
+npm run quickstart
+```
+
+The included Rust fee example generates three candidates. The selected build uses **43 instead of 46 mean compute units per success**. It matches 1,000 successful inputs and 14 custom errors with no individual cost increase. Open the printed HTML report or load the single `studio.json` file in Studio under **Optimize → My builds → Open results**.
+
+LiteSVM simulates these inputs with signature checks disabled. This result applies to the sampled cases. Review and replay your own fixtures before adopting a build.
+
+## Choose your next check
+
+- [Compare or rewrite a compiled program](solana/optimize/local/README.md) with Node 24. Automatic generation supports selected compact sBPF v3 layouts. You can also supply compiled candidates.
+- [Compare Rust build profiles](solana/optimize/source/README.md) with Anza platform-tools v1.57 on trusted source.
+- [Review the Solana policy](solana/POLICY.md) to understand which builds a pull request checks.
+
+Bun and Lean are needed for the scalar proof workflow below. The public verifier uses fixed tactics. Model-guided proof search is private research. The scalar checker accepts one supported function per file, up to 80 lines and 4,000 characters. The optional lean-svm and Rattle workflows have their own toolchains.
 
 ## Try a one-input regression
 
@@ -38,7 +63,7 @@ A 30-basis-point fee on 334 cents rounds down to 1 cent. Moving division ahead o
 | 334 | 1 | 0 |
 | 1000 | 3 | 3 |
 
-## Start with Bun
+## Optional scalar checks with Bun
 
 Tested with Bun 1.3.5. The Rust commands have no package dependencies. Run these commands at the repository root.
 
@@ -129,7 +154,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: useMycelium/mycelium-core@v0.1.0
+      - uses: useMycelium/mycelium-core@v0.45.0
         with:
           path: src/fee.rs
 ```

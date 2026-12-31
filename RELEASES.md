@@ -1,3 +1,14 @@
+## Mycelium Core v0.45.0
+
+Run `npm ci --prefix solana --ignore-scripts --no-audit --no-fund` followed by `npm run quickstart` with Node 24. The Rust fee example generates and compares three sBPF candidates. The selected build reduces mean success cost from 46 to 43 CU on 1,000 successes and matches all 14 expected errors without increasing any sampled cost.
+
+- Open the local HTML report or import `studio.json` into [Studio](https://usemycelium.tech/studio?tool=optimize).
+- Try automatic rewrites for supported compiled programs, compare supplied candidates, or test six compiler profiles on trusted Rust source.
+- Inspect the signed replay of 48 Rust workloads and the separate Rust, Rootbit, Rattle and Crust fee comparisons.
+- Use `useMycelium/mycelium-core@v0.45.0` for the scalar Rust GitHub Action. It uses fixed Lean tactics on the supported model.
+
+The quickstart uses local LiteSVM simulation with signatures disabled. Sampled compatibility is limited to the cases tested. Model-guided proof search remains private research.
+
 ## Mycelium Core v0.2.0
 
 Compare two compiled Solana programs locally with `compare-so`. A change from rounding down to rounding up takes a 30-basis-point fee on 334 cents from 1 cent to 2. The CLI saves the input that reveals it.
