@@ -1,0 +1,273 @@
+{
+  "study": "propose_withdraw",
+  "upstream": "dbda10716155e8a00ca2023d8660c32035bf17c4",
+  "toolchain": "v1.57",
+  "target": "sbpfv3-solana-solana",
+  "settings": [
+    [
+      "rust",
+      {}
+    ],
+    [
+      "speed",
+      {
+        "OPT_LEVEL": "3",
+        "CODEGEN_UNITS": "1",
+        "LTO": "fat"
+      }
+    ],
+    [
+      "balanced",
+      {
+        "OPT_LEVEL": "2",
+        "CODEGEN_UNITS": "1"
+      }
+    ],
+    [
+      "level1",
+      {
+        "OPT_LEVEL": "1",
+        "CODEGEN_UNITS": "1"
+      }
+    ],
+    [
+      "size",
+      {
+        "OPT_LEVEL": "s",
+        "CODEGEN_UNITS": "1"
+      }
+    ],
+    [
+      "compact",
+      {
+        "OPT_LEVEL": "z",
+        "CODEGEN_UNITS": "1"
+      }
+    ],
+    [
+      "thin",
+      {
+        "OPT_LEVEL": "3",
+        "CODEGEN_UNITS": "1",
+        "LTO": "thin"
+      }
+    ],
+    [
+      "fat2",
+      {
+        "OPT_LEVEL": "2",
+        "CODEGEN_UNITS": "1",
+        "LTO": "fat"
+      }
+    ],
+    [
+      "fatS",
+      {
+        "OPT_LEVEL": "s",
+        "CODEGEN_UNITS": "1",
+        "LTO": "fat"
+      }
+    ],
+    [
+      "fatZ",
+      {
+        "OPT_LEVEL": "z",
+        "CODEGEN_UNITS": "1",
+        "LTO": "fat"
+      }
+    ]
+  ],
+  "successes": 1000,
+  "expectedErrors": 3,
+  "diagnostic": {
+    "outcome": "runtime-error",
+    "cu": 100,
+    "error": "TransactionErrorInstructionError { index: 0, error: InvalidInstructionData }"
+  },
+  "builds": [
+    {
+      "label": "rust",
+      "profiles": [
+        "rust"
+      ],
+      "sha256": "c9470446d3184cee48ddf817b8bc63e5e1bde9337011b90b2042d52fc9eda462",
+      "bytes": 14696,
+      "settings": {},
+      "success": 7769,
+      "zero": 154,
+      "vault": 163,
+      "proposal": 166,
+      "higher": 0,
+      "eligible": false
+    },
+    {
+      "label": "speed",
+      "profiles": [
+        "speed"
+      ],
+      "sha256": "3c27d281e015d5c7ff33d878eacf262025eccfe78238b1394477b55707ee7c73",
+      "bytes": 14160,
+      "settings": {
+        "OPT_LEVEL": "3",
+        "CODEGEN_UNITS": "1",
+        "LTO": "fat"
+      },
+      "success": 7759,
+      "zero": 149,
+      "vault": 158,
+      "proposal": 160,
+      "higher": 0,
+      "eligible": true
+    },
+    {
+      "label": "balanced",
+      "profiles": [
+        "balanced"
+      ],
+      "sha256": "638a8c49d67db1eca7ec925ad3936e80ee2bd025d2a7309ce32882eb86587713",
+      "bytes": 14792,
+      "settings": {
+        "OPT_LEVEL": "2",
+        "CODEGEN_UNITS": "1"
+      },
+      "success": 7778,
+      "zero": 157,
+      "vault": 171,
+      "proposal": 174,
+      "higher": 1003,
+      "eligible": false
+    },
+    {
+      "label": "level1",
+      "profiles": [
+        "level1"
+      ],
+      "sha256": "0525b4a3cab5e06976554d553f00b88db949d2ce3ac4240f9ed695f38fe3739a",
+      "bytes": 17336,
+      "settings": {
+        "OPT_LEVEL": "1",
+        "CODEGEN_UNITS": "1"
+      },
+      "success": 7867,
+      "zero": 170,
+      "vault": 181,
+      "proposal": 185,
+      "higher": 1003,
+      "eligible": false
+    },
+    {
+      "label": "size",
+      "profiles": [
+        "size"
+      ],
+      "sha256": "00f22b513bf4833c085185f8796955a0ad75c48f5cbc5b4eecb31fd469426f67",
+      "bytes": 15448,
+      "settings": {
+        "OPT_LEVEL": "s",
+        "CODEGEN_UNITS": "1"
+      },
+      "success": 7828,
+      "zero": 163,
+      "vault": 174,
+      "proposal": 178,
+      "higher": 1003,
+      "eligible": false
+    },
+    {
+      "label": "compact",
+      "profiles": [
+        "compact"
+      ],
+      "sha256": "467f317d5fcb6a2be12477e14472054cf9676cbb79b760fea76ff676ab782300",
+      "bytes": 15768,
+      "settings": {
+        "OPT_LEVEL": "z",
+        "CODEGEN_UNITS": "1"
+      },
+      "success": 8027,
+      "zero": 180,
+      "vault": 215,
+      "proposal": 252,
+      "higher": 1003,
+      "eligible": false
+    },
+    {
+      "label": "thin",
+      "profiles": [
+        "thin"
+      ],
+      "sha256": "a08c991e8bf9514f25e82d0207548ba6d4c595915f2e8535e9956b67071846cb",
+      "bytes": 14408,
+      "settings": {
+        "OPT_LEVEL": "3",
+        "CODEGEN_UNITS": "1",
+        "LTO": "thin"
+      },
+      "success": 7759,
+      "zero": 149,
+      "vault": 158,
+      "proposal": 160,
+      "higher": 0,
+      "eligible": true
+    },
+    {
+      "label": "fat2",
+      "profiles": [
+        "fat2"
+      ],
+      "sha256": "134a52b876751c828ec14b67e030f85094d5cbb4544146300a2f6b84dea6f0a0",
+      "bytes": 14080,
+      "settings": {
+        "OPT_LEVEL": "2",
+        "CODEGEN_UNITS": "1",
+        "LTO": "fat"
+      },
+      "success": 7759,
+      "zero": 149,
+      "vault": 158,
+      "proposal": 160,
+      "higher": 0,
+      "eligible": true
+    },
+    {
+      "label": "fatS",
+      "profiles": [
+        "fatS"
+      ],
+      "sha256": "d9473e847263c8336f642457b9e46ca00db79d75b158a14aaa6779fbd52369c8",
+      "bytes": 14072,
+      "settings": {
+        "OPT_LEVEL": "s",
+        "CODEGEN_UNITS": "1",
+        "LTO": "fat"
+      },
+      "success": 7764,
+      "zero": 152,
+      "vault": 162,
+      "proposal": 164,
+      "higher": 0,
+      "eligible": true
+    },
+    {
+      "label": "fatZ",
+      "profiles": [
+        "fatZ"
+      ],
+      "sha256": "f875af9c786ae85baba5e5125647fb5064eedca9fbbff4fa77a689d900023670",
+      "bytes": 13896,
+      "settings": {
+        "OPT_LEVEL": "z",
+        "CODEGEN_UNITS": "1",
+        "LTO": "fat"
+      },
+      "success": 7957,
+      "zero": 179,
+      "vault": 215,
+      "proposal": 251,
+      "higher": 1003,
+      "eligible": false
+    }
+  ],
+  "selected": "fat2",
+  "delta": 10
+}

@@ -21,6 +21,7 @@ LiteSVM simulates these inputs with signature checks disabled. This result appli
 
 ## Choose your next check
 
+- [Replay the token payout and Pinocchio timelock studies](solana/studies/README.md) to inspect rollback, custom errors and compiler costs.
 - [Compare or rewrite a compiled program](solana/optimize/local/README.md) with Node 24. Automatic generation supports selected compact sBPF v3 layouts. You can also supply compiled candidates.
 - [Compare Rust build profiles](solana/optimize/source/README.md) with Anza platform-tools v1.57 on trusted source.
 - [Review the Solana policy](solana/POLICY.md) to understand which builds a pull request checks.
