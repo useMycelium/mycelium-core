@@ -9,6 +9,24 @@ Run `npm ci --prefix solana --ignore-scripts --no-audit --no-fund` followed by `
 
 The quickstart uses local LiteSVM simulation with signatures disabled. Sampled compatibility is limited to the cases tested. Model-guided proof search remains private research.
 
+### Changelog · v0.44.0 → v0.45.0
+
+#### v0.44.0 · Hosted GitHub bot
+
+The bot started explaining why a cheaper build can still be a poor choice. In the tiered fee example, the size profile averaged 77.398 CU per success but made eight rejections more expensive. The bot recommended `opt-level = 1` with `codegen-units = 1` instead. Mean success cost fell from 162.398 to 105.398 CU (35.1%) with no increase on any of the 1,014 sampled inputs.
+
+The bot replays pinned builds for that example and can suggest generated candidates for supported Rust binaries. Recommendations stay separate from the policy verdict. [See a bot review](https://github.com/useMycelium/mycelium-core/pull/20#issuecomment-8240627876).
+
+#### v0.45.0 · Core and Studio
+
+- **Reproduce a result locally.** The new Node 24 CI job runs the same `npm run quickstart` command you can run locally after installing the Solana dependencies. It checks the 6.52% reduction in mean success CU on the Rust fee example, including all 14 expected error cases in the compatibility check.
+- **Open one file in Studio.** In [Optimize → My builds](https://usemycelium.tech/studio?tool=optimize), choose a Rust `.so`, test cases and an optional candidate. Run the downloaded script locally, then open `studio.json`. Older reports still work with `results.json` and all matching `comparison-N.json` files.
+- **Compare four languages.** [Benchmarks](https://usemycelium.tech/benchmarks) now includes Crust alongside Rust, Rootbit and Rattle in the table, chart and CSV. With the default Rust baseline, Crust had the lowest mean success CU on 47 of 48 workloads. Rootbit led on `residual`. Cost rankings alone do not establish matching behavior or error codes.
+- **Find developer tools faster.** The homepage leads with Studio and benchmarks. Watch is available under **More**.
+- **Pin the Action.** The README now uses `useMycelium/mycelium-core@v0.45.0` and documents the public verifier’s fixed Lean tactics and single-function Rust limits.
+
+v0.44.0 identifies the hosted bot milestone. The previous published Core tag was [v0.2.0](https://github.com/useMycelium/mycelium-core/releases/tag/v0.2.0). [Review the Core changes](https://github.com/useMycelium/mycelium-core/pull/20).
+
 ## Mycelium Core v0.2.0
 
 Compare two compiled Solana programs locally with `compare-so`. A change from rounding down to rounding up takes a 30-basis-point fee on 334 cents from 1 cent to 2. The CLI saves the input that reveals it.
