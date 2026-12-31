@@ -7,6 +7,7 @@ import { compare } from "../../compare.mjs";
 import { read, readProgram, digest, check, parseFixture } from "../../fixtures.mjs";
 import { run, assess } from "../local/select.mjs";
 import { overview } from "./overview.mjs";
+import { studio } from "./studio.mjs";
 
 function put(path, data) {
   writeFileSync(path, data, { mode: 0o600, flag: "wx" });
@@ -74,6 +75,7 @@ export function evaluate(out, raw, tool, oracle) {
   };
   put(join(out, "builds.json"), JSON.stringify(summary, null, 2) + "\n");
   put(join(out, "index.html"), overview(summary));
+  studio(out, summary, result);
   return summary;
 }
 export function optimize(out, manifest, fixtures, oracle) {
@@ -105,6 +107,7 @@ export function optimize(out, manifest, fixtures, oracle) {
       );
     console.log(s.selected.improved ? "Selected" : "Retain", s.selected.label, s.selected.sha256);
     console.log("Open", resolve(out, "index.html"));
+    console.log("Studio → Optimize → My builds → Open results", resolve(out, "studio.json"));
     console.log("Local replay only. Signature checks disabled. Samples cannot establish equivalence.");
     return s;
   } finally {

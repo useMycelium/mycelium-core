@@ -1,3 +1,13 @@
+## Mycelium Core v0.47.0
+
+Optimize an external Rust program and open the result in Studio as one file.
+
+- **One-file Studio export.** `node solana/optimize/source/source.mjs NEW_DIR Cargo.toml CASES.json` now writes `studio.json` with schema `mycelium.studio/47`. It carries the recorded summary, every comparison pair, the selected binary only when one qualified, and additive provenance: compiler, fixture hash and counts, and each profile's settings. Each candidate records a concrete rejection reason. Identical builds still produce a baseline-only document with no candidate and no binary.
+- **Clearer diagnostics.** Missing platform tools, a missing manifest, a virtual workspace manifest, an uncached dependency and a failed profile build now stop with a short message instead of a raw Cargo exit.
+- **Same selection rules.** A candidate must match every observed outcome and custom code, cost no more on any tested input including rejection paths, and reduce total success CU. Ties use peak success CU, binary size and then hash. Rust stays the baseline; Rootbit, Rattle and Crust support is unchanged.
+
+The tiered-fee example still selects `level1.so` at 105.398 mean success CU against 162.398 for Rust, and still rejects `size.so` at 77.398 because eight rejections cost more. The Pinocchio timelock program selects `speed.so` at 7,759 CU against 7,769. Both are local LiteSVM simulations with signature checks disabled.
+
 ## Mycelium Core v0.45.0
 
 Run `npm ci --prefix solana --ignore-scripts --no-audit --no-fund` followed by `npm run quickstart` with Node 24. The Rust fee example generates and compares three sBPF candidates. The selected build reduces mean success cost from 46 to 43 CU on 1,000 successes and matches all 14 expected errors without increasing any sampled cost.
