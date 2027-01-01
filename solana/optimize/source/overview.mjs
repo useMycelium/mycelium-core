@@ -12,6 +12,9 @@ const labels = {
   level1: "Level 1",
   size: "Size",
   compact: "Compact",
+  thin: "Thin LTO",
+  fat2: "Fat LTO · 2",
+  fatS: "Fat LTO · s",
 };
 export function overview(s) {
   const winner = s.selection?.builds.find((b) => b.sha256 === s.selected.sha256);

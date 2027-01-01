@@ -18,7 +18,7 @@ import {
 } from "@solana/kit";
 import { check, digest, payer, parseFixture } from "./fixtures.mjs";
 
-function vmFor(bytes, fixture) {
+export function vmFor(bytes, fixture) {
   const vm = new LiteSVM()
     .withSigverify(false)
     .withTransactionHistory(0n)
@@ -58,7 +58,9 @@ function snapshot(a) {
   };
 }
 function simulate(vm, tx) {
-  const s = vm.simulateTransaction(tx);
+  return decodeSimulation(vm.simulateTransaction(tx));
+}
+export function decodeSimulation(s) {
   const m = s.meta(),
     cu = Number(m.computeUnitsConsumed());
   if (s instanceof FailedTransactionMetadata) {
@@ -172,6 +174,30 @@ const matches = (v, expected) =>
   expected === "success"
     ? v.outcome === "success"
     : v.outcome === "rejected" && v.code === expected;
+export function prepareTransaction(fixture, metas, blockhash, c) {
+  const tx = pipe(
+    createTransactionMessage({ version: "legacy" }),
+    (m) => setTransactionMessageFeePayer(payer, m),
+    (m) =>
+      setTransactionMessageLifetimeUsingBlockhash(
+        { blockhash, lastValidBlockHeight: 100n },
+        m,
+      ),
+    (m) =>
+      appendTransactionMessageInstructions(
+        [{ programAddress: fixture.program, accounts: metas, data: c.data }],
+        m,
+      ),
+    compileTransaction,
+  );
+  check(
+    tx.messageBytes.length + 1 + Object.keys(tx.signatures).length * 64 <=
+      1232,
+    "Transaction too large for " + c.name,
+  );
+  return tx;
+}
+
 export function compare(before, after, raw, maxIncrease = null, observe = null) {
   check(
     litesvm === "1.6.4" && kit === "8.7.0",
@@ -191,26 +217,7 @@ export function compare(before, after, raw, maxIncrease = null, observe = null) 
     examples = [];
   let first = null;
   for (const [i, c] of fixture.cases.entries()) {
-    const tx = pipe(
-      createTransactionMessage({ version: "legacy" }),
-      (m) => setTransactionMessageFeePayer(payer, m),
-      (m) =>
-        setTransactionMessageLifetimeUsingBlockhash(
-          { blockhash, lastValidBlockHeight: 100n },
-          m,
-        ),
-      (m) =>
-        appendTransactionMessageInstructions(
-          [{ programAddress: fixture.program, accounts: metas, data: c.data }],
-          m,
-        ),
-      compileTransaction,
-    );
-    check(
-      tx.messageBytes.length + 1 + Object.keys(tx.signatures).length * 64 <=
-        1232,
-      "Transaction too large for " + c.name,
-    );
+    const tx = prepareTransaction(fixture, metas, blockhash, c);
     const a = simulate(base, tx),
       b = simulate(candidate, tx);
     const delta = changes(a, b);
