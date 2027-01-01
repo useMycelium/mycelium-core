@@ -9,7 +9,7 @@ Compare Solana builds, find inputs that change behavior and measure compute unit
 Use Node 24 and npm. Run these commands in a fresh checkout.
 
 ```sh
-git clone --branch v0.49.0 --depth 1 https://github.com/useMycelium/mycelium-core.git
+git clone --branch v0.50.0 --depth 1 https://github.com/useMycelium/mycelium-core.git
 cd mycelium-core
 npm ci --prefix solana --ignore-scripts --no-audit --no-fund
 npm run quickstart
@@ -166,7 +166,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: useMycelium/mycelium-core@v0.49.0
+      - uses: useMycelium/mycelium-core@v0.50.0
         with:
           path: src/fee.rs
 ```
@@ -182,3 +182,5 @@ Use one step per watched file. The Action also accepts full commit SHAs as `base
 ### Solana behavior
 
 [Compare compiled programs, replay the 48-workload corpus and export an offline dashboard and check four compiled programs on PRs](solana/BEHAVIOR.md).
+
+[Counter runtime evidence](solana/runtime) compares Lean predictions with signed LiteSVM and Agave executions, including overflow and changed guards.
