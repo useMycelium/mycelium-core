@@ -412,3 +412,6 @@ if (
     "PASS · 200 current comparisons and 1,500 historical pairs match the reference.",
   );
 }
+
+// Reuse the pinned images, public test identities and layouts in the validator study.
+export {batch,programs,hashes,accounts,owner,delegate,token,O,D,loader};
