@@ -1,3 +1,22 @@
+## Mycelium Core v0.49.0
+
+[Open Evidence Explorer](https://usemycelium.tech/studio?tool=optimize#evidence) to inspect five intentional changes alongside five unchanged controls. Download the first flagged input for each example or review the full replay.
+
+### What the checks caught
+
+- Two copies of the same altered Rust binary agreed on all 1,014 cases. A separate integer calculation disagreed with 40 of 1,000 successful fees. At the tier boundary the expected fee was 3,950 and the build returned 3,949.
+- Eight rejections cost more under the size profile. The first rose from 31 to 55 compute units.
+- Eight invalid inputs produced different custom error codes in Rust and Rootbit.
+- Crust rounding changed one result from 1 to 2. A counter guard rejected amount 1 in one of 10,003 cases.
+
+### Reproduce the results
+
+Follow the [replay instructions](https://github.com/useMycelium/mycelium-core/tree/v0.49.0/solana/optimize/evidence) to rebuild temporary Rust programs and verify the eight output files. The report digest covers the exact bytes of `results.json`. Changes to reference fixtures now trigger the optimization workflow.
+
+These controlled LiteSVM replays disabled signature checks. The separate calculation covers successful tiered fees only. No runtime independence, formal proof or production audit is claimed.
+
+Pin the scalar Rust Action to `useMycelium/mycelium-core@v0.49.0`. [Compare releases](https://github.com/useMycelium/mycelium-core/compare/v0.48.0...v0.49.0).
+
 ## Mycelium Core v0.48.0
 
 Compare compute use, local simulation speed and binary size separately. [Open the recorded performance report](https://usemycelium.tech/performance) or [run the benchmark](https://github.com/useMycelium/mycelium-core/tree/v0.48.0/solana/optimize/perf) on your machine.
