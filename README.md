@@ -31,6 +31,7 @@ Run `node solana/optimize/perf/run.mjs languages ./performance` after the npm in
 
 ## Choose your next check
 
+- [Reproduce five intentional regressions](solana/optimize/evidence/README.md) and see why matching builds can still compute the wrong fee.
 - [Replay the token payout and Pinocchio timelock studies](solana/studies/README.md) to inspect rollback, custom errors and compiler costs.
 - [Compare or rewrite a compiled program](solana/optimize/local/README.md) with Node 24. Automatic generation supports selected compact sBPF v3 layouts. You can also supply compiled candidates.
 - [Compare Rust build profiles](solana/optimize/source/README.md) with Anza platform-tools v1.57 on trusted source. The runner writes one `studio.json` for Studio with provenance and a rejection reason per candidate.

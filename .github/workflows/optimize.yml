@@ -5,6 +5,10 @@ on:
     paths:
       - solana/optimize/**
       - solana/fixtures.mjs
+      - solana/crust.mjs
+      - solana/reference.mjs
+      - examples/behavior/**
+      - examples/crust/**
       - solana/compare.mjs
       - solana/behavior.mjs
       - solana/package*.json
@@ -59,3 +63,13 @@ jobs:
           export MYCELIUM_PLATFORM_TOOLS="$RUNNER_TEMP/mycelium-tools/v1.57-linux-x86_64"
           node solana/optimize/perf/run.mjs demo "$RUNNER_TEMP/profile-timing"
           cat "$RUNNER_TEMP/profile-timing/review.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Replay five regressions and their unchanged controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          export MYCELIUM_PLATFORM_TOOLS="$RUNNER_TEMP/mycelium-tools/v1.57-linux-x86_64"
+          export MYCELIUM_EVIDENCE_DIR="$RUNNER_TEMP/controls"
+          node solana/optimize/evidence/run.mjs demo "$MYCELIUM_EVIDENCE_DIR"
+          node --test solana/optimize/evidence/checks.mjs
+          node solana/optimize/evidence/run.mjs verify "$MYCELIUM_EVIDENCE_DIR"
+          cat "$MYCELIUM_EVIDENCE_DIR/review.md" >> "$GITHUB_STEP_SUMMARY"
