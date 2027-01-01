@@ -9,7 +9,7 @@ Compare Solana builds, find inputs that change behavior and measure compute unit
 Use Node 24 and npm. Run these commands in a fresh checkout.
 
 ```sh
-git clone --branch v0.47.0 --depth 1 https://github.com/useMycelium/mycelium-core.git
+git clone --branch v0.48.0 --depth 1 https://github.com/useMycelium/mycelium-core.git
 cd mycelium-core
 npm ci --prefix solana --ignore-scripts --no-audit --no-fund
 npm run quickstart
@@ -27,7 +27,7 @@ The tiered-fee demo selects a build that saves 57 CU per successful call on aver
 
 ### Compare compute, local speed and binary size
 
-On this branch, run `node solana/optimize/perf/run.mjs languages ./performance` after the npm install above. Open `performance/performance.html` to compare Rust, Rootbit, Rattle, Crust and a specialized Rust build. [Try nine Rust profiles on a trusted project](solana/optimize/perf/README.md).
+Run `node solana/optimize/perf/run.mjs languages ./performance` after the npm install above. [Explore the recorded performance report](https://usemycelium.tech/performance). Open `performance/performance.html` to compare Rust, Rootbit, Rattle, Crust and a specialized Rust build. [Try nine Rust profiles on a trusted project](solana/optimize/perf/README.md).
 
 ## Choose your next check
 
@@ -165,7 +165,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: useMycelium/mycelium-core@v0.47.0
+      - uses: useMycelium/mycelium-core@v0.48.0
         with:
           path: src/fee.rs
 ```
