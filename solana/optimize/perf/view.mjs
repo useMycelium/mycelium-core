@@ -73,7 +73,7 @@ section{background:#151516;border:1px solid var(--line);border-radius:18px;paddi
 table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}th,td{padding:12px 9px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-weight:500}td:first-child,th:first-child{text-align:left;padding-left:0}details{border-bottom:1px solid var(--line);padding:17px 0}summary{cursor:pointer;font-weight:550}details p{margin-top:10px}#scores{overflow:auto}.note{font-size:14px;margin-top:12px}
 @media(max-width:680px){header{padding:14px 0}header strong{font-size:20px}nav button{padding:10px 12px;font-size:14px}body{font-size:15px}.bar{grid-template-columns:1fr auto auto;gap:4px 8px}.bar .track{grid-row:2;grid-column:1/-1}.bar i{height:7px}.bar span:last-child{min-width:65px}table,tbody,thead,tr,td,th{display:block}thead{display:none}tr{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);padding:10px 0;gap:8px}td{border:0;padding:0;text-align:left}td:first-child{grid-column:1/-1;font-weight:700}td:not(:first-child):before{content:attr(data-title);display:block;font-size:12px;color:#bdbdc2}.actions button{width:100%}}
 </style>
-<header><strong><em>✳</em> Mycelium</strong><small>Local replay / 0.48 preview</small></header>
+<header><strong><em>✳</em> Mycelium</strong><small>Local replay / v0.48.0</small></header>
 <main><h1>Build performance<em>.</em></h1>
 <div class="row"><select aria-label="Workload" id="study"></select><p id="counts"></p></div>
 <nav aria-label="Select an optimization goal"><button data-k="compute">Compute</button><button data-k="speed">Speed</button><button data-k="size">Size</button></nav>

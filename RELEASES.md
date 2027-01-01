@@ -1,3 +1,26 @@
+## Mycelium Core v0.48.0
+
+Compare compute use, local simulation speed and binary size separately. [Open the recorded performance report](https://usemycelium.tech/performance) or [run the benchmark](https://github.com/useMycelium/mycelium-core/tree/v0.48.0/solana/optimize/perf) on your machine.
+
+### Try it with Node 24
+
+From a checkout of this release, run the following commands and open `fee-floor/performance.html`.
+
+```sh
+npm ci --prefix solana --ignore-scripts --no-audit --no-fund
+node solana/optimize/perf/run.mjs languages ./fee-floor
+```
+
+- Replay Rust, Rootbit, Rattle, Crust and a specialized Mycelium sBPF build on the same fee-floor cases.
+- Use the optional nine-profile runner for a trusted Rust program. The existing six-profile command remains available.
+- Inspect median and p95 simulation times for successes and expected errors, individual CU increases and program sizes. A changed result, a different custom code or any individual CU increase excludes a candidate from all three recommendations.
+- Review the raw timing CSV, performance JSON and Markdown summary. Studio accepts the existing compute selection through `studio.json`. The HTML report includes speed and size.
+- The Rust optimization workflow adds a job summary for the tiered example. Timing is advisory and does not block a merge.
+
+In the recorded tiered example, the compute choice reduced mean success CU from 162.398 to 105.398 across 1,000 successes. All 14 expected errors matched. A different build reduced binary size from 1,888 to 1,512 bytes. No candidate met the speed rule. LiteSVM used local simulations with signature checks disabled. Sampled matches cannot establish equivalence or predict transaction fees or network confirmation times.
+
+Pin the scalar Rust Action to `useMycelium/mycelium-core@v0.48.0`. [Compare the releases](https://github.com/useMycelium/mycelium-core/compare/v0.47.0...v0.48.0).
+
 ## Mycelium Core v0.47.0
 
 Compare six Rust build profiles for a Solana program, then review the results in [Studio](https://usemycelium.tech/studio?tool=optimize) with a single file.
