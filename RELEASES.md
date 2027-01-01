@@ -1,12 +1,26 @@
 ## Mycelium Core v0.47.0
 
-Optimize an external Rust program and open the result in Studio as one file.
+Compare six Rust build profiles for a Solana program, then review the results in [Studio](https://usemycelium.tech/studio?tool=optimize) with a single file.
 
-- **One-file Studio export.** `node solana/optimize/source/source.mjs NEW_DIR Cargo.toml CASES.json` now writes `studio.json` with schema `mycelium.studio/47`. It carries the recorded summary, every comparison pair, the selected binary only when one qualified, and additive provenance: compiler, fixture hash and counts, and each profile's settings. Each candidate records a concrete rejection reason. Identical builds still produce a baseline-only document with no candidate and no binary.
-- **Clearer diagnostics.** Missing platform tools, a missing manifest, a virtual workspace manifest, an uncached dependency and a failed profile build now stop with a short message instead of a raw Cargo exit.
-- **Same selection rules.** A candidate must match every observed outcome and custom code, cost no more on any tested input including rejection paths, and reduce total success CU. Ties use peak success CU, binary size and then hash. Rust stays the baseline; Rootbit, Rattle and Crust support is unchanged.
+### Try the Rust profile runner
 
-The tiered-fee example still selects `level1.so` at 105.398 mean success CU against 162.398 for Rust, and still rejects `size.so` at 77.398 because eight rejections cost more. The Pinocchio timelock program selects `speed.so` at 7,759 CU against 7,769. Both are local LiteSVM simulations with signature checks disabled.
+Follow the [compiler setup](https://github.com/useMycelium/mycelium-core/tree/v0.47.0/solana/optimize/source) for Node 24 and Anza platform-tools v1.57. From the repository root, run `node solana/optimize/source/demo.mjs ./tiered-demo`. Choose **My builds → Open results** and select `tiered-demo/review/studio.json`.
+
+- The new `mycelium.studio/47` export includes compiler settings, fixture counts and hashes, all recorded comparisons and the selected binary when a build qualifies. Identical profiles produce a baseline-only export.
+- Studio checks the recorded evidence for consistency and shows why each build qualified or failed. Older single-file and multi-file imports still work.
+- The runner reports missing tools, incorrect manifest paths, workspace-only manifests, uncached dependencies and compiler failures.
+
+### Why the lowest average lost
+
+In the tiered-fee example, six profiles produced four distinct binaries. The selected `level1.so` reduced mean compute per successful call from **162.398 to 105.398 CU (35.1%)**. All 1,000 successes and 14 expected custom errors matched. No sampled input cost more. The `size.so` build averaged 77.398 CU per success but increased the cost of eight rejections.
+
+These are local LiteSVM simulations with signature checks disabled. Matching these samples does not prove equivalence on untested inputs. Use trusted code and review the evidence before deploying.
+
+### Also included since v0.45.0
+
+The [Solana studies](https://usemycelium.tech/solana-studies) compare two token payouts and a Pinocchio timelock. The ten-profile timelock study selected `fat2` at 7,759 CU, down from 7,769. Three builds tied on success CU and binary size broke the tie.
+
+Pin the scalar Rust GitHub Action to `useMycelium/mycelium-core@v0.47.0`. [Compare the releases](https://github.com/useMycelium/mycelium-core/compare/v0.45.0...v0.47.0).
 
 ## Mycelium Core v0.45.0
 

@@ -9,7 +9,7 @@ Compare Solana builds, find inputs that change behavior and measure compute unit
 Use Node 24 and npm. Run these commands in a fresh checkout.
 
 ```sh
-git clone https://github.com/useMycelium/mycelium-core.git
+git clone --branch v0.47.0 --depth 1 https://github.com/useMycelium/mycelium-core.git
 cd mycelium-core
 npm ci --prefix solana --ignore-scripts --no-audit --no-fund
 npm run quickstart
@@ -18,6 +18,12 @@ npm run quickstart
 The included Rust fee example generates three candidates. The selected build uses **43 instead of 46 mean compute units per success**. It matches 1,000 successful inputs and 14 custom errors with no individual cost increase. Open the printed HTML report or load the single `studio.json` file in Studio under **Optimize → My builds → Open results**.
 
 LiteSVM simulates these inputs with signature checks disabled. This result applies to the sampled cases. Review and replay your own fixtures before adopting a build.
+
+### Compare Rust compiler settings
+
+To run the six-profile study, follow the [compiler setup](solana/optimize/source/README.md) and run `node solana/optimize/source/demo.mjs ./tiered-demo` from this checkout. Open `tiered-demo/review/studio.json` in [Studio](https://usemycelium.tech/studio?tool=optimize) under **My builds → Open results**. Expand **Build and fixture provenance** to inspect compiler versions, profile settings and the fixture hash.
+
+The tiered-fee demo selects a build that saves 57 CU per successful call on average. A cheaper profile raises the cost of eight rejected inputs, so the runner rules it out. [Read the results](https://usemycelium.tech/docs#rust-profiles).
 
 ## Choose your next check
 
@@ -155,7 +161,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: useMycelium/mycelium-core@v0.45.0
+      - uses: useMycelium/mycelium-core@v0.47.0
         with:
           path: src/fee.rs
 ```
