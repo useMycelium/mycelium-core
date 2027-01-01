@@ -50,4 +50,12 @@ jobs:
           python3 -I solana/optimize/source/tools.py "$RUNNER_TEMP/mycelium-tools"
           export MYCELIUM_PLATFORM_TOOLS="$RUNNER_TEMP/mycelium-tools/v1.57-linux-x86_64"
           node --test solana/optimize/source/source.test.mjs
+          node --test solana/optimize/perf/perf.test.mjs
           node solana/optimize/source/demo.mjs "$RUNNER_TEMP/tiered-demo"
+      - name: Summarize local performance of the tiered example
+        shell: bash
+        run: |
+          set -euo pipefail
+          export MYCELIUM_PLATFORM_TOOLS="$RUNNER_TEMP/mycelium-tools/v1.57-linux-x86_64"
+          node solana/optimize/perf/run.mjs demo "$RUNNER_TEMP/profile-timing"
+          cat "$RUNNER_TEMP/profile-timing/review.md" >> "$GITHUB_STEP_SUMMARY"

@@ -25,6 +25,10 @@ To run the six-profile study, follow the [compiler setup](solana/optimize/source
 
 The tiered-fee demo selects a build that saves 57 CU per successful call on average. A cheaper profile raises the cost of eight rejected inputs, so the runner rules it out. [Read the results](https://usemycelium.tech/docs#rust-profiles).
 
+### Compare compute, local speed and binary size
+
+On this branch, run `node solana/optimize/perf/run.mjs languages ./performance` after the npm install above. Open `performance/performance.html` to compare Rust, Rootbit, Rattle, Crust and a specialized Rust build. [Try nine Rust profiles on a trusted project](solana/optimize/perf/README.md).
+
 ## Choose your next check
 
 - [Replay the token payout and Pinocchio timelock studies](solana/studies/README.md) to inspect rollback, custom errors and compiler costs.

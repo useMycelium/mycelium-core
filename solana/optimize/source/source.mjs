@@ -12,14 +12,20 @@ import { studio } from "./studio.mjs";
 function put(path, data) {
   writeFileSync(path, data, { mode: 0o600, flag: "wx" });
 }
-export function evaluate(out, raw, tool, oracle) {
+const extendedProfiles = [
+  ...profiles,
+  ["thin", { OPT_LEVEL: "3", CODEGEN_UNITS: "1", LTO: "thin" }],
+  ["fat2", { OPT_LEVEL: "2", CODEGEN_UNITS: "1", LTO: "fat" }],
+  ["fatS", { OPT_LEVEL: "s", CODEGEN_UNITS: "1", LTO: "fat" }],
+];
+export function evaluate(out, raw, tool, oracle, extended = false) {
   check(!existsSync(out), "Choose a new output directory.");
   const { cases } = parseFixture(JSON.parse(raw.toString("utf8")));
   const success = cases.filter((c) => c.expected === "success").length;
   check(success > 0 && success < cases.length, "Include successful cases and expected custom errors.");
   const records = [],
     unique = new Map();
-  for (const [name, options] of profiles) {
+  for (const [name, options] of (extended ? extendedProfiles : profiles)) {
     const bytes = tool.build(name, options);
     const sha256 = digest(bytes);
     const label = name + ".so";
