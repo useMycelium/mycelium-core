@@ -24,6 +24,22 @@ test("the displayed digest covers every byte of the downloaded JSON", () => {
   assert(read("index.html").includes("<code>" + hash + "</code>"));
   assert(read("review.md").includes(hash));
 });
+test("HTML and CI notes use the same scope, unit and rebuild instructions", () => {
+  for (const file of ["index.html", "review.md"]) {
+    const text = read(file);
+    assert(
+      text.includes(
+        "Five intentional changes detected. Five unchanged controls passed.",
+      ),
+    );
+    assert.doesNotMatch(text, /five .*regressions detected/i);
+    assert(text.includes("1 case matched"));
+    assert(!/\b1 cases\b/.test(text));
+    assert(text.includes("9 cases matched"));
+    assert(text.includes("results.json SHA-256"));
+    assert(text.includes("Run demo again in a new output directory"));
+  }
+});
 test("five comparisons include complete controls for the very same fixtures", () => {
   assert.equal(schema, "mycelium.controls/1");
   assert.deepEqual(

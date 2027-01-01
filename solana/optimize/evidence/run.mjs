@@ -37,8 +37,11 @@ const info = {
   ],
 };
 const files = { "results.json": raw };
-let markdown =
-  "# Mycelium control suite\n\nFive intentional regressions detected. Five unchanged controls passed.\n\n";
+const summary =
+  "Five intentional changes detected. Five unchanged controls passed.";
+const rebuild =
+  "Fixtures contain inputs and account setup. The runner deletes temporary tiered-fee binaries after each run. Run demo again in a new output directory to rebuild and replay them.";
+let markdown = "# Mycelium control suite\n\n" + summary + "\n\n";
 const esc = (s) =>
   String(s)
     .replaceAll("&", "&amp;")
@@ -56,6 +59,8 @@ const cards = [...data.groups]
         " successful outputs"
       : "Not run";
     const input = id + "-case.json";
+    const matched =
+      control.cases === 1 ? "1 case matched" : control.cases + " cases matched";
     files[input] = JSON.stringify(r.input, null, 2) + "\n";
     markdown +=
       "## " +
@@ -72,8 +77,8 @@ const cards = [...data.groups]
       " of " +
       r.cases +
       "  \nUnchanged control · " +
-      control.cases +
-      " cases matched\n\n";
+      matched +
+      "\n\n";
     const details = {
       case: r.input.cases[0],
       first: r.first,
@@ -99,8 +104,8 @@ const cards = [...data.groups]
       "</dd><dt>Integer reference</dt><dd>" +
       proof +
       "</dd><dt>Unchanged control</dt><dd>" +
-      control.cases +
-      " cases matched</dd></dl><details><summary>Inspect the first case</summary><pre>" +
+      matched +
+      "</dd></dl><details><summary>Inspect the first case</summary><pre>" +
       esc(JSON.stringify(details, null, 2)) +
       '</pre><a href="' +
       input +
@@ -111,22 +116,31 @@ const cards = [...data.groups]
 const scope =
   "Controlled LiteSVM examples. Signature checks were disabled. The integer reference covers successful tiered-fee outputs only. No Lean proof, independent runtime check or production audit was performed.";
 files["review.md"] =
-  markdown + scope + "\n\nResults SHA-256 · \`" + id + "\`\n";
+  markdown +
+  scope +
+  "\n\n" +
+  rebuild +
+  "\n\nresults.json SHA-256 · \`" +
+  id +
+  "\`\n";
 files["index.html"] =
-  '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src &apos;none&apos;; style-src &apos;unsafe-inline&apos;"><title>Mycelium · Regression controls</title><style>body{max-width:810px;margin:50px auto;padding:0 5%;background:#0b0b0c;color:#fbfaf7;font:16px/1.55 system-ui}small,a,summary{color:#ff8645}small{font:600 13px monospace;text-transform:uppercase;letter-spacing:1px}h1,h2{letter-spacing:-.04em;line-height:1.15;margin:12px 0}h1{font-size:clamp(32px,6vw,56px)}article{margin:20px 0;background:#151517;border:1px solid #363639;padding:clamp(15px,4vw,32px);border-radius:16px}p,dt{color:#c1c1c7}dl{display:grid;grid-template-columns:auto 1fr;gap:8px}dd{margin:0;text-align:right}summary{cursor:pointer}pre,code{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:580px){dl{display:block}dd{text-align:left;margin-bottom:9px}}</style><small>Mycelium / Regression controls</small><h1>When both builds are wrong</h1><p>Five intentional regressions detected. Five unchanged controls passed.</p><p>' +
+  '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src &apos;none&apos;; style-src &apos;unsafe-inline&apos;"><title>Mycelium · Replay controls</title><style>body{max-width:810px;margin:50px auto;padding:0 5%;background:#0b0b0c;color:#fbfaf7;font:16px/1.55 system-ui}small,a,summary{color:#ff8645}small{font:600 13px monospace;text-transform:uppercase;letter-spacing:1px}h1,h2{letter-spacing:-.04em;line-height:1.15;margin:12px 0}h1{font-size:clamp(32px,6vw,56px)}article{margin:20px 0;background:#151517;border:1px solid #363639;padding:clamp(15px,4vw,32px);border-radius:16px}p,dt{color:#c1c1c7}dl{display:grid;grid-template-columns:auto 1fr;gap:8px}dd{margin:0;text-align:right}summary{cursor:pointer}pre,code{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:580px){dl{display:block}dd{text-align:left;margin-bottom:9px}}</style><small>Mycelium / Replay controls</small><h1>When both builds are wrong</h1><p>' +
+  summary +
+  "</p><p>" +
   scope +
   "</p>" +
   cards +
-  '<a href="results.json" download>Full replay results</a> · <a href="review.md" download>Review notes</a><p>Results SHA-256</p><code>' +
+  "<p>" +
+  rebuild +
+  "</p>" +
+  '<a href="results.json" download>Full replay results</a> · <a href="review.md" download>Review notes</a><p>results.json SHA-256</p><code>' +
   id +
   "</code></html>";
 if (mode === "demo") {
   for (const [name, text] of Object.entries(files))
     writeFileSync(join(dir, name), text, { flag: "wx", mode: 0o600 });
 } else verify(dir, files);
-console.log(
-  "PASS · Five intentional changes detected and five unchanged controls matched.",
-);
+console.log("PASS · " + summary);
 console.log(
   "Shared fee error · 0 differences between identical builds · 40 of 1,000 successful outputs disagreed with the integer reference.",
 );
