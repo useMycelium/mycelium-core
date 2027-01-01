@@ -7,6 +7,7 @@ on:
       - solana/fixtures.mjs
       - solana/crust.mjs
       - solana/reference.mjs
+      - solana/testdata/v1/**
       - examples/behavior/**
       - examples/crust/**
       - solana/compare.mjs
@@ -63,7 +64,7 @@ jobs:
           export MYCELIUM_PLATFORM_TOOLS="$RUNNER_TEMP/mycelium-tools/v1.57-linux-x86_64"
           node solana/optimize/perf/run.mjs demo "$RUNNER_TEMP/profile-timing"
           cat "$RUNNER_TEMP/profile-timing/review.md" >> "$GITHUB_STEP_SUMMARY"
-      - name: Replay five regressions and their unchanged controls
+      - name: Replay five intentional changes and their unchanged controls
         shell: bash
         run: |
           set -euo pipefail

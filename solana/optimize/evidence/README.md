@@ -15,7 +15,13 @@ node --test solana/optimize/evidence/checks.mjs
 node solana/optimize/evidence/run.mjs verify "$MYCELIUM_EVIDENCE_DIR"
 ```
 
-Open `controls/index.html`. Each card includes the first relevant case as a downloadable fixture. The fixture describes inputs and accounts. Reproducing it also requires the corresponding binaries. The report records full comparison rows in `results.json`. Its SHA-256 covers the exact downloaded bytes. Verification rebuilds and replays the suite, then compares all eight expected files byte for byte. Use the same host and toolchain because the report includes compiler host information.
+Open `controls/index.html`. Each card offers a fixture for the first flagged case. It contains the input and account setup. You also need the corresponding program binaries to run it.
+
+The runner builds the original, size-optimized and deliberately altered tiered-fee Rust binaries in a temporary directory and deletes them when the run ends. Run `demo` again with a new output directory to rebuild and replay them. The Rust and Rootbit error-code comparison uses pinned binaries from `solana/testdata/v1/`.
+
+The SHA-256 shown in the report covers the exact bytes of `results.json`. The file contains the full comparison rows. To check the digest locally, run `shasum -a 256 "$MYCELIUM_EVIDENCE_DIR/results.json"` and compare it with the value in the report.
+
+The `verify` command rebuilds and replays the suite, then compares all eight expected files byte for byte. Use the same host and toolchain because the report includes compiler host information. Verify an older report with the Core revision that generated it. A change to the report wording also changes the HTML and Markdown bytes.
 
 ## What the suite checks
 
@@ -29,6 +35,6 @@ Each example first replays an unchanged program against itself. The shared-error
 | Size profile | All outcomes match, while eight rejections cost more. The first rises from 31 to 55 CU. |
 | Shared fee error | Identical binary hashes and matching outcomes conceal 40 incorrect successful outputs. |
 
-The Rust source profile replay job writes `review.md` to its Actions summary after verification. A passing run means the suite detected its intentional examples and all unchanged controls matched. This is a check of the comparison tools. It does not assess arbitrary changes in a pull request or change the hosted bot's verdict.
+The Rust source profile replay job writes `review.md` to its Actions summary after verification. A passing run means the suite detected all five intentional changes and all unchanged controls matched. This is a check of the comparison tools. It does not assess arbitrary changes in a pull request or change the hosted bot's verdict.
 
 LiteSVM runs with signature checks disabled. Only successful tiered-fee outputs receive the separate integer check. The suite provides no Lean proof, independent runtime comparison or production audit.
