@@ -11,7 +11,7 @@ import {
   closeSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { LiteSVM, FailedTransactionMetadata } from "litesvm";
 import {
@@ -294,6 +294,8 @@ try {
     };
     fixtures.push({ input, keys, initial, expected, wrapping, instruction });
   }
+  // A fresh checkout may lack reports/. Keep the final directory exclusive.
+  mkdirSync(dirname(output), { recursive: true });
   mkdirSync(output);
   if (!liteOnly) {
     const fd = openSync(log, "w");
