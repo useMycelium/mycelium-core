@@ -1,0 +1,48 @@
+name: Counter runtime evidence
+on:
+  pull_request:
+    branches: [main]
+    paths: ['solana/runtime/**', 'solana/testdata/v1/**', 'solana/reference.mjs', 'solana/package*.json', 'lean-svm/Mycelium/Model.lean', 'lean-svm/lean-toolchain', '.github/workflows/runtime.yml']
+  push:
+    branches: [main]
+    paths: ['solana/runtime/**', 'solana/testdata/v1/**', 'solana/reference.mjs', 'solana/package*.json', 'lean-svm/Mycelium/Model.lean', 'lean-svm/lean-toolchain', '.github/workflows/runtime.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  counter:
+    name: Lean counter vs LiteSVM and Agave
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install pinned Lean
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --proto '=https' https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-darwin_aarch64.tar.zst -o lean.zst
+          echo '49acada8749ad1343eff1224a3d2510ac61ed53363d37b5e738e8c587e7deabd  lean.zst' | shasum -a 256 -c
+          zstd -dc lean.zst | tar -xf -
+          echo "$PWD/lean-4.36.0-darwin_aarch64/bin" >> "$GITHUB_PATH"
+      - name: Check signed transactions and reproduce Studio data
+        run: |
+          set -euo pipefail
+          npm ci --prefix solana --ignore-scripts --no-fund --no-audit
+          node --test solana/runtime/check.test.mjs
+          validator="$(python3 -I solana/runtime/validator.py "$RUNNER_TEMP")"
+          node solana/runtime/run.mjs reports/runtime "$validator"
+          node solana/runtime/verify.mjs reports/runtime
+          echo '### Counter replay' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Both local runners agreed on 12 counter calls and one malformed System instruction. Two overflow calls diverged from the wrapping model. See counterexamples.json for both and the amount-1 threshold change.' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: counter-evidence
+          path: reports/runtime/*.json
+          if-no-files-found: warn

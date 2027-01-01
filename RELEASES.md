@@ -1,3 +1,15 @@
+## Mycelium Core v0.50.0
+
+[Replay the counter](https://github.com/useMycelium/mycelium-core/tree/v0.50.0/solana/runtime) against the original wrapping Lean model, a checked-add hypothesis, LiteSVM and a separate local Agave validator.
+
+- Inspect the overflow input where the original model wraps to 1 and the compiled counter returns custom error 11.
+- Compare six inputs across two builds. The amount-1 change returns custom error 13 under the new guard. A malformed System Program instruction tests a built-in error separately.
+- Compare state and reviewer data, owners, balances and executable flags after signed transactions. Download results and generated counterexamples from the Counter runtime evidence workflow.
+
+The Lean theorem covers a concrete model example. The replay samples two binaries and shares Solana runtime components. It does not establish binary equivalence or mainnet behavior.
+
+Pin the scalar Rust Action to `useMycelium/mycelium-core@v0.50.0`. [Compare releases](https://github.com/useMycelium/mycelium-core/compare/v0.49.0...v0.50.0).
+
 ## Mycelium Core v0.49.0
 
 [Open Evidence Explorer](https://usemycelium.tech/studio?tool=optimize#evidence) to inspect five intentional changes alongside five unchanged controls. Download the first flagged input for each example or review the full replay.

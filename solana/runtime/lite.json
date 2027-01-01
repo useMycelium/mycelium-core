@@ -1,0 +1,825 @@
+{
+  "lean": "4.36.0",
+  "lite": "1.6.4",
+  "modelSha256": "f6514ace365b2c307ab24f6ec837703ef77caca29535bdc1dd60638de3de4f2d",
+  "driverSha256": "6e38b4b6c9990570afb3ec68943e80e9a7a848714232838cd988adaf14b99c36",
+  "binaries": [
+    "78da3bcb12dcb83dcafe5cd9ffbbfbfb6f802cc3a87779a65049911c447aef8f",
+    "440995aa6503b1bbdb8245f2ceb252c094858c719b38ede842cb1acc1d1e3066"
+  ],
+  "rows": [
+    {
+      "input": {
+        "id": "counter-one",
+        "threshold": 0,
+        "state": "7",
+        "amount": "1",
+        "version": 2
+      },
+      "program": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+      "accounts": [
+        "DhaKzoD4BcNNefP679cWhnwJGGteXQxZK2U2vcA9CGM1",
+        "ANkrtczJu3KZEp6CEjEg5xt3iudn84Gt5ytVvry1jZDQ"
+      ],
+      "dataHex": "010000000000000002",
+      "start": {
+        "state": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "0700000000000000",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      },
+      "wrapping": {
+        "outcome": "ok",
+        "stateHex": "0800000000000000"
+      },
+      "expected": {
+        "outcome": "ok",
+        "state": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "0800000000000000",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      },
+      "lite": {
+        "outcome": "ok",
+        "state": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "0800000000000000",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      }
+    },
+    {
+      "input": {
+        "id": "counter-zero",
+        "threshold": 0,
+        "state": "7",
+        "amount": "0",
+        "version": 2
+      },
+      "program": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+      "accounts": [
+        "B6Y3Si2r73RLVk5LHrekaiCnnbBt72pHe9DDUJvauNAw",
+        "DqXPeGS96BLrpA4e52VjtZRX8BbUXfW9Z4RurDAYgzPZ"
+      ],
+      "dataHex": "000000000000000002",
+      "start": {
+        "state": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "0700000000000000",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      },
+      "wrapping": {
+        "outcome": "custom:13",
+        "stateHex": "0700000000000000"
+      },
+      "expected": {
+        "outcome": "custom:13",
+        "state": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "0700000000000000",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      },
+      "lite": {
+        "outcome": "custom:13",
+        "state": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "0700000000000000",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      }
+    },
+    {
+      "input": {
+        "id": "counter-two",
+        "threshold": 0,
+        "state": "7",
+        "amount": "2",
+        "version": 2
+      },
+      "program": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+      "accounts": [
+        "4nUyqEJpkJpMSB5T7tkCRp4RJZi18PBbaiivHCjyWXXV",
+        "2Xi54tszCqknXJck53sWKj7wjg6ZvqLaNjVhsZQQXsUX"
+      ],
+      "dataHex": "020000000000000002",
+      "start": {
+        "state": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "0700000000000000",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      },
+      "wrapping": {
+        "outcome": "ok",
+        "stateHex": "0900000000000000"
+      },
+      "expected": {
+        "outcome": "ok",
+        "state": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "0900000000000000",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      },
+      "lite": {
+        "outcome": "ok",
+        "state": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "0900000000000000",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      }
+    },
+    {
+      "input": {
+        "id": "counter-version",
+        "threshold": 0,
+        "state": "7",
+        "amount": "2",
+        "version": 3
+      },
+      "program": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+      "accounts": [
+        "33TQC7YR7ejnZv7PTNKqjWvhawhX7fEgmsTwTSPSjFxP",
+        "FSfWRupGr3HraeqYEXGXZNyDitZzKQ1PTD28ZLsAwuiQ"
+      ],
+      "dataHex": "020000000000000003",
+      "start": {
+        "state": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "0700000000000000",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      },
+      "wrapping": {
+        "outcome": "custom:13",
+        "stateHex": "0700000000000000"
+      },
+      "expected": {
+        "outcome": "custom:13",
+        "state": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "0700000000000000",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      },
+      "lite": {
+        "outcome": "custom:13",
+        "state": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "0700000000000000",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      }
+    },
+    {
+      "input": {
+        "id": "counter-wide",
+        "threshold": 0,
+        "state": "0",
+        "amount": "18446744073709551615",
+        "version": 2
+      },
+      "program": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+      "accounts": [
+        "DxYDieb89RmEghaQksfw7eN9py78zmBf9NEzNAiKfoXx",
+        "7Soyd7ZECwdAyVhaV4aV4axtd7kYCee5bxoaWE7LN4e4"
+      ],
+      "dataHex": "ffffffffffffffff02",
+      "start": {
+        "state": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "0000000000000000",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      },
+      "wrapping": {
+        "outcome": "ok",
+        "stateHex": "ffffffffffffffff"
+      },
+      "expected": {
+        "outcome": "ok",
+        "state": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "ffffffffffffffff",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      },
+      "lite": {
+        "outcome": "ok",
+        "state": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "ffffffffffffffff",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      }
+    },
+    {
+      "input": {
+        "id": "counter-wrap",
+        "threshold": 0,
+        "state": "18446744073709551615",
+        "amount": "2",
+        "version": 2
+      },
+      "program": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+      "accounts": [
+        "55jynpFKEmrxmGjBkBSKHXzp14DiGb7XbVXBs1KvzMPi",
+        "5y5fnMpx4oDbFyD7G7HpaVUj69ykgb5ncH8hfZ9kwraa"
+      ],
+      "dataHex": "020000000000000002",
+      "start": {
+        "state": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "ffffffffffffffff",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      },
+      "wrapping": {
+        "outcome": "ok",
+        "stateHex": "0100000000000000"
+      },
+      "expected": {
+        "outcome": "custom:11",
+        "state": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "ffffffffffffffff",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      },
+      "lite": {
+        "outcome": "custom:11",
+        "state": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "ffffffffffffffff",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      }
+    },
+    {
+      "input": {
+        "id": "threshold-one",
+        "threshold": 1,
+        "state": "7",
+        "amount": "1",
+        "version": 2
+      },
+      "program": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+      "accounts": [
+        "8SJayNi1wazxC6ToS3nXznXaZH9wM8wnbxbP3JZQqokd",
+        "HemyY7UKoADtnqKxbzp7XGV3g4qf5E8kAZKyiWu6BoUw"
+      ],
+      "dataHex": "010000000000000002",
+      "start": {
+        "state": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "0700000000000000",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      },
+      "wrapping": {
+        "outcome": "custom:13",
+        "stateHex": "0700000000000000"
+      },
+      "expected": {
+        "outcome": "custom:13",
+        "state": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "0700000000000000",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      },
+      "lite": {
+        "outcome": "custom:13",
+        "state": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "0700000000000000",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      }
+    },
+    {
+      "input": {
+        "id": "threshold-zero",
+        "threshold": 1,
+        "state": "7",
+        "amount": "0",
+        "version": 2
+      },
+      "program": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+      "accounts": [
+        "6CTiYX8v9QnBspJV2YZqYCXADHtedJiH2RezVgUTL9zW",
+        "6tmfPzREkmNssxRFvRYi9p2HLX2re73Ebt8Zm4bft6pL"
+      ],
+      "dataHex": "000000000000000002",
+      "start": {
+        "state": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "0700000000000000",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      },
+      "wrapping": {
+        "outcome": "custom:13",
+        "stateHex": "0700000000000000"
+      },
+      "expected": {
+        "outcome": "custom:13",
+        "state": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "0700000000000000",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      },
+      "lite": {
+        "outcome": "custom:13",
+        "state": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "0700000000000000",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      }
+    },
+    {
+      "input": {
+        "id": "threshold-two",
+        "threshold": 1,
+        "state": "7",
+        "amount": "2",
+        "version": 2
+      },
+      "program": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+      "accounts": [
+        "6AqrMjoMp3x8YmtspuhshACuNgtpvZ2uW1n8FA6CeW8f",
+        "3ZbUMcd1TdKhAEDBS1Jwhoh7AhtvPnR3MXjWU9qrfPGx"
+      ],
+      "dataHex": "020000000000000002",
+      "start": {
+        "state": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "0700000000000000",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      },
+      "wrapping": {
+        "outcome": "ok",
+        "stateHex": "0900000000000000"
+      },
+      "expected": {
+        "outcome": "ok",
+        "state": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "0900000000000000",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      },
+      "lite": {
+        "outcome": "ok",
+        "state": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "0900000000000000",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      }
+    },
+    {
+      "input": {
+        "id": "threshold-version",
+        "threshold": 1,
+        "state": "7",
+        "amount": "2",
+        "version": 3
+      },
+      "program": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+      "accounts": [
+        "CGnk2ZpeyUfPmGhEyxniDqTfZi3udJRYTTV4gJcLE4Cj",
+        "6uwzaRSJ2vVycZDPXEToiRzAdTUmmjB6JJSdWfm6oEEz"
+      ],
+      "dataHex": "020000000000000003",
+      "start": {
+        "state": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "0700000000000000",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      },
+      "wrapping": {
+        "outcome": "custom:13",
+        "stateHex": "0700000000000000"
+      },
+      "expected": {
+        "outcome": "custom:13",
+        "state": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "0700000000000000",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      },
+      "lite": {
+        "outcome": "custom:13",
+        "state": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "0700000000000000",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      }
+    },
+    {
+      "input": {
+        "id": "threshold-wide",
+        "threshold": 1,
+        "state": "0",
+        "amount": "18446744073709551615",
+        "version": 2
+      },
+      "program": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+      "accounts": [
+        "9dCsR5CnZBzYXPkRcKEtJbZFjxzHSyHW6ETw9MyiqYeE",
+        "64JyNLGvfak8Qfcf88AJvAttdaV1PTjEw7P6LarGLirB"
+      ],
+      "dataHex": "ffffffffffffffff02",
+      "start": {
+        "state": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "0000000000000000",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      },
+      "wrapping": {
+        "outcome": "ok",
+        "stateHex": "ffffffffffffffff"
+      },
+      "expected": {
+        "outcome": "ok",
+        "state": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "ffffffffffffffff",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      },
+      "lite": {
+        "outcome": "ok",
+        "state": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "ffffffffffffffff",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      }
+    },
+    {
+      "input": {
+        "id": "threshold-wrap",
+        "threshold": 1,
+        "state": "18446744073709551615",
+        "amount": "2",
+        "version": 2
+      },
+      "program": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+      "accounts": [
+        "Eu4id5iG5hdTp96kmyeN5MouKZEgymx3Yw1jpDeQxUh4",
+        "Ay7eTm1f8du6hnH5ApzjvhYQ5P1hW3KwjeFMw7wYbuNQ"
+      ],
+      "dataHex": "020000000000000002",
+      "start": {
+        "state": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "ffffffffffffffff",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      },
+      "wrapping": {
+        "outcome": "ok",
+        "stateHex": "0100000000000000"
+      },
+      "expected": {
+        "outcome": "custom:11",
+        "state": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "ffffffffffffffff",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      },
+      "lite": {
+        "outcome": "custom:11",
+        "state": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "ffffffffffffffff",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "74tRUjLU3ZKv7fyTPDEsaG3GPe38Hqb76XjqXAuPrbci",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      }
+    },
+    {
+      "input": {
+        "id": "system-malformed",
+        "state": "7"
+      },
+      "program": "11111111111111111111111111111111",
+      "accounts": [
+        "7uQ3VXZVgRLzv36zTokmGfmCaQpNgRu3fSeL9327ARkg",
+        "CPNJfikKYkK1vygHV32aBsX5M1i9EW6DZUQQ81SuBffP"
+      ],
+      "dataHex": "ff",
+      "start": {
+        "state": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "0700000000000000",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      },
+      "wrapping": null,
+      "expected": {
+        "outcome": "builtin:InvalidInstructionData",
+        "state": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "0700000000000000",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      },
+      "lite": {
+        "outcome": "builtin:InvalidInstructionData",
+        "state": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "0700000000000000",
+          "executable": false
+        },
+        "reviewer": {
+          "owner": "9VYLFRj1XZhHupCDJT5z2V4b1ps3uXMeNYJETmCbDNm7",
+          "lamports": 2000000,
+          "hex": "",
+          "executable": false
+        }
+      }
+    }
+  ]
+}
