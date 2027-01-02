@@ -48,6 +48,15 @@ jobs:
           node "$d/run.mjs" reports/multisig "$validator"
           node "$d/run.mjs" reports/multisig --verify
           echo 'SPL Token and p-token · 24 signed transactions per runner. Verified thresholds, signer identity, owner rotation and rollback.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Check signed Token-2022 extensions and rollback
+        run: |
+          set -euo pipefail
+          d=solana/runtime/token2022
+          node --test "$d/check.test.mjs"
+          validator="$(python3 -I solana/runtime/validator.py "$RUNNER_TEMP")"
+          node "$d/run.mjs" reports/token2022 "$validator"
+          node "$d/run.mjs" reports/token2022 --verify
+          echo 'Token-2022 · 47 signed transactions per runner across six profiles.' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
@@ -55,4 +64,5 @@ jobs:
           path: |
             reports/stateful/*.json
             reports/multisig/*.json
+            reports/token2022/*.json
           if-no-files-found: error

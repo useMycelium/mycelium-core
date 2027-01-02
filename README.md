@@ -9,7 +9,7 @@ Compare Solana builds, find inputs that change behavior and measure compute unit
 Use Node 24 and npm. Run these commands in a fresh checkout.
 
 ```sh
-git clone --branch v0.52.0 --depth 1 https://github.com/useMycelium/mycelium-core.git
+git clone --branch v0.53.0 --depth 1 https://github.com/useMycelium/mycelium-core.git
 cd mycelium-core
 npm ci --prefix solana --ignore-scripts --no-audit --no-fund
 npm run quickstart
@@ -31,6 +31,7 @@ Run `node solana/optimize/perf/run.mjs languages ./performance` after the npm in
 
 ## Choose your next check
 
+- [Replay Token-2022 owner changes, withheld fees and transfer hooks](solana/runtime/token2022/README.md) in LiteSVM and local Agave.
 - [Review SPL multisig snapshots and replay signed owner rotations](solana/runtime/multisig/README.md) across classic SPL Token and p-token.
 - [Check signed token payouts and timelock proposals](solana/runtime/studies/README.md) in LiteSVM and a local Agave validator.
 - [Reproduce five intentional changes](solana/optimize/evidence/README.md) and see why matching builds can still compute the wrong fee.
@@ -168,7 +169,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: useMycelium/mycelium-core@v0.52.0
+      - uses: useMycelium/mycelium-core@v0.53.0
         with:
           path: src/fee.rs
 ```

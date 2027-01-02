@@ -1,0 +1,818 @@
+{
+  "schema": "mycelium.token2022/1",
+  "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+  "programSha256": "495e9d7680dd555cb126a6a8e5464af5be9b01f02f2cd70634352722d22e3cad",
+  "callbacks": [
+    {
+      "address": "GcGH4ZaMbtcLDunEm1MFDDHDPgbVagbR5FxaToMPaxWJ",
+      "sha256": "7e66f6d1c68c96fa9d67629ced8d5850d2d0bc146d6fc9af3c601079b90ae0b9"
+    },
+    {
+      "address": "GgBaCs3NCBuZN12kCJgAW63ydqohFkHEdfdEXBPzLHq1",
+      "sha256": "cb990b1849cf19e43c88a5ac48fd0aaca5545ac032e52dce0e9b9b96ab0041b1"
+    }
+  ],
+  "lite": "1.6.4",
+  "agave": null,
+  "rows": [
+    {
+      "profile": "plain",
+      "name": "initialize",
+      "owner": "original",
+      "balances": {
+        "owner": "8Zv72jA9EQGNd91qrTXub3SSLnZYS7tqaheVXa26gK8B",
+        "source": 100,
+        "destination": 0,
+        "withheld": 0
+      },
+      "beforeSha256": "c649ef7d31c03ab5e08c57600fbae14a76fd4db891e0abcdad64f7a360fd7001",
+      "lite": {
+        "outcome": "ok",
+        "index": null,
+        "postSha256": "7b6ea0ecb1cf516964395cd98d4b1162780e92377ce5fa2251bf28a6807658ea"
+      }
+    },
+    {
+      "profile": "plain",
+      "name": "duplicate signer",
+      "owner": "original",
+      "balances": {
+        "owner": "8Zv72jA9EQGNd91qrTXub3SSLnZYS7tqaheVXa26gK8B",
+        "source": 100,
+        "destination": 0,
+        "withheld": 0
+      },
+      "beforeSha256": "7b6ea0ecb1cf516964395cd98d4b1162780e92377ce5fa2251bf28a6807658ea",
+      "lite": {
+        "outcome": "builtin:MissingRequiredSignature",
+        "index": 0,
+        "postSha256": "7b6ea0ecb1cf516964395cd98d4b1162780e92377ce5fa2251bf28a6807658ea"
+      }
+    },
+    {
+      "profile": "plain",
+      "name": "original quorum",
+      "owner": "original",
+      "balances": {
+        "owner": "8Zv72jA9EQGNd91qrTXub3SSLnZYS7tqaheVXa26gK8B",
+        "source": 95,
+        "destination": 5,
+        "withheld": 0
+      },
+      "beforeSha256": "7b6ea0ecb1cf516964395cd98d4b1162780e92377ce5fa2251bf28a6807658ea",
+      "lite": {
+        "outcome": "ok",
+        "index": null,
+        "postSha256": "429104f4a75e50a888935f2508e727182a7aa2a801bad4361b63582a50549e14"
+      }
+    },
+    {
+      "profile": "plain",
+      "name": "rotate then use old authority",
+      "owner": "original",
+      "balances": {
+        "owner": "8Zv72jA9EQGNd91qrTXub3SSLnZYS7tqaheVXa26gK8B",
+        "source": 95,
+        "destination": 5,
+        "withheld": 0
+      },
+      "beforeSha256": "429104f4a75e50a888935f2508e727182a7aa2a801bad4361b63582a50549e14",
+      "lite": {
+        "outcome": "custom:4",
+        "index": 1,
+        "postSha256": "429104f4a75e50a888935f2508e727182a7aa2a801bad4361b63582a50549e14"
+      }
+    },
+    {
+      "profile": "plain",
+      "name": "rotate with quorum",
+      "owner": "replacement",
+      "balances": {
+        "owner": "8dqQB2d9phZbmEGMHkrpsvDCawmk7Baf97K9ax4hReSt",
+        "source": 95,
+        "destination": 5,
+        "withheld": 0
+      },
+      "beforeSha256": "429104f4a75e50a888935f2508e727182a7aa2a801bad4361b63582a50549e14",
+      "lite": {
+        "outcome": "ok",
+        "index": null,
+        "postSha256": "1a7b549a51982a044fb654b1ddd86f5bcea82aaf800d4bfb860fd2d5dcf2a580"
+      }
+    },
+    {
+      "profile": "plain",
+      "name": "original group after rotation attempt",
+      "owner": "replacement",
+      "balances": {
+        "owner": "8dqQB2d9phZbmEGMHkrpsvDCawmk7Baf97K9ax4hReSt",
+        "source": 95,
+        "destination": 5,
+        "withheld": 0
+      },
+      "beforeSha256": "1a7b549a51982a044fb654b1ddd86f5bcea82aaf800d4bfb860fd2d5dcf2a580",
+      "lite": {
+        "outcome": "custom:4",
+        "index": 0,
+        "postSha256": "1a7b549a51982a044fb654b1ddd86f5bcea82aaf800d4bfb860fd2d5dcf2a580"
+      }
+    },
+    {
+      "profile": "plain",
+      "name": "two replacement signers",
+      "owner": "replacement",
+      "balances": {
+        "owner": "8dqQB2d9phZbmEGMHkrpsvDCawmk7Baf97K9ax4hReSt",
+        "source": 95,
+        "destination": 5,
+        "withheld": 0
+      },
+      "beforeSha256": "1a7b549a51982a044fb654b1ddd86f5bcea82aaf800d4bfb860fd2d5dcf2a580",
+      "lite": {
+        "outcome": "builtin:MissingRequiredSignature",
+        "index": 0,
+        "postSha256": "1a7b549a51982a044fb654b1ddd86f5bcea82aaf800d4bfb860fd2d5dcf2a580"
+      }
+    },
+    {
+      "profile": "plain",
+      "name": "all replacement signers",
+      "owner": "replacement",
+      "balances": {
+        "owner": "8dqQB2d9phZbmEGMHkrpsvDCawmk7Baf97K9ax4hReSt",
+        "source": 86,
+        "destination": 14,
+        "withheld": 0
+      },
+      "beforeSha256": "1a7b549a51982a044fb654b1ddd86f5bcea82aaf800d4bfb860fd2d5dcf2a580",
+      "lite": {
+        "outcome": "ok",
+        "index": null,
+        "postSha256": "15b5eb4b854ae2c7a81c2288ac1aa8f1ecd66ebddd7df39073d389acfea4c757"
+      }
+    },
+    {
+      "profile": "plain",
+      "name": "separate key X",
+      "owner": "replacement",
+      "balances": {
+        "owner": "8dqQB2d9phZbmEGMHkrpsvDCawmk7Baf97K9ax4hReSt",
+        "source": 86,
+        "destination": 14,
+        "withheld": 0
+      },
+      "beforeSha256": "15b5eb4b854ae2c7a81c2288ac1aa8f1ecd66ebddd7df39073d389acfea4c757",
+      "lite": {
+        "outcome": "custom:4",
+        "index": 0,
+        "postSha256": "15b5eb4b854ae2c7a81c2288ac1aa8f1ecd66ebddd7df39073d389acfea4c757"
+      }
+    },
+    {
+      "profile": "delegate",
+      "name": "initialize",
+      "owner": "original",
+      "balances": {
+        "owner": "8yRstXxCnC3jTgWtUFVRLJ51ojpkUW1kw9eRsrHhAK4R",
+        "source": 100,
+        "destination": 0,
+        "withheld": 0
+      },
+      "beforeSha256": "490d42ebe5120b893730dfef6ba32a7b2ebe234832a38d21954b3ddd0507a5b5",
+      "lite": {
+        "outcome": "ok",
+        "index": null,
+        "postSha256": "a12783eb6c1b1f9b4da813f9a29af36dee54776ead2f11387a189c09408ca296"
+      }
+    },
+    {
+      "profile": "delegate",
+      "name": "duplicate signer",
+      "owner": "original",
+      "balances": {
+        "owner": "8yRstXxCnC3jTgWtUFVRLJ51ojpkUW1kw9eRsrHhAK4R",
+        "source": 100,
+        "destination": 0,
+        "withheld": 0
+      },
+      "beforeSha256": "a12783eb6c1b1f9b4da813f9a29af36dee54776ead2f11387a189c09408ca296",
+      "lite": {
+        "outcome": "builtin:MissingRequiredSignature",
+        "index": 0,
+        "postSha256": "a12783eb6c1b1f9b4da813f9a29af36dee54776ead2f11387a189c09408ca296"
+      }
+    },
+    {
+      "profile": "delegate",
+      "name": "original quorum",
+      "owner": "original",
+      "balances": {
+        "owner": "8yRstXxCnC3jTgWtUFVRLJ51ojpkUW1kw9eRsrHhAK4R",
+        "source": 95,
+        "destination": 5,
+        "withheld": 0
+      },
+      "beforeSha256": "a12783eb6c1b1f9b4da813f9a29af36dee54776ead2f11387a189c09408ca296",
+      "lite": {
+        "outcome": "ok",
+        "index": null,
+        "postSha256": "ed3e8dd159148530c4a587467a97998181dfc1b2f995b92bc0e0c17cd92ed386"
+      }
+    },
+    {
+      "profile": "delegate",
+      "name": "rotate then use old authority",
+      "owner": "original",
+      "balances": {
+        "owner": "8yRstXxCnC3jTgWtUFVRLJ51ojpkUW1kw9eRsrHhAK4R",
+        "source": 95,
+        "destination": 5,
+        "withheld": 0
+      },
+      "beforeSha256": "ed3e8dd159148530c4a587467a97998181dfc1b2f995b92bc0e0c17cd92ed386",
+      "lite": {
+        "outcome": "custom:4",
+        "index": 1,
+        "postSha256": "ed3e8dd159148530c4a587467a97998181dfc1b2f995b92bc0e0c17cd92ed386"
+      }
+    },
+    {
+      "profile": "delegate",
+      "name": "rotate with quorum",
+      "owner": "replacement",
+      "balances": {
+        "owner": "93MB2qRDNVLxbmmPuYpLdAqn3u2x9ZhaVZK5wELHueP8",
+        "source": 95,
+        "destination": 5,
+        "withheld": 0
+      },
+      "beforeSha256": "ed3e8dd159148530c4a587467a97998181dfc1b2f995b92bc0e0c17cd92ed386",
+      "lite": {
+        "outcome": "ok",
+        "index": null,
+        "postSha256": "e5505a126e138c8b38318b4007ba0338eca855031ec0c339a940b0e6025e9b62"
+      }
+    },
+    {
+      "profile": "delegate",
+      "name": "original group after rotation attempt",
+      "owner": "replacement",
+      "balances": {
+        "owner": "93MB2qRDNVLxbmmPuYpLdAqn3u2x9ZhaVZK5wELHueP8",
+        "source": 95,
+        "destination": 5,
+        "withheld": 0
+      },
+      "beforeSha256": "e5505a126e138c8b38318b4007ba0338eca855031ec0c339a940b0e6025e9b62",
+      "lite": {
+        "outcome": "custom:4",
+        "index": 0,
+        "postSha256": "e5505a126e138c8b38318b4007ba0338eca855031ec0c339a940b0e6025e9b62"
+      }
+    },
+    {
+      "profile": "delegate",
+      "name": "two replacement signers",
+      "owner": "replacement",
+      "balances": {
+        "owner": "93MB2qRDNVLxbmmPuYpLdAqn3u2x9ZhaVZK5wELHueP8",
+        "source": 95,
+        "destination": 5,
+        "withheld": 0
+      },
+      "beforeSha256": "e5505a126e138c8b38318b4007ba0338eca855031ec0c339a940b0e6025e9b62",
+      "lite": {
+        "outcome": "builtin:MissingRequiredSignature",
+        "index": 0,
+        "postSha256": "e5505a126e138c8b38318b4007ba0338eca855031ec0c339a940b0e6025e9b62"
+      }
+    },
+    {
+      "profile": "delegate",
+      "name": "all replacement signers",
+      "owner": "replacement",
+      "balances": {
+        "owner": "93MB2qRDNVLxbmmPuYpLdAqn3u2x9ZhaVZK5wELHueP8",
+        "source": 86,
+        "destination": 14,
+        "withheld": 0
+      },
+      "beforeSha256": "e5505a126e138c8b38318b4007ba0338eca855031ec0c339a940b0e6025e9b62",
+      "lite": {
+        "outcome": "ok",
+        "index": null,
+        "postSha256": "77fa4694f78640ea3d71c717335c46fb6033431ebbdaba545700509c72f14351"
+      }
+    },
+    {
+      "profile": "delegate",
+      "name": "separate key X",
+      "owner": "replacement",
+      "balances": {
+        "owner": "93MB2qRDNVLxbmmPuYpLdAqn3u2x9ZhaVZK5wELHueP8",
+        "source": 79,
+        "destination": 21,
+        "withheld": 0
+      },
+      "beforeSha256": "77fa4694f78640ea3d71c717335c46fb6033431ebbdaba545700509c72f14351",
+      "lite": {
+        "outcome": "ok",
+        "index": null,
+        "postSha256": "a2adfd2e4b861d1a12a4ce51f69ab8189216eaa89170dbe67d69b5bc662e4179"
+      }
+    },
+    {
+      "profile": "immutable",
+      "name": "initialize",
+      "owner": "original",
+      "balances": {
+        "owner": "9NwekLkGKyq6JE1w63Sw5YhbGh5xWt8gHbeNE8ZHeJzf",
+        "source": 100,
+        "destination": 0,
+        "withheld": 0
+      },
+      "beforeSha256": "53a7e7239a04b5cee2054eda866af8e7306123a3854f264b3069ffdb77cf9dc6",
+      "lite": {
+        "outcome": "ok",
+        "index": null,
+        "postSha256": "8ed0a61959eb3fdd30be1ceb8c9c9034a03de1cc71729f5a54b71ff0d46595ce"
+      }
+    },
+    {
+      "profile": "immutable",
+      "name": "duplicate signer",
+      "owner": "original",
+      "balances": {
+        "owner": "9NwekLkGKyq6JE1w63Sw5YhbGh5xWt8gHbeNE8ZHeJzf",
+        "source": 100,
+        "destination": 0,
+        "withheld": 0
+      },
+      "beforeSha256": "8ed0a61959eb3fdd30be1ceb8c9c9034a03de1cc71729f5a54b71ff0d46595ce",
+      "lite": {
+        "outcome": "builtin:MissingRequiredSignature",
+        "index": 0,
+        "postSha256": "8ed0a61959eb3fdd30be1ceb8c9c9034a03de1cc71729f5a54b71ff0d46595ce"
+      }
+    },
+    {
+      "profile": "immutable",
+      "name": "original quorum",
+      "owner": "original",
+      "balances": {
+        "owner": "9NwekLkGKyq6JE1w63Sw5YhbGh5xWt8gHbeNE8ZHeJzf",
+        "source": 95,
+        "destination": 5,
+        "withheld": 0
+      },
+      "beforeSha256": "8ed0a61959eb3fdd30be1ceb8c9c9034a03de1cc71729f5a54b71ff0d46595ce",
+      "lite": {
+        "outcome": "ok",
+        "index": null,
+        "postSha256": "1baf70e50b232a8d93abb762d1c437dec465625185af25fb252f9083b151d64d"
+      }
+    },
+    {
+      "profile": "immutable",
+      "name": "rotate then use old authority",
+      "owner": "original",
+      "balances": {
+        "owner": "9NwekLkGKyq6JE1w63Sw5YhbGh5xWt8gHbeNE8ZHeJzf",
+        "source": 95,
+        "destination": 5,
+        "withheld": 0
+      },
+      "beforeSha256": "1baf70e50b232a8d93abb762d1c437dec465625185af25fb252f9083b151d64d",
+      "lite": {
+        "outcome": "custom:34",
+        "index": 0,
+        "postSha256": "1baf70e50b232a8d93abb762d1c437dec465625185af25fb252f9083b151d64d"
+      }
+    },
+    {
+      "profile": "immutable",
+      "name": "rotate with quorum",
+      "owner": "original",
+      "balances": {
+        "owner": "9NwekLkGKyq6JE1w63Sw5YhbGh5xWt8gHbeNE8ZHeJzf",
+        "source": 95,
+        "destination": 5,
+        "withheld": 0
+      },
+      "beforeSha256": "1baf70e50b232a8d93abb762d1c437dec465625185af25fb252f9083b151d64d",
+      "lite": {
+        "outcome": "custom:34",
+        "index": 0,
+        "postSha256": "1baf70e50b232a8d93abb762d1c437dec465625185af25fb252f9083b151d64d"
+      }
+    },
+    {
+      "profile": "immutable",
+      "name": "original group after rotation attempt",
+      "owner": "original",
+      "balances": {
+        "owner": "9NwekLkGKyq6JE1w63Sw5YhbGh5xWt8gHbeNE8ZHeJzf",
+        "source": 93,
+        "destination": 7,
+        "withheld": 0
+      },
+      "beforeSha256": "1baf70e50b232a8d93abb762d1c437dec465625185af25fb252f9083b151d64d",
+      "lite": {
+        "outcome": "ok",
+        "index": null,
+        "postSha256": "c9b052d1f83d6da1696ef4094e01e0eac4018e8c72861c90160ec6c0591cb4b4"
+      }
+    },
+    {
+      "profile": "immutable",
+      "name": "two replacement signers",
+      "owner": "original",
+      "balances": {
+        "owner": "9NwekLkGKyq6JE1w63Sw5YhbGh5xWt8gHbeNE8ZHeJzf",
+        "source": 93,
+        "destination": 7,
+        "withheld": 0
+      },
+      "beforeSha256": "c9b052d1f83d6da1696ef4094e01e0eac4018e8c72861c90160ec6c0591cb4b4",
+      "lite": {
+        "outcome": "custom:4",
+        "index": 0,
+        "postSha256": "c9b052d1f83d6da1696ef4094e01e0eac4018e8c72861c90160ec6c0591cb4b4"
+      }
+    },
+    {
+      "profile": "immutable",
+      "name": "all replacement signers",
+      "owner": "original",
+      "balances": {
+        "owner": "9NwekLkGKyq6JE1w63Sw5YhbGh5xWt8gHbeNE8ZHeJzf",
+        "source": 93,
+        "destination": 7,
+        "withheld": 0
+      },
+      "beforeSha256": "c9b052d1f83d6da1696ef4094e01e0eac4018e8c72861c90160ec6c0591cb4b4",
+      "lite": {
+        "outcome": "custom:4",
+        "index": 0,
+        "postSha256": "c9b052d1f83d6da1696ef4094e01e0eac4018e8c72861c90160ec6c0591cb4b4"
+      }
+    },
+    {
+      "profile": "immutable",
+      "name": "separate key X",
+      "owner": "original",
+      "balances": {
+        "owner": "9NwekLkGKyq6JE1w63Sw5YhbGh5xWt8gHbeNE8ZHeJzf",
+        "source": 93,
+        "destination": 7,
+        "withheld": 0
+      },
+      "beforeSha256": "c9b052d1f83d6da1696ef4094e01e0eac4018e8c72861c90160ec6c0591cb4b4",
+      "lite": {
+        "outcome": "custom:4",
+        "index": 0,
+        "postSha256": "c9b052d1f83d6da1696ef4094e01e0eac4018e8c72861c90160ec6c0591cb4b4"
+      }
+    },
+    {
+      "profile": "both",
+      "name": "initialize",
+      "owner": "original",
+      "balances": {
+        "owner": "9nTRc9YKsmcT8mWyhqQSpoLAjeMAZGFbe3eJaQpt8Jvu",
+        "source": 100,
+        "destination": 0,
+        "withheld": 0
+      },
+      "beforeSha256": "ca9c08688e8de35075322d5178fca65d458da4ec6f6444ccab6f60318f306aaf",
+      "lite": {
+        "outcome": "ok",
+        "index": null,
+        "postSha256": "9aca968b642c56e953141df3e07b292085cd9274e5b72b830a741f2b1c144850"
+      }
+    },
+    {
+      "profile": "both",
+      "name": "duplicate signer",
+      "owner": "original",
+      "balances": {
+        "owner": "9nTRc9YKsmcT8mWyhqQSpoLAjeMAZGFbe3eJaQpt8Jvu",
+        "source": 100,
+        "destination": 0,
+        "withheld": 0
+      },
+      "beforeSha256": "9aca968b642c56e953141df3e07b292085cd9274e5b72b830a741f2b1c144850",
+      "lite": {
+        "outcome": "builtin:MissingRequiredSignature",
+        "index": 0,
+        "postSha256": "9aca968b642c56e953141df3e07b292085cd9274e5b72b830a741f2b1c144850"
+      }
+    },
+    {
+      "profile": "both",
+      "name": "original quorum",
+      "owner": "original",
+      "balances": {
+        "owner": "9nTRc9YKsmcT8mWyhqQSpoLAjeMAZGFbe3eJaQpt8Jvu",
+        "source": 95,
+        "destination": 5,
+        "withheld": 0
+      },
+      "beforeSha256": "9aca968b642c56e953141df3e07b292085cd9274e5b72b830a741f2b1c144850",
+      "lite": {
+        "outcome": "ok",
+        "index": null,
+        "postSha256": "d338d37672d35904b8fa1115ed8faeb5fae2e5762cdccf4508c425e74f5e2d8a"
+      }
+    },
+    {
+      "profile": "both",
+      "name": "rotate then use old authority",
+      "owner": "original",
+      "balances": {
+        "owner": "9nTRc9YKsmcT8mWyhqQSpoLAjeMAZGFbe3eJaQpt8Jvu",
+        "source": 95,
+        "destination": 5,
+        "withheld": 0
+      },
+      "beforeSha256": "d338d37672d35904b8fa1115ed8faeb5fae2e5762cdccf4508c425e74f5e2d8a",
+      "lite": {
+        "outcome": "custom:34",
+        "index": 0,
+        "postSha256": "d338d37672d35904b8fa1115ed8faeb5fae2e5762cdccf4508c425e74f5e2d8a"
+      }
+    },
+    {
+      "profile": "both",
+      "name": "rotate with quorum",
+      "owner": "original",
+      "balances": {
+        "owner": "9nTRc9YKsmcT8mWyhqQSpoLAjeMAZGFbe3eJaQpt8Jvu",
+        "source": 95,
+        "destination": 5,
+        "withheld": 0
+      },
+      "beforeSha256": "d338d37672d35904b8fa1115ed8faeb5fae2e5762cdccf4508c425e74f5e2d8a",
+      "lite": {
+        "outcome": "custom:34",
+        "index": 0,
+        "postSha256": "d338d37672d35904b8fa1115ed8faeb5fae2e5762cdccf4508c425e74f5e2d8a"
+      }
+    },
+    {
+      "profile": "both",
+      "name": "original group after rotation attempt",
+      "owner": "original",
+      "balances": {
+        "owner": "9nTRc9YKsmcT8mWyhqQSpoLAjeMAZGFbe3eJaQpt8Jvu",
+        "source": 93,
+        "destination": 7,
+        "withheld": 0
+      },
+      "beforeSha256": "d338d37672d35904b8fa1115ed8faeb5fae2e5762cdccf4508c425e74f5e2d8a",
+      "lite": {
+        "outcome": "ok",
+        "index": null,
+        "postSha256": "e231f0b7afc18a8818a3bbe29a44d5cce7fc00eb25cab1ad55d5c0a4ce899f6d"
+      }
+    },
+    {
+      "profile": "both",
+      "name": "two replacement signers",
+      "owner": "original",
+      "balances": {
+        "owner": "9nTRc9YKsmcT8mWyhqQSpoLAjeMAZGFbe3eJaQpt8Jvu",
+        "source": 93,
+        "destination": 7,
+        "withheld": 0
+      },
+      "beforeSha256": "e231f0b7afc18a8818a3bbe29a44d5cce7fc00eb25cab1ad55d5c0a4ce899f6d",
+      "lite": {
+        "outcome": "custom:4",
+        "index": 0,
+        "postSha256": "e231f0b7afc18a8818a3bbe29a44d5cce7fc00eb25cab1ad55d5c0a4ce899f6d"
+      }
+    },
+    {
+      "profile": "both",
+      "name": "all replacement signers",
+      "owner": "original",
+      "balances": {
+        "owner": "9nTRc9YKsmcT8mWyhqQSpoLAjeMAZGFbe3eJaQpt8Jvu",
+        "source": 93,
+        "destination": 7,
+        "withheld": 0
+      },
+      "beforeSha256": "e231f0b7afc18a8818a3bbe29a44d5cce7fc00eb25cab1ad55d5c0a4ce899f6d",
+      "lite": {
+        "outcome": "custom:4",
+        "index": 0,
+        "postSha256": "e231f0b7afc18a8818a3bbe29a44d5cce7fc00eb25cab1ad55d5c0a4ce899f6d"
+      }
+    },
+    {
+      "profile": "both",
+      "name": "separate key X",
+      "owner": "original",
+      "balances": {
+        "owner": "9nTRc9YKsmcT8mWyhqQSpoLAjeMAZGFbe3eJaQpt8Jvu",
+        "source": 86,
+        "destination": 14,
+        "withheld": 0
+      },
+      "beforeSha256": "e231f0b7afc18a8818a3bbe29a44d5cce7fc00eb25cab1ad55d5c0a4ce899f6d",
+      "lite": {
+        "outcome": "ok",
+        "index": null,
+        "postSha256": "d62a36f43c3b6bb6bf5b037286effef27ffe55e053b46fcb6f3e8bfb22d98267"
+      }
+    },
+    {
+      "profile": "fees",
+      "name": "initialize",
+      "owner": "original",
+      "balances": {
+        "owner": "AByCTxLPRZPoyK22KdMxa3xkCbcNbeNWzVeEvh6UcJs9",
+        "source": 1000,
+        "destination": 0,
+        "withheld": 0
+      },
+      "beforeSha256": "d8c063721f79825cd1138935183258c77fa44b2447daf20f259b121ea1fd43b3",
+      "lite": {
+        "outcome": "ok",
+        "index": null,
+        "postSha256": "51c044ef74da571bf3fa4c7dfb47c32465073a3eba30d786c2059d59d488520d"
+      }
+    },
+    {
+      "profile": "fees",
+      "name": "wrong fee",
+      "owner": "original",
+      "balances": {
+        "owner": "AByCTxLPRZPoyK22KdMxa3xkCbcNbeNWzVeEvh6UcJs9",
+        "source": 1000,
+        "destination": 0,
+        "withheld": 0
+      },
+      "beforeSha256": "51c044ef74da571bf3fa4c7dfb47c32465073a3eba30d786c2059d59d488520d",
+      "lite": {
+        "outcome": "custom:32",
+        "index": 0,
+        "postSha256": "51c044ef74da571bf3fa4c7dfb47c32465073a3eba30d786c2059d59d488520d"
+      }
+    },
+    {
+      "profile": "fees",
+      "name": "exact fee",
+      "owner": "original",
+      "balances": {
+        "owner": "AByCTxLPRZPoyK22KdMxa3xkCbcNbeNWzVeEvh6UcJs9",
+        "source": 960,
+        "destination": 39,
+        "withheld": 1
+      },
+      "beforeSha256": "51c044ef74da571bf3fa4c7dfb47c32465073a3eba30d786c2059d59d488520d",
+      "lite": {
+        "outcome": "ok",
+        "index": null,
+        "postSha256": "701444718aab12683907a2d2f363658522cb17b3dab6352e94f68837ae85abe5"
+      }
+    },
+    {
+      "profile": "fees",
+      "name": "round up",
+      "owner": "original",
+      "balances": {
+        "owner": "AByCTxLPRZPoyK22KdMxa3xkCbcNbeNWzVeEvh6UcJs9",
+        "source": 919,
+        "destination": 78,
+        "withheld": 3
+      },
+      "beforeSha256": "701444718aab12683907a2d2f363658522cb17b3dab6352e94f68837ae85abe5",
+      "lite": {
+        "outcome": "ok",
+        "index": null,
+        "postSha256": "23501968d67b5d18542461991d54e093d4efbaff07c53a763b6d3cf41ecafad3"
+      }
+    },
+    {
+      "profile": "fees",
+      "name": "fee cap",
+      "owner": "original",
+      "balances": {
+        "owner": "AByCTxLPRZPoyK22KdMxa3xkCbcNbeNWzVeEvh6UcJs9",
+        "source": 719,
+        "destination": 275,
+        "withheld": 6
+      },
+      "beforeSha256": "23501968d67b5d18542461991d54e093d4efbaff07c53a763b6d3cf41ecafad3",
+      "lite": {
+        "outcome": "ok",
+        "index": null,
+        "postSha256": "fa9db4fae510a4c6d7ca2bf88647ace591bc0993ad791a1742d9ff9857c17799"
+      }
+    },
+    {
+      "profile": "hooks",
+      "name": "initialize",
+      "owner": "original",
+      "balances": {
+        "owner": "AbUyKm8SyMBAorX4wRKUKJbKfYsae2VSLweBGyN56JoP",
+        "source": 100,
+        "destination": 0,
+        "withheld": 0
+      },
+      "beforeSha256": "0aa77bb7ec788fc83ecfd7b5d20ddae9f2599474cc206e6cc3afe7b2669b80ec",
+      "lite": {
+        "outcome": "ok",
+        "index": null,
+        "postSha256": "e1ded946db6b6ac9d820ef5d46edd1ff3a0cedb20caf9053b9d7005d28989062"
+      }
+    },
+    {
+      "profile": "hooks",
+      "name": "hook rejects",
+      "owner": "original",
+      "balances": {
+        "owner": "AbUyKm8SyMBAorX4wRKUKJbKfYsae2VSLweBGyN56JoP",
+        "source": 100,
+        "destination": 0,
+        "withheld": 0
+      },
+      "beforeSha256": "e1ded946db6b6ac9d820ef5d46edd1ff3a0cedb20caf9053b9d7005d28989062",
+      "lite": {
+        "outcome": "custom:42",
+        "index": 0,
+        "postSha256": "e1ded946db6b6ac9d820ef5d46edd1ff3a0cedb20caf9053b9d7005d28989062"
+      }
+    },
+    {
+      "profile": "hooks",
+      "name": "switch hook",
+      "owner": "original",
+      "balances": {
+        "owner": "AbUyKm8SyMBAorX4wRKUKJbKfYsae2VSLweBGyN56JoP",
+        "source": 100,
+        "destination": 0,
+        "withheld": 0
+      },
+      "beforeSha256": "e1ded946db6b6ac9d820ef5d46edd1ff3a0cedb20caf9053b9d7005d28989062",
+      "lite": {
+        "outcome": "ok",
+        "index": null,
+        "postSha256": "14153887fed81483b41ce89fe7410165034172e2b5740b5405de39fe83f8a4b5"
+      }
+    },
+    {
+      "profile": "hooks",
+      "name": "hook accepts",
+      "owner": "original",
+      "balances": {
+        "owner": "AbUyKm8SyMBAorX4wRKUKJbKfYsae2VSLweBGyN56JoP",
+        "source": 93,
+        "destination": 7,
+        "withheld": 0
+      },
+      "beforeSha256": "14153887fed81483b41ce89fe7410165034172e2b5740b5405de39fe83f8a4b5",
+      "lite": {
+        "outcome": "ok",
+        "index": null,
+        "postSha256": "6f49d1c672f73c9bd6eab575d93c57944dab16479d670e35c258db96d5ccd4d8"
+      }
+    },
+    {
+      "profile": "hooks",
+      "name": "disable hook",
+      "owner": "original",
+      "balances": {
+        "owner": "AbUyKm8SyMBAorX4wRKUKJbKfYsae2VSLweBGyN56JoP",
+        "source": 93,
+        "destination": 7,
+        "withheld": 0
+      },
+      "beforeSha256": "6f49d1c672f73c9bd6eab575d93c57944dab16479d670e35c258db96d5ccd4d8",
+      "lite": {
+        "outcome": "ok",
+        "index": null,
+        "postSha256": "a96cdb78474432d7e9262bed071ad8d32fcbc4f2f00785672a5c41c955a948e5"
+      }
+    },
+    {
+      "profile": "hooks",
+      "name": "hook disabled",
+      "owner": "original",
+      "balances": {
+        "owner": "AbUyKm8SyMBAorX4wRKUKJbKfYsae2VSLweBGyN56JoP",
+        "source": 86,
+        "destination": 14,
+        "withheld": 0
+      },
+      "beforeSha256": "a96cdb78474432d7e9262bed071ad8d32fcbc4f2f00785672a5c41c955a948e5",
+      "lite": {
+        "outcome": "ok",
+        "index": null,
+        "postSha256": "ce8b3e3a43ffbffe62eea3362c9198c0d640eab36f471601742891cc5b2f0ffa"
+      }
+    }
+  ]
+}
