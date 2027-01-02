@@ -1,3 +1,14 @@
+## Mycelium Core v0.53.0
+
+[Reproduce the six Token-2022 profiles](https://github.com/useMycelium/mycelium-core/tree/v0.53.0/solana/runtime/token2022).
+
+- Replay 47 signed transactions per runner on LiteSVM 1.6.4 and local Agave 4.2.0. The earlier classic SPL Token and p-token studies remain available.
+- Compare a 2-of-3 to 3-of-3 owner change with and without ImmutableOwner and PermanentDelegate. Check duplicate signers and atomic rollback.
+- Track spendable and withheld units through rounding, a fee cap and a wrong quote. Exercise two synthetic transfer hooks and a disabled control.
+- Check exact errors, instruction indices and five account snapshots. Tag publication requires the stateful job.
+
+These fixtures use public keys and shared runtime components. They cover sampled behavior only. [Compare releases](https://github.com/useMycelium/mycelium-core/compare/v0.52.0...v0.53.0).
+
 ## Mycelium Core v0.52.0
 
 [Compare SPL Token multisig accounts and replay owner rotation](https://github.com/useMycelium/mycelium-core/tree/v0.52.0/solana/runtime/multisig).
