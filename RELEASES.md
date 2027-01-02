@@ -1,3 +1,15 @@
+## Mycelium Core v0.52.0
+
+[Compare SPL Token multisig accounts and replay owner rotation](https://github.com/useMycelium/mycelium-core/tree/v0.52.0/solana/runtime/multisig).
+
+- Parse 355-byte snapshots, compare thresholds and list added, removed and retained members.
+- Check 12 signed transactions per token build on LiteSVM and a local Agave validator. Verify the failed rotation, rollback and the first successful transfer under the new owner.
+- Gate publishing on the version tag, package, release notes and stateful replay. Label recorded performance results and document bzip2 for the timelock build.
+
+The local runners share components. The cases use public synthetic identities and do not audit a live treasury.
+
+Pin the scalar Rust Action to `useMycelium/mycelium-core@v0.52.0`. [Compare releases](https://github.com/useMycelium/mycelium-core/compare/v0.51.0...v0.52.0).
+
 ## Mycelium Core v0.51.0
 
 [Replay token payouts and timelock proposals](https://github.com/useMycelium/mycelium-core/tree/v0.51.0/solana/runtime/studies) in LiteSVM and a separate local Agave validator.

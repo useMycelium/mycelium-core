@@ -39,9 +39,20 @@ jobs:
           node solana/runtime/studies/run.mjs "$work/builds" reports/stateful "$validator"
           node solana/runtime/studies/verify.mjs reports/stateful
           echo '42 signed transactions per runner checked against fixture expectations.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Check signed SPL multisig rotation and rollback
+        run: |
+          set -euo pipefail
+          d=solana/runtime/multisig
+          node --test "$d/multisig.test.mjs"
+          validator="$(python3 -I solana/runtime/validator.py "$RUNNER_TEMP")"
+          node "$d/run.mjs" reports/multisig "$validator"
+          node "$d/run.mjs" reports/multisig --verify
+          echo 'SPL Token and p-token · 24 signed transactions per runner. Verified thresholds, signer identity, owner rotation and rollback.' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: stateful-evidence
-          path: reports/stateful/*.json
+          path: |
+            reports/stateful/*.json
+            reports/multisig/*.json
           if-no-files-found: error
