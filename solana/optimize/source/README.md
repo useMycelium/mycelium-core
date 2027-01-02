@@ -4,7 +4,7 @@ Use a trusted Rust program crate with one cdylib target and a workspace Cargo.lo
 
 ## Run the example
 
-Use Node 24 and Python 3 on macOS or Linux, with curl and tar available. From the repository root run
+Use Node 24 and Python 3 on macOS or Linux, with curl, tar and bzip2 available. From the repository root run
 
     npm ci --prefix solana --ignore-scripts --no-audit --no-fund
     MYCELIUM_PLATFORM_TOOLS="$(python3 -I solana/optimize/source/tools.py "$HOME/.cache/mycelium-tools" | tail -n 1)"

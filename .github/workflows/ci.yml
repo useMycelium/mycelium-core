@@ -2,6 +2,7 @@ name: Core
 on:
   push:
     branches: [main]
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
   pull_request:
   workflow_dispatch:
 
@@ -88,31 +89,53 @@ jobs:
       - run: node --test solana/studies/studies.test.mjs
       - run: node solana/studies/token/study.mjs "$RUNNER_TEMP/token-results"
 
-  release:
-    name: Publish v0.51.0
-    needs: [test, quickstart, studies]
+  stateful:
     if: >-
       github.repository == 'useMycelium/mycelium-core' &&
-      github.ref == 'refs/heads/main' &&
-      github.event_name == 'push' &&
-      github.event.head_commit.message == 'release: Mycelium Core v0.51.0'
+      github.event_name == 'push' && github.ref_type == 'tag' &&
+      github.event.created && !github.event.deleted
+    uses: ./.github/workflows/stateful.yml
+    permissions:
+      contents: read
+
+  release:
+    name: Publish Core release
+    needs: [test, quickstart, studies, stateful]
+    if: >-
+      github.repository == 'useMycelium/mycelium-core' &&
+      github.event_name == 'push' && github.ref_type == 'tag' &&
+      github.event.created && !github.event.deleted
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       contents: write
     steps:
-      - name: Create the release for the tested commit
+      - name: Publish the tested tag with its changelog entry
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+        shell: bash
         run: |
-          set -eu
-          if gh release view v0.51.0 >/dev/null 2>&1; then
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          api="repos/$GH_REPO"
+          # Resolve annotated and lightweight tags to the commit that ran CI.
+          test "$(gh api "$api/commits/tags/$tag" --jq .sha)" = "$GITHUB_SHA"
+          status=$(gh api "$api/compare/$GITHUB_SHA...main" --jq .status)
+          [[ "$status" == identical || "$status" == ahead ]]
+          get_file() {
+            gh api "$api/contents/$1?ref=$GITHUB_SHA" --jq .content | base64 --decode
+          }
+          version=$(get_file package.json | jq -er .version)
+          test "$tag" = "v$version"
+          get_file RELEASES.md > history.md
+          title="Mycelium Core $tag"
+          test "$(head -n 1 history.md)" = "## $title"
+          awk 'NR == 1 { next } /^## / { exit } { print }' history.md > release.md
+          grep -q '[^[:space:]]' release.md
+          if gh release view "$tag" >/dev/null 2>&1; then
             echo "The release already exists. Leaving it unchanged."
             exit 0
           fi
-          gh api "repos/$GH_REPO/contents/RELEASES.md?ref=$GITHUB_SHA" --jq .content | base64 --decode > history.md
-          grep -qx '## Mycelium Core v0.51.0' history.md
-          awk 'NR == 1 { next } /^## / { exit } { print }' history.md > release.md
-          test -s release.md
-          gh release create v0.51.0 --target "$GITHUB_SHA" --title "Mycelium Core v0.51.0" --notes-file release.md
+          gh release create "$tag" --verify-tag --title "$title" --notes-file release.md

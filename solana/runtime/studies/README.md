@@ -4,7 +4,7 @@ The second transfer fails after the first has run. Check both the failing instru
 
 ## Run from the repository root
 
-Use Node 24, npm, Python 3.10+, curl and a disposable macOS or supported Linux host. Linux requires io_uring. Use a trusted network or isolated host because some validator services may listen beyond loopback. All keys are public synthetic test keys. Never fund them.
+Use Node 24, npm, Python 3.10+, curl, tar and bzip2 on a disposable macOS or supported Linux host. The timelock build uses `tar -xjf` to unpack Anza platform-tools. On Debian or Ubuntu, install a missing decompressor with `sudo apt-get install bzip2`. Linux requires io_uring. Use a trusted network or isolated host because some validator services may listen beyond loopback. All keys are public synthetic test keys. Never fund them.
 
 ```sh
 set -eu
