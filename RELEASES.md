@@ -1,3 +1,16 @@
+## Mycelium Core v0.51.0
+
+[Replay token payouts and timelock proposals](https://github.com/useMycelium/mycelium-core/tree/v0.51.0/solana/runtime/studies) in LiteSVM and a separate local Agave validator.
+
+- Run 42 signed transactions per runner across classic SPL Token, p-token and two Rust builds of the Pinocchio timelock.
+- Inspect a failed payout that leaves balances unchanged. Direct and batched instructions report the same custom error at different instruction positions.
+- Check proposal creation, a one-hour delay, maximum u64 amounts, invalid destinations and a malformed instruction. Compare account data, owners, balances and executable flags, with a checked time adjustment for the proposal.
+- Download deterministic results and per-run receipts from the Stateful runtime evidence workflow.
+
+Both runners share Solana code. These are sampled local checks. The existing Lean counter theorem does not cover these programs.
+
+Pin the scalar Rust Action to `useMycelium/mycelium-core@v0.51.0`. [Compare releases](https://github.com/useMycelium/mycelium-core/compare/v0.50.0...v0.51.0).
+
 ## Mycelium Core v0.50.0
 
 [Replay the counter](https://github.com/useMycelium/mycelium-core/tree/v0.50.0/solana/runtime) against the original wrapping Lean model, a checked-add hypothesis, LiteSVM and a separate local Agave validator.
