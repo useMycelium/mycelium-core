@@ -92,5 +92,9 @@ test("real four-language timing checks all errors and keeps repeated timings out
   assert.equal(d.rows[0].time.reject.perRound[1].n, 64);
   assert.equal(d.rows[0].reject.n, 8);
   assert.match(advisory(d), /Excluded Crust/);
+  assert.ok(page(d).includes("recorded with Core v0.48.0"));
+  assert.ok(page({ ...d, coreVersion: "1.2.3" }).includes("recorded with Core v1.2.3"));
+  assert.ok(!page(d, { ...d, coreVersion: "1.2.3" }).includes("recorded with Core"));
+  assert.ok(!page({ ...d, coreVersion: "<img>" }).includes("<img>"));
   assert.ok(!page({ ...d, tag: "</script><img>" }).includes("</script><img>"));
 });

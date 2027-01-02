@@ -172,7 +172,7 @@ jobs:
           path: src/fee.rs
 ```
 
-The Action sets up Bun and Lean 4.14.0 on x64 Linux. It succeeds only for `proved-model`. A difference fails the check and reports an input and both results in the job summary. Missing inputs, mismatched contracts, unsupported syntax, empty domains and inconclusive checks also fail. Require the check in your repository's branch rules if you want it to block merging.
+[View the Action definition](./action.yml) and use the repository reference above in your workflow. The Action sets up Bun and Lean 4.14.0 on x64 Linux. It succeeds only for `proved-model`. A difference fails the check and reports an input and both results in the job summary. Missing inputs, mismatched contracts, unsupported syntax, empty domains and inconclusive checks also fail. Require the check in your repository's branch rules if you want it to block merging.
 
 Use one step per watched file. The Action also accepts full commit SHAs as `base` and `head`. The `result` output contains the outcome. For a fixed dependency, replace the release tag with its full commit SHA. Keep this job on an ephemeral GitHub-hosted runner without secrets.
 

@@ -4,7 +4,7 @@ These are independent local LiteSVM 1.6.4 studies. Both use deterministic public
 
 ## Reproduce
 
-Run from the Core root with Node 24, npm and Python 3.10 or later. Pick a new output directory each time.
+Run from the Core root with Node 24, npm and Python 3.10 or later. The timelock build also requires curl, tar and bzip2 to download and extract Anza platform-tools. Pick a new output directory each time.
 
 ```sh
 npm ci --prefix solana --ignore-scripts --no-audit --no-fund

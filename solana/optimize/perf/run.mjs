@@ -98,6 +98,7 @@ export function create(out, mode, rounds = 11, manifest, fixture) {
       "Compute selection changed between replays",
     );
   result.mode = mode;
+  result.coreVersion = JSON.parse(readFileSync(path("../../../package.json"), "utf8")).version;
   result.profiles = source?.profiles;
   result.compiler = source?.compiler;
   result.sampleCount = samples.length;

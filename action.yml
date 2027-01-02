@@ -1,5 +1,8 @@
 name: Mycelium scalar comparison
 description: Check whether a Rust scalar function returns the same result across two Git revisions using Lean 4.14.0.
+branding:
+  icon: git-pull-request
+  color: orange
 inputs:
   path:
     description: Repository-relative path to a single scalar Rust function present in both commits.
